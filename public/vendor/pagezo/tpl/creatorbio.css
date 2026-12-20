@@ -1,0 +1,54 @@
+/* Creator Bio: pale violet page, thick ink outlines and hard shadows. One narrow column, thumb friendly.
+ * Every rule is scoped under .tpl-creatorbio. */
+
+.tpl-creatorbio h1, .tpl-creatorbio h2, .tpl-creatorbio h3 { font-weight: 700; letter-spacing: -.03em; }
+.tpl-creatorbio .pb-btn { border-radius: 12px; border: 2px solid var(--pb-color-heading); box-shadow: 3px 3px 0 var(--pb-color-heading); padding: 12px 22px; font-weight: 700; }
+.tpl-creatorbio .pb-btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pb-color-heading); filter: none; }
+.tpl-creatorbio .pb-card:hover { transform: none; box-shadow: 4px 4px 0 var(--pb-color-heading); }
+
+/* One narrow column for every section except the footer */
+.tpl-creatorbio.pb { max-width: 640px; padding-top: clamp(20px, 4vw, 36px); padding-bottom: clamp(20px, 4vw, 36px); }
+.tpl-creatorbio.pb[data-block-type="footer"] { max-width: none; padding: 0; }
+
+/* Profile and link tiles */
+.tpl-creatorbio .pb-links { max-width: none; padding-top: clamp(16px, 4vw, 40px); }
+.tpl-creatorbio .pb-links .pb-img { width: 124px; height: 124px; border: 3px solid var(--pb-color-heading); box-shadow: 6px 6px 0 var(--pb-color-accent2); margin-bottom: 22px; }
+.tpl-creatorbio .pb-links h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+.tpl-creatorbio .pb-links-bio { font-size: 1.05rem; color: var(--pb-color-heading); opacity: .85; }
+.tpl-creatorbio .pb-tile {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left;
+  background: var(--pb-color-card); color: var(--pb-color-heading);
+  border: 2px solid var(--pb-color-heading); border-radius: 14px; box-shadow: 4px 4px 0 var(--pb-color-heading);
+  padding: 16px 20px; margin-bottom: 14px; font-size: 1.05rem; transition: transform .15s, box-shadow .15s;
+}
+.tpl-creatorbio .pb-tile:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pb-color-heading); border-color: var(--pb-color-heading); }
+.tpl-creatorbio .pb-tile > span { flex: 1; }
+.tpl-creatorbio .pb-tile:after { content: ""; flex: none; width: 9px; height: 9px; border-top: 3px solid currentColor; border-right: 3px solid currentColor; transform: rotate(45deg); }
+.tpl-creatorbio .pb-tile:first-of-type { background: var(--pb-color-accent); color: #fff; }
+
+/* Products */
+.tpl-creatorbio .pb-cards-3 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.tpl-creatorbio .pb-prod { border: 2px solid var(--pb-color-heading); border-radius: 14px; box-shadow: 4px 4px 0 var(--pb-color-heading); }
+.tpl-creatorbio .pb-prod .pb-img { aspect-ratio: 1 / 1; border-bottom: 2px solid var(--pb-color-heading); }
+.tpl-creatorbio .pb-prod-body { padding: 16px; }
+.tpl-creatorbio .pb-prod h3 { font-size: 1.05rem; }
+.tpl-creatorbio .pb-prod-body p { font-size: .9rem; }
+.tpl-creatorbio .pb-prod-foot { flex-wrap: wrap; }
+.tpl-creatorbio .pb-prod-foot .pb-btn { padding: 8px 14px; font-size: .88rem; box-shadow: 2px 2px 0 var(--pb-color-heading); }
+.tpl-creatorbio .pb-price { color: var(--pb-color-heading); }
+.tpl-creatorbio .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); border: 2px solid var(--pb-color-heading); }
+
+/* Questions */
+.tpl-creatorbio .pb-faq details { background: var(--pb-color-card); border: 2px solid var(--pb-color-heading); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; box-shadow: 3px 3px 0 var(--pb-color-heading); }
+.tpl-creatorbio .pb-faq summary { font-weight: 700; }
+
+/* Work with me */
+.tpl-creatorbio .pb-contactsec .pb-contact-grid { grid-template-columns: 1fr; }
+.tpl-creatorbio .pb-contactsec { background: var(--pb-color-card); border: 2px solid var(--pb-color-heading); border-radius: 18px; box-shadow: 6px 6px 0 var(--pb-color-heading); }
+.tpl-creatorbio .pb-contact-row { border-bottom: 2px dotted var(--pb-color-line); }
+.tpl-creatorbio .pz-input { border: 2px solid var(--pb-color-heading); border-radius: 10px; }
+
+@media (max-width: 520px) {
+  .tpl-creatorbio .pb-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tpl-creatorbio .pb-prod-foot { flex-direction: column; align-items: flex-start; }
+}

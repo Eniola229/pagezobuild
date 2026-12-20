@@ -1,0 +1,89 @@
+/* Bakery: white page, cocoa brown, pistachio and a peach glow. Round products, soft shapes.
+ * Every rule is scoped under .tpl-bakery. */
+
+.tpl-bakery h1, .tpl-bakery h2, .tpl-bakery h3 { font-weight: 700; letter-spacing: -.015em; }
+.tpl-bakery .pb-btn { border-radius: 999px; padding: 14px 28px; font-weight: 600; }
+.tpl-bakery .pb-btn-ghost { color: var(--pb-color-accent); }
+.tpl-bakery .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-bakery .pb-eyebrow { color: var(--pb-color-accent); }
+
+/* Full-width tinted strip */
+.tpl-bakery.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-bakery .pb-nav-brand { font-size: 1.55rem; color: var(--pb-color-accent); }
+.tpl-bakery .pb-nav-links a { font-weight: 600; }
+.tpl-bakery .pb-nav-links a:hover { color: var(--pb-color-accent); }
+.tpl-bakery .pb-nav .pb-nav-cta { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Hero: text left, a round photo with a pistachio disc behind */
+.tpl-bakery .pb-hero.v-bakery { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 5vw, 64px); align-items: center; text-align: left; padding-top: clamp(24px, 5vw, 64px); }
+.tpl-bakery .pb-hero.v-bakery h1 { font-size: clamp(2.5rem, 5.6vw, 4.2rem); line-height: 1.03; }
+.tpl-bakery .pb-hero.v-bakery .pb-hero-text p { font-size: 1.15rem; max-width: 46ch; }
+.tpl-bakery .pb-hero-media { position: relative; min-width: 0; }
+.tpl-bakery .pb-hero-media:before { content: ""; position: absolute; inset: 8% -4% -4% 8%; border-radius: 50%; background: var(--pb-color-band); }
+.tpl-bakery .pb-hero-media:after { content: ""; position: absolute; width: 22%; aspect-ratio: 1 / 1; left: -2%; top: 6%; border-radius: 50%; background: var(--pb-color-accent2); }
+.tpl-bakery .pb-hero-media .pb-img { position: relative; z-index: 1; aspect-ratio: 1 / 1; max-height: 560px; border-radius: 50%; box-shadow: 0 30px 50px -28px rgba(59, 36, 32, .55); }
+
+/* Products: round pictures on a soft shadow */
+.tpl-bakery .pb-cards-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 34px 22px; }
+.tpl-bakery .pb-prod { border: 0; background: none; overflow: visible; text-align: center; align-items: center; }
+.tpl-bakery .pb-prod .pb-img { border-radius: 50%; aspect-ratio: 1 / 1; box-shadow: 0 22px 30px -20px rgba(59, 36, 32, .6); }
+.tpl-bakery .pb-prod-body { align-items: center; padding: 18px 0 0; }
+.tpl-bakery .pb-prod h3 { font-size: 1.25rem; }
+.tpl-bakery .pb-prod-body p { font-size: .92rem; }
+.tpl-bakery .pb-prod-foot { flex-direction: column; gap: 10px; }
+.tpl-bakery .pb-price { color: var(--pb-color-heading); font-size: 1.2rem; font-weight: 700; }
+.tpl-bakery .pb-prod-foot .pb-btn { padding: 9px 20px; font-size: .9rem; }
+.tpl-bakery .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Order for any occasion */
+.tpl-bakery[data-block-type="features"] .pb-card { background: var(--pb-color-band); border: 0; border-radius: 30px; padding: 28px; }
+.tpl-bakery[data-block-type="features"] .pb-card:nth-child(2) { background: #fde6d2; }
+.tpl-bakery[data-block-type="features"] .pb-card h3 { font-size: 1.35rem; }
+
+/* About */
+.tpl-bakery .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 200px 200px 28px 28px; }
+.tpl-bakery.sk-reverse .pb-about-media { order: 2; }
+
+/* Gallery */
+.tpl-bakery .pb-gallery { gap: 18px; }
+.tpl-bakery .pb-gallery .pb-img { aspect-ratio: 1 / 1; border-radius: 34px; }
+.tpl-bakery .pb-gallery figcaption { font-family: var(--pb-font-heading); font-size: 1rem; opacity: 1; color: var(--pb-color-heading); margin-top: 10px; }
+
+/* Custom cake steps and sizes */
+.tpl-bakery .pb-steps-list li:before { width: 50px; height: 50px; background: var(--pb-color-accent); }
+.tpl-bakery .pb-plan { border-radius: 30px; padding: 30px; }
+.tpl-bakery .pb-plan .pb-price { color: var(--pb-color-heading); }
+.tpl-bakery .pb-plan.is-featured { background: var(--pb-color-accent); border-color: var(--pb-color-accent); color: #fff; }
+.tpl-bakery .pb-plan.is-featured h3, .tpl-bakery .pb-plan.is-featured .pb-price { color: #fff; }
+.tpl-bakery .pb-plan.is-featured li { border-top-color: rgba(255, 255, 255, .3); }
+.tpl-bakery .pb-plan.is-featured li:before { background: var(--pb-color-accent2); }
+.tpl-bakery .pb-plan.is-featured .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-bakery .pb-plan .pb-tag { background: var(--pb-color-accent2); }
+
+/* Questions */
+.tpl-bakery .pb-faq details { background: var(--pb-color-band); border: 0; border-radius: 22px; padding: 16px 24px; margin-bottom: 10px; }
+.tpl-bakery .pb-faq summary { font-family: var(--pb-font-heading); font-size: 1.1rem; font-weight: 700; }
+
+/* Closing call to action */
+.tpl-bakery .pb-cta-band { background: var(--pb-color-accent); border-radius: 44px; }
+.tpl-bakery .pb-cta-band .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-bakery .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-bakery .pb-contactsec { border-radius: 36px; }
+
+@media (max-width: 860px) {
+  .tpl-bakery .pb-hero.v-bakery, .tpl-bakery .pb-about, .tpl-bakery.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-bakery.sk-reverse .pb-about-media { order: 0; }
+  .tpl-bakery .pb-hero-media .pb-img { max-height: 420px; }
+  .tpl-bakery .pb-about-media .pb-img { max-width: 420px; }
+}
+@media (max-width: 480px) {
+  .tpl-bakery .pb-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+}

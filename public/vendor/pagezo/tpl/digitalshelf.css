@@ -1,0 +1,75 @@
+/* Digital Shelf: stone and emerald. Product covers stand on a wooden shelf.
+ * Every rule is scoped under .tpl-digitalshelf. */
+
+.tpl-digitalshelf h1, .tpl-digitalshelf h2, .tpl-digitalshelf h3 { font-weight: 800; letter-spacing: -.025em; }
+.tpl-digitalshelf .pb-btn { border-radius: 10px; font-weight: 700; }
+.tpl-digitalshelf .pb-btn-ghost { color: var(--pb-color-heading); }
+.tpl-digitalshelf .pb-card:hover { transform: none; box-shadow: none; }
+
+/* Full-width tinted strip */
+.tpl-digitalshelf.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-digitalshelf .pb-nav-brand { font-weight: 800; letter-spacing: -.03em; }
+.tpl-digitalshelf .pb-nav-links a { font-weight: 600; }
+.tpl-digitalshelf .pb-nav .pb-nav-cta { background: var(--pb-color-heading); color: #fff; }
+
+/* Hero: centred, no picture, the shelf below does the talking */
+.tpl-digitalshelf .pb-hero { padding-top: clamp(40px, 8vw, 104px); padding-bottom: clamp(4px, 2vw, 24px); }
+.tpl-digitalshelf .pb-hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.8rem); line-height: 1.02; max-width: 14ch; margin-left: auto; margin-right: auto; }
+.tpl-digitalshelf .pb-hero-text p { max-width: 52ch; margin-left: auto; margin-right: auto; font-size: 1.2rem; }
+.tpl-digitalshelf .pb-hero .pb-eyebrow { color: var(--pb-color-accent); }
+
+/* The shelf: each cover sits on a plank that joins its neighbours */
+.tpl-digitalshelf.sk-shelf .pb-cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 64px 28px; }
+.tpl-digitalshelf.sk-shelf .pb-prod { background: none; border: 0; overflow: visible; }
+.tpl-digitalshelf.sk-shelf .pb-prod .pb-img { aspect-ratio: 3 / 4; border-radius: 3px 8px 8px 3px; box-shadow: inset 7px 0 0 rgba(255, 255, 255, .2), 0 22px 30px -14px rgba(16, 36, 28, .5); }
+.tpl-digitalshelf.sk-shelf .pb-prod-body { padding: 0; }
+.tpl-digitalshelf.sk-shelf .pb-prod-body:before { content: ""; align-self: stretch; height: 14px; margin: 0 -14px 16px; background: linear-gradient(#cdb994, #b39b73); box-shadow: 0 10px 14px -6px rgba(0, 0, 0, .28); }
+.tpl-digitalshelf.sk-shelf .pb-prod h3 { font-size: 1.15rem; line-height: 1.25; }
+.tpl-digitalshelf.sk-shelf .pb-prod-body p { font-size: .92rem; margin-top: 2px; }
+.tpl-digitalshelf .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-digitalshelf .pb-price { color: var(--pb-color-heading); font-size: 1.15rem; }
+
+/* Why buy here */
+.tpl-digitalshelf[data-block-type="features"] .pb-card { background: var(--pb-color-card); border: 0; border-radius: 18px; padding: 28px; }
+.tpl-digitalshelf[data-block-type="features"] .pb-card:before { content: ""; display: block; width: 34px; height: 4px; border-radius: 2px; background: var(--pb-color-accent); margin-bottom: 16px; }
+
+/* Steps */
+.tpl-digitalshelf .pb-steps-list li:before { border-radius: 12px; }
+
+/* Bundles */
+.tpl-digitalshelf .pb-plan { border-radius: 18px; padding: 30px; }
+.tpl-digitalshelf .pb-plan.is-featured { border: 2px solid var(--pb-color-accent); box-shadow: 0 22px 44px -22px rgba(4, 120, 87, .55); }
+
+/* Author */
+.tpl-digitalshelf .pb-about { grid-template-columns: .55fr 1.45fr; gap: clamp(28px, 6vw, 72px); }
+.tpl-digitalshelf .pb-about-media .pb-img { aspect-ratio: 1 / 1; border-radius: 50%; max-width: 360px; }
+.tpl-digitalshelf.sk-reverse .pb-about { grid-template-columns: 1.45fr .55fr; }
+.tpl-digitalshelf.sk-reverse .pb-about-media { order: 2; }
+
+/* Questions */
+.tpl-digitalshelf .pb-faq details { background: var(--pb-color-card); border: 1px solid var(--pb-color-line); border-radius: 14px; padding: 16px 22px; margin-bottom: 10px; }
+.tpl-digitalshelf .pb-faq summary { font-weight: 700; }
+
+/* Closing call to action */
+.tpl-digitalshelf .pb-cta-band { background: var(--pb-color-accent); border-radius: 22px; }
+.tpl-digitalshelf .pb-cta-band .pb-btn { background: #fff; color: var(--pb-color-heading); }
+.tpl-digitalshelf .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-digitalshelf .pb-contactsec { border-radius: 22px; }
+
+@media (max-width: 860px) {
+  .tpl-digitalshelf .pb-about, .tpl-digitalshelf.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-digitalshelf.sk-reverse .pb-about-media { order: 0; }
+  .tpl-digitalshelf .pb-about-media .pb-img { max-width: 240px; }
+}
+@media (max-width: 520px) {
+  .tpl-digitalshelf.sk-shelf .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 18px; }
+  .tpl-digitalshelf.sk-shelf .pb-prod-foot { flex-direction: column; align-items: flex-start; }
+}

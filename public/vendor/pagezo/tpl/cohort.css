@@ -1,0 +1,97 @@
+/* Cohort: a live-cohort bootcamp. White page, one flame-orange panel, square corners, tight grotesk type.
+ * Every rule is scoped under .tpl-cohort. */
+
+.tpl-cohort h1, .tpl-cohort h2, .tpl-cohort h3 { font-weight: 700; letter-spacing: -.035em; }
+.tpl-cohort .pb-btn { border-radius: 0; padding: 15px 26px; font-weight: 700; }
+.tpl-cohort .pb-btn-ghost { color: var(--pb-color-heading); }
+.tpl-cohort .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-cohort .pb-eyebrow { color: var(--pb-color-accent); font-weight: 700; }
+
+/* Full-width tinted strip */
+.tpl-cohort.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-cohort.pb[data-block-type="nav"] { padding-top: 20px; padding-bottom: 20px; }
+.tpl-cohort .pb-nav { padding-bottom: 0; }
+.tpl-cohort .pb-nav-brand { font-weight: 700; font-size: 1.35rem; letter-spacing: -.04em; }
+.tpl-cohort .pb-nav-links a { font-weight: 600; }
+.tpl-cohort .pb-nav-links a:hover { color: var(--pb-color-accent); }
+
+/* Hero: two halves, solid orange on the left and a photograph on the right */
+.tpl-cohort.pb[data-block-type="hero"] { max-width: none; padding: 0; }
+.tpl-cohort .pb-hero.v-cohort { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(520px, 80vh, 720px); text-align: left; padding: 0; }
+.tpl-cohort .pb-hero.v-cohort .pb-hero-text {
+  display: flex; flex-direction: column; justify-content: center; background: var(--pb-color-accent); color: #fff;
+  padding: clamp(32px, 6vw, 88px) clamp(24px, 5vw, 72px) clamp(32px, 6vw, 88px) max(24px, calc((100vw - var(--pb-width)) / 2 + 40px));
+}
+.tpl-cohort .pb-hero.v-cohort h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.02; }
+.tpl-cohort .pb-hero.v-cohort .pb-hero-text p { color: #fff; opacity: .94; }
+.tpl-cohort .pb-hero.v-cohort .pb-eyebrow { color: #ffe3d3; }
+.tpl-cohort .pb-hero.v-cohort .pb-btn:not(.pb-btn-ghost) { background: #fff; color: var(--pb-color-accent); }
+.tpl-cohort .pb-hero.v-cohort .pb-btn-ghost { color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.tpl-cohort .pb-hero.v-cohort .pb-points li:before { border-color: #fff; }
+.tpl-cohort .pb-hero.v-cohort .pb-hero-media { min-width: 0; }
+.tpl-cohort .pb-hero.v-cohort .pb-hero-media .pb-img { height: 100%; min-height: 360px; border-radius: 0; aspect-ratio: auto; }
+
+/* Cohort dates: one boxed card each */
+.tpl-cohort .pb-hours-list { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tpl-cohort .pb-hours-row { flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--pb-color-line); border-top: 6px solid var(--pb-color-accent); background: var(--pb-color-card); }
+.tpl-cohort .pb-hours-row span { font-family: var(--pb-font-heading); font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+.tpl-cohort .pb-hours-row strong { text-align: left; font-weight: 500; }
+
+/* What you will learn */
+.tpl-cohort[data-block-type="features"] .pb-card { background: none; border: 0; border-left: 4px solid var(--pb-color-accent); border-radius: 0; padding: 4px 0 4px 18px; }
+.tpl-cohort[data-block-type="features"] .pb-card h3 { font-size: 1.3rem; }
+
+/* How it works */
+.tpl-cohort .pb-steps-list li { border-top: 3px solid var(--pb-color-heading); padding-top: 16px; }
+.tpl-cohort .pb-steps-list li:before { width: auto; height: auto; display: block; border-radius: 0; background: none; color: var(--pb-color-accent); font-size: 3.2rem; line-height: 1; font-weight: 700; letter-spacing: -.05em; margin-bottom: 10px; }
+
+/* Instructors: square portraits */
+.tpl-cohort.sk-people .pb-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.tpl-cohort.sk-people .pb-card { padding: 0; border: 0; background: none; border-radius: 0; }
+.tpl-cohort.sk-people .pb-card .pb-img { aspect-ratio: 1 / 1; border-radius: 0; margin-bottom: 14px; }
+.tpl-cohort.sk-people .pb-card h3 { font-size: 1.25rem; margin-bottom: 2px; }
+
+/* Plans */
+.tpl-cohort .pb-plan { border-radius: 0; border: 2px solid var(--pb-color-heading); padding: 30px; }
+.tpl-cohort .pb-plan .pb-price { color: var(--pb-color-heading); }
+.tpl-cohort .pb-plan .pb-btn { background: var(--pb-color-heading); color: #fff; width: 100%; text-align: center; }
+.tpl-cohort .pb-plan.is-featured { background: var(--pb-color-heading); color: #fff; }
+.tpl-cohort .pb-plan.is-featured h3, .tpl-cohort .pb-plan.is-featured .pb-price { color: #fff; }
+.tpl-cohort .pb-plan.is-featured li { border-top-color: rgba(255, 255, 255, .25); }
+.tpl-cohort .pb-plan.is-featured .pb-btn { background: var(--pb-color-accent); }
+.tpl-cohort .pb-plan .pb-tag { background: var(--pb-color-accent); color: #fff; border-radius: 0; }
+
+/* Curriculum and questions: boxed accordion rows */
+.tpl-cohort .pb-faq { max-width: 900px; margin: 0; }
+.tpl-cohort .pb-faq details { border: 1px solid var(--pb-color-line); border-left: 6px solid var(--pb-color-accent); padding: 16px 22px; margin-bottom: 10px; background: var(--pb-color-card); }
+.tpl-cohort .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.15rem; font-weight: 700; }
+.tpl-cohort .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-cohort .pb-faq summary:after { content: "+"; position: absolute; right: 2px; top: -4px; font-size: 1.6rem; font-weight: 400; color: var(--pb-color-accent); }
+.tpl-cohort .pb-faq details[open] summary:after { content: "\2212"; }
+
+/* About */
+.tpl-cohort .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 0; }
+.tpl-cohort.sk-reverse .pb-about-media { order: 2; }
+
+/* Closing call to action */
+.tpl-cohort .pb-cta-band { background: var(--pb-color-accent); border-radius: 0; padding: clamp(40px, 8vw, 96px) clamp(20px, 5vw, 64px); }
+.tpl-cohort .pb-cta-band h2 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 18ch; margin-left: auto; margin-right: auto; }
+.tpl-cohort .pb-cta-band .pb-btn { background: #fff; color: var(--pb-color-accent); }
+.tpl-cohort .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+
+/* Contact */
+.tpl-cohort .pb-contactsec { border-radius: 0; }
+
+@media (max-width: 860px) {
+  .tpl-cohort .pb-hero.v-cohort { grid-template-columns: 1fr; min-height: 0; }
+  .tpl-cohort .pb-hero.v-cohort .pb-hero-text { padding: 40px 22px; }
+  .tpl-cohort .pb-hero.v-cohort .pb-hero-media .pb-img { min-height: 280px; max-height: 360px; }
+  .tpl-cohort .pb-about, .tpl-cohort.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-cohort.sk-reverse .pb-about-media { order: 0; }
+}

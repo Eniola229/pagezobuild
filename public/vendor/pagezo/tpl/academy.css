@@ -1,0 +1,87 @@
+/* Academy: bright white, royal blue and yellow. A tutoring school.
+ * Every rule is scoped under .tpl-academy. */
+
+.tpl-academy h1, .tpl-academy h2, .tpl-academy h3 { font-weight: 700; letter-spacing: -.02em; }
+.tpl-academy .pb-btn { border-radius: 12px; font-weight: 700; }
+.tpl-academy .pb-btn-ghost { color: var(--pb-color-accent); }
+
+/* Full-width tinted strip */
+.tpl-academy.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-academy .pb-nav-brand { color: var(--pb-color-accent); font-weight: 700; }
+.tpl-academy .pb-nav-links a { font-weight: 600; }
+.tpl-academy .pb-nav .pb-nav-cta { background: var(--pb-color-heading); color: #fff; }
+
+/* Hero: a solid blue stage */
+.tpl-academy.pb[data-block-type="hero"] { max-width: none; padding: 0; margin-top: 18px; background: var(--pb-color-accent); }
+.tpl-academy .pb-hero { max-width: var(--pb-width); margin: 0 auto; padding: clamp(36px, 7vw, 88px) clamp(18px, 4vw, 40px) clamp(72px, 10vw, 120px); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 64px); align-items: center; text-align: left; }
+.tpl-academy .pb-hero h1 { color: #fff; font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.04; }
+.tpl-academy .pb-hero-text p, .tpl-academy .pb-hero .pb-note { color: #fff; opacity: .92; }
+.tpl-academy .pb-hero .pb-eyebrow { color: var(--pb-color-accent2); }
+.tpl-academy .pb-hero .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-academy .pb-hero .pb-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
+.tpl-academy .pb-hero-media { position: relative; min-width: 0; }
+.tpl-academy .pb-hero-media:before { content: ""; position: absolute; width: 58%; height: 58%; right: -14px; bottom: -14px; background: var(--pb-color-accent2); border-radius: 28px; }
+.tpl-academy .pb-hero-media .pb-img { position: relative; aspect-ratio: 4 / 5; max-height: 560px; border-radius: 28px 28px 110px 28px; }
+
+/* Three quick facts, floating over the edge of the hero */
+.tpl-academy.sk-strip { margin-top: -48px; position: relative; z-index: 1; padding-top: 0; padding-bottom: clamp(24px, 4vw, 48px); }
+.tpl-academy.sk-strip .pb-cards { gap: 0; background: var(--pb-color-card); border-radius: 20px; overflow: hidden; box-shadow: 0 18px 50px -18px rgba(11, 27, 77, .38); }
+.tpl-academy.sk-strip .pb-card { background: none; border: 0; border-left: 1px solid var(--pb-color-line); border-radius: 0; padding: 26px 28px; }
+.tpl-academy.sk-strip .pb-card:first-child { border-left: 0; }
+.tpl-academy.sk-strip .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-academy.sk-strip .pb-card h3 { color: var(--pb-color-accent); font-size: 1.1rem; }
+
+/* Subjects: tinted tiles with a coloured top edge */
+.tpl-academy.sk-subjects .pb-cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.tpl-academy.sk-subjects .pb-card { border: 0; border-top: 6px solid var(--pb-color-accent); border-radius: 18px; padding: 26px; background: var(--pb-color-band); }
+.tpl-academy.sk-subjects .pb-card:nth-child(even) { border-top-color: var(--pb-color-accent2); }
+.tpl-academy.sk-subjects .pb-card h3 { font-size: 1.3rem; }
+
+/* Fees */
+.tpl-academy .pb-plan { border-radius: 22px; padding: 30px; }
+.tpl-academy .pb-plan .pb-btn { background: var(--pb-color-heading); color: #fff; }
+.tpl-academy .pb-plan.is-featured { background: var(--pb-color-accent); border-color: var(--pb-color-accent); color: #fff; box-shadow: 0 24px 50px -20px rgba(29, 78, 216, .65); }
+.tpl-academy .pb-plan.is-featured h3, .tpl-academy .pb-plan.is-featured .pb-price { color: #fff; }
+.tpl-academy .pb-plan.is-featured .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-academy .pb-plan.is-featured li { border-top-color: rgba(255, 255, 255, .28); }
+.tpl-academy .pb-plan.is-featured li:before { background: var(--pb-color-accent2); }
+.tpl-academy .pb-plan.is-featured .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Timetable */
+.tpl-academy .pb-hours-list { background: var(--pb-color-card); border-radius: 20px; padding: 6px 28px; border: 1px solid var(--pb-color-line); }
+.tpl-academy .pb-hours-row:last-child { border-bottom: 0; }
+
+/* Enrol steps */
+.tpl-academy .pb-steps-list li:before { border-radius: 14px; background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Teacher */
+.tpl-academy .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 28px; }
+.tpl-academy.sk-reverse .pb-about-media { order: 2; }
+
+/* Questions */
+.tpl-academy .pb-faq details { background: var(--pb-color-band); border: 0; border-radius: 14px; padding: 16px 22px; margin-bottom: 10px; }
+.tpl-academy .pb-faq summary { font-weight: 700; }
+
+/* Closing call to action */
+.tpl-academy .pb-cta-band { background: var(--pb-color-accent); border-radius: 28px; }
+.tpl-academy .pb-cta-band .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-academy .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-academy .pb-contactsec { border-radius: 24px; }
+
+@media (max-width: 860px) {
+  .tpl-academy .pb-hero, .tpl-academy .pb-about { grid-template-columns: 1fr; }
+  .tpl-academy.sk-reverse .pb-about-media { order: 0; }
+  .tpl-academy .pb-hero-media .pb-img { max-height: 420px; }
+}
+@media (max-width: 700px) {
+  .tpl-academy.sk-strip .pb-card { border-left: 0; border-top: 1px solid var(--pb-color-line); }
+  .tpl-academy.sk-strip .pb-card:first-child { border-top: 0; }
+}

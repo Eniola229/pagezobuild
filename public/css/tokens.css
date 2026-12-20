@@ -1,0 +1,19 @@
+/* Pagezo design tokens. Colours are defined once, here. Nothing else hard-codes a brand colour. */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --pz-navy:#0F172A;
+  --pz-coral:#FF6B5B;
+  --pz-coral-hover:#F2574A;
+  --pz-coral-text:#D93A2B;      /* link colour on light backgrounds */
+  --pz-surface:#F1F5F9;
+  --pz-dark-bg:#0B1120;
+  --pz-dark-surface:#111B30;
+  --pz-tint-1:#FFE9E6;
+  --pz-tint-2:#E6EEFB;
+  --pz-tint-3:#E4F4EC;
+  --pz-font-head:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  --pz-font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}

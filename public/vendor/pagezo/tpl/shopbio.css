@@ -1,0 +1,50 @@
+/* Shop Bio: a bright orange page with one white "shop sheet" down the middle, dark footer below.
+ * Every rule is scoped under .tpl-shopbio. */
+
+.tpl-shopbio h1, .tpl-shopbio h2, .tpl-shopbio h3 { font-weight: 800; letter-spacing: -.025em; }
+.tpl-shopbio .pb-btn { border-radius: 999px; padding: 12px 22px; font-weight: 700; }
+.tpl-shopbio .pb-card:hover { transform: none; box-shadow: none; }
+
+/* The sheet: every section except the footer is a white column on the orange page */
+.tpl-shopbio.pb { max-width: 560px; background: #fff; padding-top: clamp(20px, 5vw, 36px); padding-bottom: clamp(20px, 5vw, 36px); }
+#pb-main > .tpl-shopbio.pb:first-child { margin-top: clamp(0px, 3vw, 28px); border-radius: 26px 26px 0 0; }
+#pb-main > .tpl-shopbio.pb:nth-last-child(2) { border-radius: 0 0 26px 26px; margin-bottom: clamp(0px, 3vw, 28px); }
+.tpl-shopbio.pb[data-block-type="footer"] { max-width: none; padding: 0; background: none; border-radius: 0; margin-top: clamp(24px, 4vw, 40px); }
+
+/* Shop profile and link tiles */
+.tpl-shopbio .pb-links { max-width: none; padding-top: 4px; }
+.tpl-shopbio .pb-links .pb-img { width: 112px; height: 112px; border: 4px solid var(--pb-color-accent); margin-bottom: 18px; }
+.tpl-shopbio .pb-links h1 { font-size: clamp(1.7rem, 6vw, 2.3rem); }
+.tpl-shopbio .pb-links-bio { color: var(--pb-color-text); }
+.tpl-shopbio .pb-tile { display: block; text-align: center; border: 0; border-radius: 999px; background: var(--pb-color-band); color: var(--pb-color-heading); padding: 15px 20px; font-size: 1.02rem; margin-bottom: 12px; }
+.tpl-shopbio .pb-tile:hover { background: #ffe1cc; }
+.tpl-shopbio .pb-tile:first-of-type { background: var(--pb-color-accent); color: #fff; }
+.tpl-shopbio .pb-tile:first-of-type:hover { background: #a73509; }
+
+/* Top picks: two across, square pictures */
+.tpl-shopbio .pb-head.center { max-width: none; }
+.tpl-shopbio .pb-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tpl-shopbio .pb-prod { border: 0; border-radius: 18px; background: var(--pb-color-band); }
+.tpl-shopbio .pb-prod .pb-img { aspect-ratio: 1 / 1; }
+.tpl-shopbio .pb-prod-body { padding: 14px; }
+.tpl-shopbio .pb-prod h3 { font-size: 1rem; margin-bottom: 2px; }
+.tpl-shopbio .pb-prod-body p { font-size: .86rem; }
+.tpl-shopbio .pb-prod-foot { padding-top: 10px; flex-direction: column; align-items: stretch; gap: 8px; }
+.tpl-shopbio .pb-price { color: var(--pb-color-heading); font-size: 1.05rem; }
+.tpl-shopbio .pb-prod-foot .pb-btn { text-align: center; padding: 9px 12px; font-size: .88rem; }
+.tpl-shopbio .pb-tag { background: #fff; color: var(--pb-color-accent); }
+
+/* How to order */
+.tpl-shopbio .pb-steps-list { grid-template-columns: 1fr; gap: 18px; }
+.tpl-shopbio .pb-steps-list li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; }
+.tpl-shopbio .pb-steps-list li:before { grid-row: 1 / span 2; margin: 0; }
+.tpl-shopbio .pb-steps-list h3 { margin: 0 0 2px; font-size: 1.05rem; }
+
+/* Delivery questions */
+.tpl-shopbio .pb-faq details { background: var(--pb-color-band); border: 0; border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+.tpl-shopbio .pb-faq summary { font-weight: 700; }
+
+/* Contact */
+.tpl-shopbio .pb-contactsec { background: var(--pb-color-band); border-radius: 18px; padding: clamp(20px, 5vw, 32px); }
+.tpl-shopbio .pb-contactsec .pb-contact-grid { grid-template-columns: 1fr; }
+.tpl-shopbio .pb-contact-row { border-bottom-color: var(--pb-color-line); }

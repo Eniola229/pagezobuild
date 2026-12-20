@@ -1,0 +1,91 @@
+/* Designer: light grey studio, ink type and one electric violet. Oversized headline, masonry work grid, tile services.
+ * Every rule is scoped under .tpl-designer. */
+
+.tpl-designer h1, .tpl-designer h2 { font-weight: 500; letter-spacing: -.03em; }
+.tpl-designer h3 { font-weight: 700; letter-spacing: -.01em; }
+.tpl-designer .pb-btn { border-radius: 999px; padding: 14px 28px; }
+.tpl-designer .pb-btn-ghost { color: var(--pb-color-heading); }
+.tpl-designer .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-designer .pb-eyebrow { color: var(--pb-color-accent); }
+
+/* Full-width tinted strip */
+.tpl-designer.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-designer .pb-nav-brand { font-family: var(--pb-font-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.tpl-designer .pb-nav-links a { font-weight: 600; }
+.tpl-designer .pb-nav-links a:hover { color: var(--pb-color-accent); }
+.tpl-designer .pb-nav .pb-nav-cta { background: var(--pb-color-heading); color: #fff; }
+
+/* Hero: type only, as large as the page allows */
+.tpl-designer .pb-hero { text-align: left; padding-top: clamp(40px, 8vw, 110px); padding-bottom: 0; }
+.tpl-designer .pb-hero h1 { font-size: clamp(2.8rem, 8.4vw, 7rem); line-height: .98; max-width: 13ch; margin-bottom: .35em; }
+.tpl-designer .pb-hero-text p { font-size: 1.2rem; max-width: 46ch; }
+.tpl-designer .pb-hero-text .pb-note { margin-top: 18px; }
+
+/* Selected work: masonry columns, each picture its own shape */
+.tpl-designer .pb-gallery { display: block; column-count: 3; column-gap: 18px; }
+.tpl-designer .pb-gallery figure { break-inside: avoid; margin: 0 0 22px; }
+.tpl-designer .pb-gallery .pb-img { aspect-ratio: 4 / 5; border-radius: 2px; }
+.tpl-designer .pb-gallery figure:nth-child(2n) .pb-img { aspect-ratio: 1 / 1; }
+.tpl-designer .pb-gallery figure:nth-child(3n) .pb-img { aspect-ratio: 3 / 4; }
+.tpl-designer .pb-gallery figcaption { text-align: left; opacity: .85; font-size: .95rem; margin-top: 8px; }
+
+/* What I do: four tall tiles */
+.tpl-designer[data-block-type="features"] .pb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tpl-designer[data-block-type="features"] .pb-card { display: flex; flex-direction: column; justify-content: flex-end; min-height: 260px; padding: clamp(22px, 3vw, 36px); border: 0; border-radius: 6px; background: var(--pb-color-card); }
+.tpl-designer[data-block-type="features"] .pb-card:nth-child(2) { background: var(--pb-color-accent); color: #fff; }
+.tpl-designer[data-block-type="features"] .pb-card:nth-child(3) { background: var(--pb-color-heading); color: #fff; }
+.tpl-designer[data-block-type="features"] .pb-card:nth-child(2) h3, .tpl-designer[data-block-type="features"] .pb-card:nth-child(3) h3 { color: #fff; }
+.tpl-designer[data-block-type="features"] .pb-card h3 { font-family: var(--pb-font-heading); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -.02em; }
+.tpl-designer[data-block-type="features"] .pb-card p { max-width: 36ch; opacity: .9; }
+
+/* About */
+.tpl-designer .pb-about { grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 80px); }
+.tpl-designer .pb-about-media .pb-img { aspect-ratio: 3 / 4; border-radius: 2px; }
+.tpl-designer.sk-reverse .pb-about { grid-template-columns: 1.2fr .8fr; }
+.tpl-designer.sk-reverse .pb-about-media { order: 2; }
+.tpl-designer .pb-about-text h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+
+/* Process */
+.tpl-designer .pb-steps-list li { border-top: 1px solid var(--pb-color-heading); padding-top: 18px; }
+.tpl-designer .pb-steps-list li:before { background: none; color: var(--pb-color-heading); border: 1.5px solid var(--pb-color-heading); }
+
+/* Rates */
+.tpl-designer .pb-plan { background: none; border: 0; border-top: 3px solid var(--pb-color-accent); border-radius: 0; padding: 22px 0 0; }
+.tpl-designer .pb-plan h3 { font-family: var(--pb-font-heading); font-weight: 500; font-size: 1.6rem; }
+.tpl-designer .pb-price { color: var(--pb-color-heading); }
+.tpl-designer .pb-plan .pb-btn { background: var(--pb-color-heading); color: #fff; }
+
+/* Questions */
+.tpl-designer .pb-faq { max-width: 860px; margin: 0; }
+.tpl-designer .pb-faq details { border-bottom: 1px solid var(--pb-color-line); padding: 18px 0; }
+.tpl-designer .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.2rem; }
+.tpl-designer .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-designer .pb-faq summary:after { content: "+"; position: absolute; right: 4px; top: -4px; font-size: 1.6rem; font-weight: 400; color: var(--pb-color-accent); }
+.tpl-designer .pb-faq details[open] summary:after { content: "\2212"; }
+
+/* Closing call to action */
+.tpl-designer .pb-cta-band { border-radius: 6px; padding: clamp(40px, 8vw, 96px) clamp(20px, 5vw, 64px); }
+.tpl-designer .pb-cta-band h2 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 16ch; margin-left: auto; margin-right: auto; }
+.tpl-designer .pb-cta-band .pb-btn { background: var(--pb-color-accent); color: #fff; }
+.tpl-designer .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-designer .pb-contactsec { border-radius: 6px; }
+
+@media (max-width: 900px) {
+  .tpl-designer .pb-gallery { column-count: 2; }
+  .tpl-designer .pb-about, .tpl-designer.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-designer.sk-reverse .pb-about-media { order: 0; }
+  .tpl-designer .pb-about-media .pb-img { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .tpl-designer .pb-gallery { column-count: 1; }
+  .tpl-designer[data-block-type="features"] .pb-cards { grid-template-columns: 1fr; }
+  .tpl-designer[data-block-type="features"] .pb-card { min-height: 200px; }
+}

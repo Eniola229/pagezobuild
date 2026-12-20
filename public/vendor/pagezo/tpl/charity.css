@@ -1,0 +1,90 @@
+/* Charity: white, forest green and a gold highlight. A full-width photo with a message card on it.
+ * Every rule is scoped under .tpl-charity. */
+
+.tpl-charity h1, .tpl-charity h2, .tpl-charity h3 { font-weight: 700; letter-spacing: -.01em; }
+.tpl-charity p { line-height: 1.75; }
+.tpl-charity .pb-btn { border-radius: 6px; padding: 14px 26px; font-weight: 600; }
+.tpl-charity .pb-btn-ghost { color: var(--pb-color-accent); }
+.tpl-charity .pb-card:hover { transform: none; box-shadow: none; }
+
+/* Full-width tinted strip */
+.tpl-charity.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-charity .pb-nav-brand { font-size: 1.45rem; color: var(--pb-color-accent); }
+.tpl-charity .pb-nav-links a { font-weight: 600; }
+.tpl-charity .pb-nav-links a:hover { color: var(--pb-color-accent); }
+.tpl-charity .pb-nav .pb-nav-cta { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Hero: one wide photograph, the message sits on a white card */
+.tpl-charity.pb[data-block-type="hero"] { max-width: none; padding: 0; margin-top: 8px; }
+.tpl-charity .pb-hero.v-charity { display: grid; text-align: left; padding: 0; min-height: clamp(520px, 78vh, 720px); }
+.tpl-charity .pb-hero.v-charity > * { grid-area: 1 / 1; min-width: 0; }
+.tpl-charity .pb-hero.v-charity .pb-hero-media .pb-img { height: 100%; min-height: clamp(520px, 78vh, 720px); border-radius: 0; aspect-ratio: auto; }
+.tpl-charity .pb-hero.v-charity .pb-hero-text {
+  z-index: 1; align-self: end; justify-self: start; max-width: 560px;
+  margin: clamp(16px, 5vw, 64px) 0 clamp(16px, 5vw, 64px) max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding: clamp(24px, 4vw, 44px); background: var(--pb-color-card); border-radius: 6px; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45);
+}
+.tpl-charity .pb-hero.v-charity h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.08; }
+.tpl-charity .pb-hero.v-charity .pb-hero-text p { font-size: 1.1rem; opacity: .92; }
+.tpl-charity .pb-hero.v-charity .pb-btn:not(.pb-btn-ghost) { background: var(--pb-color-accent); }
+
+/* Where your gift goes: open columns */
+.tpl-charity[data-block-type="features"] .pb-card { background: none; border: 0; border-top: 4px solid var(--pb-color-accent); border-radius: 0; padding: 18px 0 0; }
+.tpl-charity[data-block-type="features"] .pb-card h3 { font-size: 1.35rem; }
+
+/* Our work */
+.tpl-charity .pb-about { grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 72px); }
+.tpl-charity .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 6px; }
+.tpl-charity.sk-reverse .pb-about-media { order: 2; }
+.tpl-charity.sk-reverse .pb-about { grid-template-columns: 1.1fr .9fr; }
+
+/* Programmes */
+.tpl-charity .pb-gallery { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.tpl-charity .pb-gallery .pb-img { aspect-ratio: 4 / 3; border-radius: 6px; }
+.tpl-charity .pb-gallery figcaption { text-align: left; font-size: .98rem; font-weight: 600; opacity: .9; margin-top: 10px; }
+
+/* Ways to give */
+.tpl-charity .pb-plan { border-radius: 8px; padding: 28px; }
+.tpl-charity .pb-plan .pb-price { color: var(--pb-color-heading); }
+.tpl-charity .pb-plan.is-featured { border: 2px solid var(--pb-color-accent2); box-shadow: 0 20px 44px -24px rgba(22, 101, 52, .5); }
+.tpl-charity .pb-plan .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-charity .pb-plan .pb-btn { width: 100%; text-align: center; }
+
+/* How we use gifts */
+.tpl-charity .pb-steps-list li { border-top: 3px solid var(--pb-color-accent); padding-top: 16px; }
+.tpl-charity .pb-steps-list li:before { width: auto; height: auto; display: block; border-radius: 0; background: none; color: var(--pb-color-accent); font-size: 2.4rem; line-height: 1; margin-bottom: 8px; }
+
+/* Questions */
+.tpl-charity .pb-faq { max-width: 860px; margin: 0; }
+.tpl-charity .pb-faq details { border-bottom: 1px solid var(--pb-color-line); padding: 18px 0; }
+.tpl-charity .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.1rem; font-weight: 700; }
+.tpl-charity .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-charity .pb-faq summary:after { content: "+"; position: absolute; right: 4px; top: -4px; font-size: 1.6rem; font-weight: 400; color: var(--pb-color-accent); }
+.tpl-charity .pb-faq details[open] summary:after { content: "\2212"; }
+
+/* Closing call to action */
+.tpl-charity .pb-cta-band { border-radius: 8px; padding: clamp(36px, 7vw, 84px) clamp(20px, 5vw, 64px); }
+.tpl-charity .pb-cta-band .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-charity .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-charity .pb-contactsec { border-radius: 8px; }
+
+@media (max-width: 860px) {
+  .tpl-charity .pb-about, .tpl-charity.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-charity.sk-reverse .pb-about-media { order: 0; }
+}
+@media (max-width: 640px) {
+  .tpl-charity .pb-hero.v-charity { min-height: 0; }
+  .tpl-charity .pb-hero.v-charity > * { grid-area: auto; }
+  .tpl-charity .pb-hero.v-charity { grid-template-rows: auto auto; }
+  .tpl-charity .pb-hero.v-charity .pb-hero-media { grid-row: 1; }
+  .tpl-charity .pb-hero.v-charity .pb-hero-media .pb-img { min-height: 260px; max-height: 320px; }
+  .tpl-charity .pb-hero.v-charity .pb-hero-text { grid-row: 2; margin: -32px 14px 0; justify-self: stretch; position: relative; }
+}

@@ -1,0 +1,89 @@
+/* Lingua: a friendly language school. Pale cyan, deep teal-blue type, coral dots, pill shapes and an organic photo shape.
+ * Every rule is scoped under .tpl-lingua. */
+
+.tpl-lingua h1, .tpl-lingua h2, .tpl-lingua h3 { font-weight: 700; letter-spacing: -.025em; }
+.tpl-lingua .pb-btn { border-radius: 999px; padding: 14px 28px; font-weight: 700; }
+.tpl-lingua .pb-btn-ghost { color: var(--pb-color-accent); }
+.tpl-lingua .pb-card:hover { transform: none; box-shadow: none; }
+
+/* Full-width tinted strip */
+.tpl-lingua.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-lingua .pb-nav-brand { color: var(--pb-color-accent); font-weight: 800; letter-spacing: -.03em; }
+.tpl-lingua .pb-nav-links a { font-weight: 600; }
+.tpl-lingua .pb-nav-links a:hover { color: var(--pb-color-accent); }
+.tpl-lingua .pb-nav .pb-nav-cta { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Hero: text left, photo in an organic shape with a coral disc behind it */
+.tpl-lingua .pb-hero.v-lingua { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 64px); align-items: center; text-align: left; padding-top: clamp(24px, 5vw, 64px); }
+.tpl-lingua .pb-hero.v-lingua h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); line-height: 1.04; }
+.tpl-lingua .pb-hero.v-lingua .pb-hero-text p { font-size: 1.15rem; max-width: 46ch; }
+.tpl-lingua .pb-hero.v-lingua .pb-eyebrow { color: var(--pb-color-accent); }
+.tpl-lingua .pb-hero-media { position: relative; min-width: 0; }
+.tpl-lingua .pb-hero-media:before { content: ""; position: absolute; width: 46%; aspect-ratio: 1 / 1; right: -8px; top: -14px; border-radius: 50%; background: var(--pb-color-accent2); }
+.tpl-lingua .pb-hero-media .pb-img { position: relative; aspect-ratio: 1 / 1; max-height: 560px; border-radius: 58% 42% 46% 54% / 52% 46% 54% 48%; }
+
+/* Language chips */
+.tpl-lingua.sk-chips .pb-cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.tpl-lingua.sk-chips .pb-card { display: block; padding: 20px 24px; border: 1px solid var(--pb-color-line); border-radius: 26px; background: var(--pb-color-card); }
+.tpl-lingua.sk-chips .pb-card h3 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; margin-bottom: 4px; }
+.tpl-lingua.sk-chips .pb-card h3:before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--pb-color-accent2); }
+.tpl-lingua.sk-chips .pb-card p { font-size: .92rem; padding-left: 22px; }
+
+/* Levels path */
+.tpl-lingua .pb-steps-list { gap: 28px 24px; }
+.tpl-lingua .pb-steps-list li { position: relative; padding-top: 4px; }
+.tpl-lingua .pb-steps-list li:before { width: 52px; height: 52px; font-size: 1.2rem; margin-bottom: 14px; }
+.tpl-lingua .pb-steps-list li:not(:last-child):after { content: ""; position: absolute; top: 30px; left: 64px; right: -12px; height: 0; border-top: 2px dashed var(--pb-color-accent2); }
+
+/* About */
+.tpl-lingua .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 40px; }
+.tpl-lingua.sk-reverse .pb-about-media { order: 2; }
+
+/* Schedule */
+.tpl-lingua .pb-hours-list { background: var(--pb-color-card); border-radius: 28px; padding: 8px 28px; max-width: 760px; }
+.tpl-lingua .pb-hours-row:last-child { border-bottom: 0; }
+
+/* Course list */
+.tpl-lingua .pb-menu-group { background: var(--pb-color-card); border: 1px solid var(--pb-color-line); border-radius: 26px; padding: 24px 26px; }
+.tpl-lingua .pb-menu-group h3 { color: var(--pb-color-accent); }
+.tpl-lingua .pb-menu-price { color: var(--pb-color-heading); }
+
+/* Teachers */
+.tpl-lingua.sk-people .pb-card { text-align: center; border: 0; background: none; padding: 0; }
+.tpl-lingua.sk-people .pb-card .pb-img { aspect-ratio: 1 / 1; border-radius: 50%; max-width: 210px; margin: 0 auto 16px; }
+.tpl-lingua.sk-people .pb-card h3 { font-size: 1.25rem; }
+
+/* Lesson packs */
+.tpl-lingua .pb-plan { border-radius: 30px; padding: 30px; }
+.tpl-lingua .pb-plan .pb-price { color: var(--pb-color-heading); }
+.tpl-lingua .pb-plan.is-featured { background: var(--pb-color-accent); border-color: var(--pb-color-accent); color: #fff; }
+.tpl-lingua .pb-plan.is-featured h3, .tpl-lingua .pb-plan.is-featured .pb-price { color: #fff; }
+.tpl-lingua .pb-plan.is-featured li { border-top-color: rgba(255, 255, 255, .28); }
+.tpl-lingua .pb-plan.is-featured li:before { background: var(--pb-color-accent2); }
+.tpl-lingua .pb-plan.is-featured .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-lingua .pb-plan .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Questions */
+.tpl-lingua .pb-faq details { background: var(--pb-color-band); border: 0; border-radius: 22px; padding: 16px 24px; margin-bottom: 10px; }
+.tpl-lingua .pb-faq summary { font-weight: 700; }
+
+/* Closing call to action */
+.tpl-lingua .pb-cta-band { background: var(--pb-color-accent); border-radius: 40px; }
+.tpl-lingua .pb-cta-band .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-lingua .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-lingua .pb-contactsec { border-radius: 36px; }
+
+@media (max-width: 860px) {
+  .tpl-lingua .pb-hero.v-lingua, .tpl-lingua .pb-about, .tpl-lingua.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-lingua.sk-reverse .pb-about-media { order: 0; }
+  .tpl-lingua .pb-hero-media .pb-img { max-height: 420px; }
+  .tpl-lingua .pb-steps-list li:not(:last-child):after { display: none; }
+}

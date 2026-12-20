@@ -1,0 +1,85 @@
+/* PawHaus: playful pet care. Sunshine yellow, berry pink and plum type, soft serif, tilted photo cards.
+ * Every rule is scoped under .tpl-pawhaus. */
+
+.tpl-pawhaus h1, .tpl-pawhaus h2, .tpl-pawhaus h3 { font-weight: 700; letter-spacing: -.015em; }
+.tpl-pawhaus .pb-btn { border-radius: 999px; padding: 14px 28px; font-weight: 600; }
+.tpl-pawhaus .pb-btn-ghost { color: var(--pb-color-accent); }
+.tpl-pawhaus .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-pawhaus .pb-eyebrow { color: var(--pb-color-accent); }
+
+/* Full-width tinted strip */
+.tpl-pawhaus.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-pawhaus .pb-nav-brand { color: var(--pb-color-accent); font-size: 1.5rem; font-weight: 700; }
+.tpl-pawhaus .pb-nav-links a { font-weight: 600; }
+.tpl-pawhaus .pb-nav-links a:hover { color: var(--pb-color-accent); }
+.tpl-pawhaus .pb-nav .pb-nav-cta { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* Hero: a big rounded photo with a yellow disc and a sticker line */
+.tpl-pawhaus .pb-hero.v-pawhaus { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 5vw, 64px); align-items: center; text-align: left; padding-top: clamp(24px, 5vw, 64px); }
+.tpl-pawhaus .pb-hero.v-pawhaus h1 { font-size: clamp(2.5rem, 5.6vw, 4.2rem); line-height: 1.03; }
+.tpl-pawhaus .pb-hero.v-pawhaus .pb-hero-text p { font-size: 1.15rem; max-width: 46ch; }
+.tpl-pawhaus .pb-hero .pb-note { display: inline-block; margin-top: 18px; padding: 7px 16px; border-radius: 999px; background: var(--pb-color-accent2); color: var(--pb-color-heading); font-weight: 600; opacity: 1; transform: rotate(-1.5deg); }
+.tpl-pawhaus .pb-hero-media { position: relative; min-width: 0; }
+.tpl-pawhaus .pb-hero-media:before { content: ""; position: absolute; width: 70%; aspect-ratio: 1 / 1; left: -26px; bottom: -22px; border-radius: 50%; background: var(--pb-color-accent2); }
+.tpl-pawhaus .pb-hero-media .pb-img { position: relative; aspect-ratio: 4 / 5; max-height: 560px; border-radius: 160px 160px 36px 36px; }
+
+/* Services */
+.tpl-pawhaus[data-block-type="features"] .pb-cards { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.tpl-pawhaus[data-block-type="features"] .pb-card { background: var(--pb-color-band); border: 0; border-radius: 30px; padding: 28px; }
+.tpl-pawhaus[data-block-type="features"] .pb-card:nth-child(even) { background: var(--pb-color-card); border: 2px solid var(--pb-color-accent2); }
+.tpl-pawhaus[data-block-type="features"] .pb-card h3 { font-size: 1.35rem; }
+
+/* How it works */
+.tpl-pawhaus .pb-steps-list li:before { width: 50px; height: 50px; font-size: 1.2rem; }
+
+/* Photos: snapshots, each slightly tilted */
+.tpl-pawhaus .pb-gallery { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px; }
+.tpl-pawhaus .pb-gallery figure { background: #fff; padding: 12px 12px 6px; box-shadow: 0 16px 34px -18px rgba(58, 16, 48, .45); transform: rotate(-1.5deg); border-radius: 8px; }
+.tpl-pawhaus .pb-gallery figure:nth-child(even) { transform: rotate(1.5deg); }
+.tpl-pawhaus .pb-gallery .pb-img { aspect-ratio: 1 / 1; border-radius: 4px; }
+.tpl-pawhaus .pb-gallery figcaption { opacity: 1; font-family: var(--pb-font-heading); font-size: 1rem; padding: 8px 0; color: var(--pb-color-heading); }
+
+/* Price lists */
+.tpl-pawhaus .pb-menu-group { background: var(--pb-color-band); border-radius: 28px; padding: 26px 28px; }
+.tpl-pawhaus .pb-menu-group h3 { color: var(--pb-color-accent); border-bottom-color: var(--pb-color-accent2); }
+.tpl-pawhaus .pb-menu-price { color: var(--pb-color-heading); }
+.tpl-pawhaus .pb-menu-dots { border-bottom-color: var(--pb-color-accent2); }
+
+/* Packages */
+.tpl-pawhaus .pb-plan { border-radius: 30px; padding: 30px; }
+.tpl-pawhaus .pb-plan .pb-price { color: var(--pb-color-heading); }
+.tpl-pawhaus .pb-plan.is-featured { background: var(--pb-color-accent); border-color: var(--pb-color-accent); color: #fff; }
+.tpl-pawhaus .pb-plan.is-featured h3, .tpl-pawhaus .pb-plan.is-featured .pb-price { color: #fff; }
+.tpl-pawhaus .pb-plan.is-featured li { border-top-color: rgba(255, 255, 255, .3); }
+.tpl-pawhaus .pb-plan.is-featured li:before { background: var(--pb-color-accent2); }
+.tpl-pawhaus .pb-plan.is-featured .pb-btn { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+.tpl-pawhaus .pb-plan .pb-tag { background: var(--pb-color-accent2); color: var(--pb-color-heading); }
+
+/* About */
+.tpl-pawhaus .pb-about-media .pb-img { aspect-ratio: 5 / 4; border-radius: 36px; }
+.tpl-pawhaus.sk-reverse .pb-about-media { order: 2; }
+
+/* Questions */
+.tpl-pawhaus .pb-faq details { background: var(--pb-color-band); border: 0; border-radius: 22px; padding: 16px 24px; margin-bottom: 10px; }
+.tpl-pawhaus .pb-faq summary { font-weight: 700; font-family: var(--pb-font-heading); font-size: 1.1rem; }
+
+/* Closing call to action: sunshine yellow with plum type */
+.tpl-pawhaus .pb-cta-band { background: var(--pb-color-accent2); color: var(--pb-color-heading); border-radius: 44px; }
+.tpl-pawhaus .pb-cta-band h2, .tpl-pawhaus .pb-cta-band p { color: var(--pb-color-heading); }
+.tpl-pawhaus .pb-cta-band .pb-btn { background: var(--pb-color-accent); color: #fff; }
+.tpl-pawhaus .pb-cta-band .pb-btn-ghost { background: transparent; color: var(--pb-color-heading); box-shadow: inset 0 0 0 2px var(--pb-color-heading); }
+
+/* Contact */
+.tpl-pawhaus .pb-contactsec { border-radius: 36px; }
+
+@media (max-width: 860px) {
+  .tpl-pawhaus .pb-hero.v-pawhaus, .tpl-pawhaus .pb-about, .tpl-pawhaus.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-pawhaus.sk-reverse .pb-about-media { order: 0; }
+  .tpl-pawhaus .pb-hero-media .pb-img { max-height: 420px; }
+}

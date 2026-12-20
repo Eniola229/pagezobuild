@@ -1,0 +1,75 @@
+/* Community Fund: white, harbour blue and a warm coral. Big plain headline, a connected three-step process.
+ * Every rule is scoped under .tpl-communityfund. */
+
+.tpl-communityfund h1, .tpl-communityfund h2, .tpl-communityfund h3 { font-weight: 700; letter-spacing: -.025em; }
+.tpl-communityfund .pb-btn { border-radius: 999px; padding: 14px 28px; font-weight: 700; }
+.tpl-communityfund .pb-btn-ghost { color: var(--pb-color-accent); }
+.tpl-communityfund .pb-card:hover { transform: none; box-shadow: none; }
+
+/* Full-width tinted strip */
+.tpl-communityfund.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-communityfund .pb-nav-brand { font-weight: 800; letter-spacing: -.03em; color: var(--pb-color-accent); }
+.tpl-communityfund .pb-nav-links a { font-weight: 600; }
+.tpl-communityfund .pb-nav .pb-nav-cta { background: var(--pb-color-accent2); color: #fff; }
+
+/* Hero: one short sentence, set very large */
+.tpl-communityfund .pb-hero { text-align: left; padding-top: clamp(40px, 8vw, 110px); }
+.tpl-communityfund .pb-hero h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: .96; max-width: 11ch; margin-bottom: .3em; }
+.tpl-communityfund .pb-hero-text p { font-size: 1.25rem; max-width: 52ch; }
+.tpl-communityfund .pb-hero .pb-eyebrow { color: var(--pb-color-accent2); }
+
+/* This quarter's project */
+.tpl-communityfund .pb-about { grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); }
+.tpl-communityfund .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 20px; }
+.tpl-communityfund.sk-reverse .pb-about-media { order: 2; }
+.tpl-communityfund .pb-about-text .pb-eyebrow { color: var(--pb-color-accent2); }
+
+/* How it works: three steps joined by a line */
+.tpl-communityfund .pb-steps-list { gap: 28px 40px; }
+.tpl-communityfund .pb-steps-list li { position: relative; padding-top: 70px; }
+.tpl-communityfund .pb-steps-list li:before { position: absolute; top: 0; left: 0; width: 56px; height: 56px; font-size: 1.4rem; margin: 0; }
+.tpl-communityfund .pb-steps-list li:not(:last-child):after { content: ""; position: absolute; top: 27px; left: 70px; right: -34px; height: 2px; background: var(--pb-color-line); }
+.tpl-communityfund .pb-steps-list h3 { font-size: 1.35rem; }
+
+/* Ways to take part: tiles with a coloured top edge */
+.tpl-communityfund[data-block-type="features"] .pb-card { border: 0; border-top: 6px solid var(--pb-color-accent); border-radius: 16px; padding: 26px; background: var(--pb-color-band); }
+.tpl-communityfund[data-block-type="features"] .pb-card:nth-child(2) { border-top-color: var(--pb-color-accent2); }
+.tpl-communityfund[data-block-type="features"] .pb-card:nth-child(3) { border-top-color: var(--pb-color-heading); }
+.tpl-communityfund[data-block-type="features"] .pb-card h3 { font-size: 1.35rem; }
+
+/* Past projects */
+.tpl-communityfund .pb-gallery { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.tpl-communityfund .pb-gallery .pb-img { aspect-ratio: 4 / 3; border-radius: 16px; }
+.tpl-communityfund .pb-gallery figcaption { text-align: left; font-weight: 600; opacity: .9; margin-top: 10px; }
+
+/* Our promise: one large statement */
+.tpl-communityfund .pb-text-wrap { max-width: 860px; margin: 0; border-left: 6px solid var(--pb-color-accent2); padding-left: clamp(18px, 4vw, 40px); }
+.tpl-communityfund .pb-text-wrap .pb-head { text-align: left; margin-left: 0; margin-bottom: 14px; }
+.tpl-communityfund .pb-text-wrap > p { font-size: clamp(1.2rem, 2.4vw, 1.7rem); line-height: 1.5; color: var(--pb-color-heading); }
+
+/* Questions */
+.tpl-communityfund .pb-faq details { background: var(--pb-color-band); border: 0; border-radius: 14px; padding: 16px 22px; margin-bottom: 10px; }
+.tpl-communityfund .pb-faq summary { font-weight: 700; }
+
+/* Closing call to action */
+.tpl-communityfund .pb-cta-band { background: var(--pb-color-accent); border-radius: 28px; }
+.tpl-communityfund .pb-cta-band .pb-btn { background: #fff; color: var(--pb-color-heading); }
+.tpl-communityfund .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-communityfund .pb-contactsec { border-radius: 24px; }
+
+@media (max-width: 860px) {
+  .tpl-communityfund .pb-about, .tpl-communityfund.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-communityfund.sk-reverse .pb-about-media { order: 0; }
+  .tpl-communityfund .pb-about-media .pb-img { max-height: 420px; }
+}
+@media (max-width: 700px) {
+  .tpl-communityfund .pb-steps-list li:not(:last-child):after { display: none; }
+}

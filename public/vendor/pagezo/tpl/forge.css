@@ -1,0 +1,97 @@
+/* Forge: strength coaching. White, deep navy, electric blue with an orange spark. Diagonal edges,
+ * heavy grotesk type, navy program cards.
+ * Every rule is scoped under .tpl-forge. */
+
+.tpl-forge h1, .tpl-forge h2, .tpl-forge h3 { font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+.tpl-forge h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); }
+.tpl-forge h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+.tpl-forge .pb-btn { border-radius: 6px; padding: 15px 28px; font-weight: 700; }
+.tpl-forge .pb-btn-ghost { color: var(--pb-color-heading); }
+.tpl-forge .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-forge .pb-eyebrow { color: var(--pb-color-accent2); font-weight: 700; }
+.tpl-forge .pb-eyebrow:before { content: ""; display: inline-block; width: 28px; height: 3px; margin-right: 10px; vertical-align: middle; background: var(--pb-color-accent2); }
+
+/* Diagonal tinted band */
+.tpl-forge.sk-diag {
+  max-width: none; background: var(--pb-color-band);
+  clip-path: polygon(0 clamp(24px, 4vw, 56px), 100% 0, 100% calc(100% - clamp(24px, 4vw, 56px)), 0 100%);
+  padding-top: calc(clamp(28px, 5vw, 72px) + clamp(24px, 4vw, 56px)); padding-bottom: calc(clamp(28px, 5vw, 72px) + clamp(24px, 4vw, 56px));
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px)); padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Plain full-width tinted strip */
+.tpl-forge.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-forge .pb-nav-brand { font-weight: 700; font-size: 1.45rem; letter-spacing: -.04em; }
+.tpl-forge .pb-nav-links a { font-weight: 600; }
+.tpl-forge .pb-nav-links a:hover { color: var(--pb-color-accent); }
+.tpl-forge .pb-nav .pb-nav-cta { background: var(--pb-color-accent2); color: #fff; }
+
+/* Hero: heavy headline left, a photo cut on the diagonal on the right */
+.tpl-forge .pb-hero.v-forge { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(20px, 4vw, 56px); align-items: center; text-align: left; padding-top: clamp(20px, 4vw, 56px); }
+.tpl-forge .pb-hero.v-forge .pb-hero-text p { font-size: 1.2rem; max-width: 46ch; }
+.tpl-forge .pb-hero-media { min-width: 0; position: relative; }
+.tpl-forge .pb-hero-media:before { content: ""; position: absolute; left: 6%; right: -3%; top: 4%; bottom: -3%; background: var(--pb-color-accent); clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+.tpl-forge .pb-hero-media .pb-img { position: relative; aspect-ratio: 4 / 5; max-height: 600px; border-radius: 0; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* Programs: navy cards with a picture on top */
+.tpl-forge.sk-programs .pb-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.tpl-forge.sk-programs .pb-card { background: var(--pb-color-heading); border: 0; border-radius: 6px; overflow: hidden; padding: 0 0 26px; color: #fff; }
+.tpl-forge.sk-programs .pb-card .pb-img { aspect-ratio: 3 / 2; border-radius: 0; margin: 0 0 20px; }
+.tpl-forge.sk-programs .pb-card h3, .tpl-forge.sk-programs .pb-card p { padding-left: 24px; padding-right: 24px; }
+.tpl-forge.sk-programs .pb-card h3 { color: #fff; font-size: 1.6rem; }
+.tpl-forge.sk-programs .pb-card p { color: #fff; opacity: .82; }
+
+/* Coaching steps */
+.tpl-forge .pb-steps-list { gap: 28px 32px; }
+.tpl-forge .pb-steps-list li { border-top: 3px solid var(--pb-color-heading); padding-top: 16px; }
+.tpl-forge .pb-steps-list li:before { width: auto; height: auto; display: block; border-radius: 0; background: none; color: var(--pb-color-accent2); font-size: 3.6rem; line-height: 1; font-weight: 700; letter-spacing: -.06em; margin-bottom: 8px; }
+
+/* About the coach */
+.tpl-forge .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 90%, 86% 100%, 0 100%); }
+.tpl-forge.sk-reverse .pb-about-media { order: 2; }
+.tpl-forge .pb-points li:before { border-color: var(--pb-color-accent2); }
+
+/* Weekly classes */
+.tpl-forge .pb-hours-list { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.tpl-forge .pb-hours-row { flex-direction: column; gap: 4px; padding: 20px; border: 0; border-left: 5px solid var(--pb-color-accent); background: var(--pb-color-card); border-radius: 4px; }
+.tpl-forge .pb-hours-row span { font-family: var(--pb-font-heading); font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.tpl-forge .pb-hours-row strong { text-align: left; font-weight: 500; }
+
+/* Plans */
+.tpl-forge .pb-plan { border-radius: 6px; padding: 30px; border: 2px solid var(--pb-color-heading); }
+.tpl-forge .pb-plan .pb-price { color: var(--pb-color-heading); }
+.tpl-forge .pb-plan .pb-btn { background: var(--pb-color-heading); color: #fff; width: 100%; text-align: center; }
+.tpl-forge .pb-plan.is-featured { background: var(--pb-color-heading); color: #fff; }
+.tpl-forge .pb-plan.is-featured h3, .tpl-forge .pb-plan.is-featured .pb-price { color: #fff; }
+.tpl-forge .pb-plan.is-featured li { border-top-color: rgba(255, 255, 255, .25); }
+.tpl-forge .pb-plan.is-featured .pb-btn { background: var(--pb-color-accent2); }
+.tpl-forge .pb-plan .pb-tag { background: var(--pb-color-accent2); color: #fff; border-radius: 3px; }
+
+/* Questions */
+.tpl-forge .pb-faq { max-width: 880px; margin: 0; }
+.tpl-forge .pb-faq details { border-bottom: 1px solid var(--pb-color-line); padding: 18px 0; }
+.tpl-forge .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
+.tpl-forge .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-forge .pb-faq summary:after { content: "+"; position: absolute; right: 4px; top: -4px; font-size: 1.7rem; font-weight: 400; color: var(--pb-color-accent2); }
+.tpl-forge .pb-faq details[open] summary:after { content: "\2212"; }
+
+/* Closing call to action */
+.tpl-forge .pb-cta-band { border-radius: 6px; padding: clamp(40px, 8vw, 90px) clamp(20px, 5vw, 64px); }
+.tpl-forge .pb-cta-band .pb-btn { background: var(--pb-color-accent2); }
+.tpl-forge .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+
+/* Contact */
+.tpl-forge .pb-contactsec { border-radius: 6px; }
+
+@media (max-width: 860px) {
+  .tpl-forge .pb-hero.v-forge, .tpl-forge .pb-about, .tpl-forge.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-forge.sk-reverse .pb-about-media { order: 0; }
+  .tpl-forge .pb-hero-media .pb-img { max-height: 440px; }
+  .tpl-forge .pb-about-media .pb-img { max-width: 440px; }
+}

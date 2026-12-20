@@ -1,0 +1,94 @@
+/* Restaurant: near-white page, deep green ink and a single chili red. A full-bleed dining photo,
+ * framed menu cards with double rules, and a mosaic gallery.
+ * Every rule is scoped under .tpl-restaurant. */
+
+.tpl-restaurant h1, .tpl-restaurant h2 { font-weight: 500; letter-spacing: .005em; }
+.tpl-restaurant h3 { font-weight: 700; }
+.tpl-restaurant h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+.tpl-restaurant p { line-height: 1.75; }
+.tpl-restaurant .pb-btn { border-radius: 2px; padding: 14px 28px; font-weight: 600; letter-spacing: .03em; }
+.tpl-restaurant .pb-btn-ghost { color: var(--pb-color-heading); }
+.tpl-restaurant .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-restaurant .pb-eyebrow { color: var(--pb-color-accent); font-weight: 600; }
+
+/* Full-width tinted strip */
+.tpl-restaurant.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-restaurant.pb[data-block-type="nav"] { padding-top: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--pb-color-line); }
+.tpl-restaurant .pb-nav { padding-bottom: 0; }
+.tpl-restaurant .pb-nav-brand { font-family: var(--pb-font-heading); font-size: 1.7rem; font-weight: 500; }
+.tpl-restaurant .pb-nav-links a { font-weight: 500; font-size: .95rem; }
+.tpl-restaurant .pb-nav-links a:hover { color: var(--pb-color-accent); }
+
+/* Hero: the dining room, headline centered over a soft dark wash */
+.tpl-restaurant.pb[data-block-type="hero"] { max-width: none; padding: 0; }
+.tpl-restaurant .pb-hero.cover { border-radius: 0; min-height: clamp(520px, 86vh, 800px); }
+.tpl-restaurant .pb-hero.cover .pb-hero-media .pb-img { border-radius: 0; height: 100%; min-height: clamp(520px, 86vh, 800px); }
+.tpl-restaurant .pb-hero.cover .pb-hero-text { justify-content: center; align-items: center; text-align: center; padding: clamp(32px, 6vw, 96px) 22px; background: rgba(10, 20, 15, .5); }
+.tpl-restaurant .pb-hero.cover h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1; max-width: 16ch; }
+.tpl-restaurant .pb-hero.cover .pb-hero-text p { color: #fff; font-size: 1.2rem; max-width: 46ch; }
+.tpl-restaurant .pb-hero.cover .pb-eyebrow { color: #fff; opacity: .9; }
+.tpl-restaurant .pb-hero.cover .pb-actions { justify-content: center; }
+.tpl-restaurant .pb-hero.cover .pb-btn-ghost { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); }
+
+/* Our kitchen: portrait with an inner frame */
+.tpl-restaurant .pb-about { grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 80px); }
+.tpl-restaurant .pb-about-media { position: relative; }
+.tpl-restaurant .pb-about-media:after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255, 255, 255, .8); pointer-events: none; }
+.tpl-restaurant .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 0; }
+.tpl-restaurant.sk-reverse .pb-about { grid-template-columns: 1.1fr .9fr; }
+.tpl-restaurant.sk-reverse .pb-about-media { order: 2; }
+
+/* Menu: framed cards, centered group names, prices on the right */
+.tpl-restaurant .pb-menu-groups { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+.tpl-restaurant .pb-menu-group { background: var(--pb-color-card); border: 1px solid var(--pb-color-line); outline: 1px solid var(--pb-color-line); outline-offset: -9px; padding: clamp(28px, 4vw, 44px); }
+.tpl-restaurant .pb-menu-group h3 { text-align: center; font-family: var(--pb-font-heading); font-weight: 500; font-size: 1.7rem; border: 0; margin-bottom: 14px; }
+.tpl-restaurant .pb-menu-group li { padding: 12px 0; }
+.tpl-restaurant .pb-menu-name { font-weight: 600; }
+.tpl-restaurant .pb-menu-price { color: var(--pb-color-accent); }
+.tpl-restaurant .pb-menu-group li p { font-size: .9rem; }
+
+/* Gallery: one large picture, four small */
+.tpl-restaurant .pb-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tpl-restaurant .pb-gallery .pb-img { aspect-ratio: 1 / 1; border-radius: 0; }
+.tpl-restaurant .pb-gallery figure:first-child { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+.tpl-restaurant .pb-gallery figure:first-child .pb-img { aspect-ratio: auto; flex: 1; min-height: 0; }
+.tpl-restaurant .pb-gallery figcaption { display: none; }
+
+/* Gather with us */
+.tpl-restaurant[data-block-type="features"] .pb-card { background: none; border: 0; border-top: 1px solid var(--pb-color-heading); border-radius: 0; padding: 20px 0 0; }
+.tpl-restaurant[data-block-type="features"] .pb-card h3 { font-family: var(--pb-font-heading); font-weight: 500; font-size: 1.5rem; }
+
+/* Opening hours */
+.tpl-restaurant .pb-hours-list { max-width: 560px; }
+.tpl-restaurant .pb-hours-row span { font-weight: 600; }
+
+/* Questions */
+.tpl-restaurant .pb-faq { max-width: 860px; }
+.tpl-restaurant .pb-faq details { border-bottom: 1px solid var(--pb-color-line); padding: 18px 0; }
+.tpl-restaurant .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.2rem; font-weight: 500; }
+.tpl-restaurant .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-restaurant .pb-faq summary:after { content: "+"; position: absolute; right: 4px; top: -4px; font-size: 1.6rem; font-weight: 400; color: var(--pb-color-accent); }
+.tpl-restaurant .pb-faq details[open] summary:after { content: "\2212"; }
+
+/* Closing call to action */
+.tpl-restaurant .pb-cta-band { border-radius: 0; padding: clamp(44px, 8vw, 100px) clamp(20px, 5vw, 64px); }
+.tpl-restaurant .pb-cta-band h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+.tpl-restaurant .pb-cta-band .pb-btn { background: var(--pb-color-accent); }
+.tpl-restaurant .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-restaurant .pb-contactsec { border-radius: 0; }
+
+@media (max-width: 860px) {
+  .tpl-restaurant .pb-about, .tpl-restaurant.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-restaurant.sk-reverse .pb-about-media { order: 0; }
+  .tpl-restaurant .pb-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpl-restaurant .pb-gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+  .tpl-restaurant .pb-gallery figure:first-child .pb-img { aspect-ratio: 16 / 10; }
+}

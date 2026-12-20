@@ -1,0 +1,96 @@
+/* Photographer: black room, white type, large light serif. The pictures carry the colour.
+ * Every rule is scoped under .tpl-photographer. */
+
+.tpl-photographer h1, .tpl-photographer h2 { font-weight: 500; letter-spacing: .005em; }
+.tpl-photographer h3 { font-weight: 600; }
+.tpl-photographer h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.tpl-photographer p { line-height: 1.75; }
+.tpl-photographer .pb-btn { border-radius: 0; padding: 14px 30px; font-weight: 600; letter-spacing: .02em; }
+.tpl-photographer .pb-btn-ghost { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+.tpl-photographer .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-photographer .pb-eyebrow { color: var(--pb-color-accent2); }
+.tpl-photographer .pz-input { background: #141414; color: #fff; border-color: rgba(255, 255, 255, .3); }
+.tpl-photographer .pb-points li:before { border-color: #fff; }
+
+/* Full-width tinted strip */
+.tpl-photographer.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar: the brand in large serif, links quiet */
+.tpl-photographer.pb[data-block-type="nav"] { padding-top: 26px; padding-bottom: 26px; }
+.tpl-photographer .pb-nav { padding-bottom: 0; }
+.tpl-photographer .pb-nav-brand { font-size: 1.7rem; font-weight: 600; letter-spacing: .01em; }
+.tpl-photographer .pb-nav-links a { font-size: .95rem; font-weight: 500; opacity: .85; }
+.tpl-photographer .pb-nav-links a:hover { opacity: 1; color: #fff; }
+.tpl-photographer .pb-nav .pb-nav-cta { padding: 10px 22px; }
+
+/* Hero: one full-screen photograph, title low on the left */
+.tpl-photographer.pb[data-block-type="hero"] { max-width: none; padding: 0; }
+.tpl-photographer .pb-hero.cover { border-radius: 0; min-height: clamp(520px, 90vh, 860px); }
+.tpl-photographer .pb-hero.cover .pb-hero-media .pb-img { border-radius: 0; height: 100%; min-height: clamp(520px, 90vh, 860px); }
+.tpl-photographer .pb-hero.cover .pb-hero-text {
+  justify-content: flex-end; align-items: flex-start;
+  padding: clamp(28px, 6vw, 88px) max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  background: linear-gradient(transparent 35%, rgba(0, 0, 0, .82));
+}
+.tpl-photographer .pb-hero.cover .pb-hero-text > * { max-width: 700px; }
+.tpl-photographer .pb-hero.cover h1 { font-size: clamp(3rem, 8vw, 6.6rem); line-height: .98; }
+.tpl-photographer .pb-hero.cover .pb-hero-text p { color: #fff; opacity: .9; font-size: 1.2rem; }
+.tpl-photographer .pb-hero.cover .pb-btn:not(.pb-btn-ghost) { background: #fff; color: #000; }
+
+/* Portfolio: tight contact-sheet grid */
+.tpl-photographer .pb-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.tpl-photographer .pb-gallery .pb-img { aspect-ratio: 2 / 3; border-radius: 0; }
+.tpl-photographer .pb-gallery figcaption { text-align: left; font-size: .9rem; opacity: .75; margin-top: 8px; }
+
+/* About */
+.tpl-photographer .pb-about { grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 80px); }
+.tpl-photographer .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 0; }
+.tpl-photographer.sk-reverse .pb-about { grid-template-columns: 1.2fr .8fr; }
+.tpl-photographer.sk-reverse .pb-about-media { order: 2; }
+
+/* Sessions: a price list, one hairline row per package */
+.tpl-photographer[data-block-type="pricing"] .pb-cards { display: block; }
+.tpl-photographer .pb-plan { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name price" "list btn"; gap: 6px 32px; align-items: start; background: none; border: 0; border-top: 1px solid var(--pb-color-line); border-radius: 0; padding: 28px 0; }
+.tpl-photographer .pb-plan:last-child { border-bottom: 1px solid var(--pb-color-line); }
+.tpl-photographer .pb-plan h3 { grid-area: name; margin: 0; font-size: 1.7rem; font-weight: 500; }
+.tpl-photographer .pb-plan .pb-price { grid-area: price; margin: 0; color: #fff; font-size: 1.5rem; text-align: right; }
+.tpl-photographer .pb-plan ul { grid-area: list; margin: 0; padding: 0; }
+.tpl-photographer .pb-plan li { border: 0; padding: 3px 0 3px 22px; }
+.tpl-photographer .pb-plan li:before { top: 11px; background: #fff; }
+.tpl-photographer .pb-plan .pb-btn { grid-area: btn; align-self: end; background: #fff; color: #000; }
+.tpl-photographer .pb-plan-text { grid-area: list; }
+
+/* Process */
+.tpl-photographer .pb-steps-list li { border-top: 1px solid var(--pb-color-line); padding-top: 18px; }
+.tpl-photographer .pb-steps-list li:before { width: auto; height: auto; display: block; border-radius: 0; background: none; color: #fff; font-family: var(--pb-font-heading); font-size: 2.6rem; font-weight: 500; line-height: 1; margin-bottom: 10px; }
+
+/* Questions */
+.tpl-photographer .pb-faq { max-width: 860px; margin: 0; }
+.tpl-photographer .pb-faq details { border-bottom: 1px solid var(--pb-color-line); padding: 18px 0; }
+.tpl-photographer .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.3rem; font-weight: 600; }
+.tpl-photographer .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-photographer .pb-faq summary:after { content: "+"; position: absolute; right: 4px; top: -4px; font-size: 1.6rem; font-weight: 400; }
+.tpl-photographer .pb-faq details[open] summary:after { content: "\2212"; }
+
+/* Closing call to action */
+.tpl-photographer .pb-cta-band { border-radius: 0; padding: clamp(44px, 8vw, 100px) clamp(20px, 5vw, 64px); }
+.tpl-photographer .pb-cta-band h2 { font-size: clamp(2.2rem, 5.4vw, 4rem); }
+.tpl-photographer .pb-cta-band .pb-btn { background: #fff; color: #000; }
+.tpl-photographer .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-photographer .pb-contactsec { border-radius: 0; }
+
+@media (max-width: 860px) {
+  .tpl-photographer .pb-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpl-photographer .pb-about, .tpl-photographer.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-photographer.sk-reverse .pb-about-media { order: 0; }
+}
+@media (max-width: 560px) {
+  .tpl-photographer .pb-plan { grid-template-columns: 1fr; grid-template-areas: "name" "price" "list" "btn"; }
+  .tpl-photographer .pb-plan .pb-price { text-align: left; }
+}

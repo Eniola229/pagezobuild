@@ -1,0 +1,99 @@
+/* Barbershop: white, navy and barber-pole red. Condensed capitals, sharp corners and a candy-stripe edge
+ * under the menu and above the footer.
+ * Every rule is scoped under .tpl-barbershop. */
+
+.tpl-barbershop h1, .tpl-barbershop h2, .tpl-barbershop h3 { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.08; }
+.tpl-barbershop h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); }
+.tpl-barbershop h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.tpl-barbershop h3 { font-size: 1.3rem; }
+.tpl-barbershop .pb-btn { border-radius: 2px; padding: 14px 28px; font-family: var(--pb-font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; font-size: .95rem; }
+.tpl-barbershop .pb-btn-ghost { color: var(--pb-color-heading); }
+.tpl-barbershop .pb-card:hover { transform: none; box-shadow: none; }
+.tpl-barbershop .pb-eyebrow { color: var(--pb-color-accent); font-family: var(--pb-font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-size: .9rem; }
+
+/* Full-width tinted strip */
+.tpl-barbershop.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar with the pole stripe along its bottom edge */
+.tpl-barbershop.pb[data-block-type="nav"] { max-width: none; padding: 0; position: relative; }
+.tpl-barbershop .pb-nav { max-width: var(--pb-width); margin: 0 auto; padding: 22px clamp(18px, 4vw, 40px) 26px; }
+.tpl-barbershop.pb[data-block-type="nav"]:after, .tpl-barbershop.pb[data-block-type="footer"]:before {
+  content: ""; display: block; height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--pb-color-accent) 0 14px, #fff 14px 28px, var(--pb-color-heading) 28px 42px, #fff 42px 56px);
+}
+.tpl-barbershop .pb-nav-brand { font-weight: 700; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; }
+.tpl-barbershop .pb-nav-links a { font-family: var(--pb-font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; }
+.tpl-barbershop .pb-nav-links a:hover { color: var(--pb-color-accent); }
+
+/* Hero: a full-width photo with a navy wash on the left */
+.tpl-barbershop.pb[data-block-type="hero"] { max-width: none; padding: 0; }
+.tpl-barbershop .pb-hero.cover { border-radius: 0; min-height: clamp(500px, 80vh, 740px); }
+.tpl-barbershop .pb-hero.cover .pb-hero-media .pb-img { border-radius: 0; height: 100%; min-height: clamp(500px, 80vh, 740px); }
+.tpl-barbershop .pb-hero.cover .pb-hero-text {
+  justify-content: center; align-items: flex-start;
+  padding: clamp(32px, 6vw, 96px) max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  background: linear-gradient(90deg, rgba(12, 26, 46, .92) 0%, rgba(12, 26, 46, .6) 55%, rgba(12, 26, 46, .1) 100%);
+}
+.tpl-barbershop .pb-hero.cover .pb-hero-text > * { max-width: 600px; }
+.tpl-barbershop .pb-hero.cover .pb-hero-text p { color: #fff; font-size: 1.15rem; opacity: .92; }
+.tpl-barbershop .pb-hero.cover .pb-eyebrow { color: #ffb3bf; }
+.tpl-barbershop .pb-hero.cover .pb-btn-ghost { color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85); }
+
+/* Quick facts: a navy strip */
+.tpl-barbershop.sk-strip { max-width: none; background: var(--pb-color-heading); padding-top: 22px; padding-bottom: 22px; padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px)); padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px)); }
+.tpl-barbershop.sk-strip .pb-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
+.tpl-barbershop.sk-strip .pb-card { background: none; border: 0; border-left: 1px solid rgba(255, 255, 255, .25); border-radius: 0; padding: 4px 22px; color: #fff; }
+.tpl-barbershop.sk-strip .pb-card:first-child { border-left: 0; padding-left: 0; }
+.tpl-barbershop.sk-strip .pb-card h3 { color: #fff; font-size: 1.15rem; margin-bottom: 2px; }
+.tpl-barbershop.sk-strip .pb-card p { color: #fff; opacity: .8; }
+
+/* Price list */
+.tpl-barbershop .pb-menu-groups { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.tpl-barbershop .pb-menu-group h3 { border-bottom: 3px solid var(--pb-color-accent); display: inline-block; padding-bottom: 6px; margin-bottom: 8px; }
+.tpl-barbershop .pb-menu-name { font-family: var(--pb-font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: 1.05rem; }
+.tpl-barbershop .pb-menu-price { font-family: var(--pb-font-heading); font-size: 1.15rem; }
+
+/* Barbers */
+.tpl-barbershop.sk-people .pb-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.tpl-barbershop.sk-people .pb-card { padding: 0; border: 0; background: none; border-radius: 0; }
+.tpl-barbershop.sk-people .pb-card .pb-img { aspect-ratio: 4 / 5; border-radius: 0; margin-bottom: 14px; filter: grayscale(.25); }
+.tpl-barbershop.sk-people .pb-card h3 { margin-bottom: 2px; }
+.tpl-barbershop.sk-people .pb-card p { font-size: .95rem; }
+
+/* Recent cuts */
+.tpl-barbershop .pb-gallery { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+.tpl-barbershop .pb-gallery .pb-img { aspect-ratio: 1 / 1; border-radius: 0; }
+.tpl-barbershop .pb-gallery figcaption { text-align: left; font-family: var(--pb-font-heading); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; opacity: .85; }
+
+/* Steps, hours, questions */
+.tpl-barbershop .pb-steps-list li:before { border-radius: 2px; font-family: var(--pb-font-heading); }
+.tpl-barbershop .pb-hours-list { max-width: 640px; }
+.tpl-barbershop .pb-hours-row span { font-family: var(--pb-font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+.tpl-barbershop .pb-faq { max-width: 860px; margin: 0; }
+.tpl-barbershop .pb-faq details { border: 1px solid var(--pb-color-line); border-left: 5px solid var(--pb-color-accent); padding: 14px 20px; margin-bottom: 10px; }
+.tpl-barbershop .pb-faq summary { font-family: var(--pb-font-heading); font-size: 1.1rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+
+/* About */
+.tpl-barbershop .pb-about-media .pb-img { aspect-ratio: 5 / 4; border-radius: 0; }
+.tpl-barbershop.sk-reverse .pb-about-media { order: 2; }
+
+/* Closing call to action */
+.tpl-barbershop .pb-cta-band { border-radius: 0; padding: clamp(40px, 8vw, 90px) clamp(20px, 5vw, 64px); }
+.tpl-barbershop .pb-cta-band .pb-btn { background: var(--pb-color-accent); }
+.tpl-barbershop .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+
+/* Contact */
+.tpl-barbershop .pb-contactsec { border-radius: 0; }
+
+@media (max-width: 860px) {
+  .tpl-barbershop .pb-about, .tpl-barbershop.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-barbershop.sk-reverse .pb-about-media { order: 0; }
+}
+@media (max-width: 700px) {
+  .tpl-barbershop .pb-hero.cover .pb-hero-text { background: linear-gradient(rgba(12, 26, 46, .55), rgba(12, 26, 46, .93)); justify-content: flex-end; }
+  .tpl-barbershop.sk-strip .pb-card { border-left: 0; padding: 6px 0; }
+}

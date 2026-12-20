@@ -1,0 +1,84 @@
+/* Scholar: cool paper, serif headings, deep teal. A course site.
+ * Every rule is scoped under .tpl-scholar, so nothing leaks into other templates.
+ * Section wrappers carry the class themselves, so use .tpl-scholar[data-block-type="..."]
+ * for wrapper rules and ".tpl-scholar .x" for anything inside.
+ */
+
+.tpl-scholar h1, .tpl-scholar h2, .tpl-scholar h3 { font-weight: 600; letter-spacing: -.012em; }
+.tpl-scholar h1 { font-size: clamp(2.4rem, 5.6vw, 4.1rem); line-height: 1.03; }
+.tpl-scholar p { line-height: 1.7; }
+.tpl-scholar .pb-btn { border-radius: 999px; padding: 13px 26px; }
+.tpl-scholar .pb-btn-ghost { color: var(--pb-color-accent); }
+.tpl-scholar .pb-card:hover { transform: none; box-shadow: none; }
+
+/* Band: a full-width tinted strip */
+.tpl-scholar.sk-band {
+  max-width: none; background: var(--pb-color-band);
+  padding-left: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+  padding-right: max(18px, calc((100% - var(--pb-width)) / 2 + 40px));
+}
+
+/* Menu bar */
+.tpl-scholar.pb[data-block-type="nav"] { padding-top: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--pb-color-line); }
+.tpl-scholar .pb-nav { padding-bottom: 0; }
+.tpl-scholar .pb-nav-brand { font-size: 1.55rem; color: var(--pb-color-accent); }
+.tpl-scholar .pb-nav-links a { font-weight: 600; }
+.tpl-scholar .pb-nav-links a:hover { color: var(--pb-color-accent); }
+
+/* Hero: text left, framed photo right */
+.tpl-scholar .pb-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 6vw, 72px); align-items: center; text-align: left; padding-top: clamp(24px, 5vw, 64px); }
+.tpl-scholar .pb-hero-text p { font-size: 1.15rem; max-width: 46ch; opacity: .9; }
+.tpl-scholar .pb-hero-media { position: relative; min-width: 0; }
+.tpl-scholar .pb-hero-media:before { content: ""; position: absolute; inset: 22px -14px -14px 22px; border-radius: var(--pb-radius); background: var(--pb-color-band); border: 1px solid var(--pb-color-line); }
+.tpl-scholar .pb-hero-media .pb-img { position: relative; aspect-ratio: 4 / 5; max-height: 640px; }
+
+/* What you get: open columns under a heavy rule */
+.tpl-scholar[data-block-type="features"] .pb-card { background: none; border: 0; border-top: 2px solid var(--pb-color-heading); border-radius: 0; padding: 18px 0 0; }
+.tpl-scholar[data-block-type="features"] .pb-card h3 { font-size: 1.35rem; }
+
+/* Course cards */
+.tpl-scholar[data-block-type="products"] .pb-prod { border-radius: 6px; }
+.tpl-scholar[data-block-type="products"] .pb-prod .pb-img { aspect-ratio: 3 / 2; }
+.tpl-scholar .pb-prod h3 { font-size: 1.3rem; line-height: 1.2; }
+.tpl-scholar .pb-prod-body p { margin-top: 2px; }
+.tpl-scholar .pb-prod-foot { border-top: 1px solid var(--pb-color-line); margin-top: 18px; }
+.tpl-scholar .pb-tag { background: var(--pb-color-band); color: var(--pb-color-accent); border-radius: 4px; }
+.tpl-scholar .pb-price { color: var(--pb-color-heading); font-family: var(--pb-font-heading); font-size: 1.25rem; }
+
+/* How it works: big serif numerals */
+.tpl-scholar .pb-steps-list { gap: 28px 32px; }
+.tpl-scholar .pb-steps-list li { border-top: 1px solid var(--pb-color-heading); padding-top: 18px; }
+.tpl-scholar .pb-steps-list li:before { width: auto; height: auto; display: block; border-radius: 0; background: none; color: var(--pb-color-accent); font-size: 3rem; line-height: 1; font-weight: 600; margin-bottom: 12px; }
+
+/* Instructor */
+.tpl-scholar .pb-about { grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 72px); }
+.tpl-scholar .pb-about-media .pb-img { aspect-ratio: 4 / 5; border-radius: 4px; }
+.tpl-scholar.sk-reverse .pb-about { grid-template-columns: 1.2fr .8fr; }
+.tpl-scholar.sk-reverse .pb-about-media { order: 2; }
+
+/* Questions */
+.tpl-scholar .pb-faq { max-width: 820px; margin: 0; }
+.tpl-scholar .pb-faq details { border-bottom: 1px solid var(--pb-color-line); padding: 18px 0; }
+.tpl-scholar .pb-faq summary { list-style: none; position: relative; padding-right: 34px; font-family: var(--pb-font-heading); font-size: 1.15rem; font-weight: 600; }
+.tpl-scholar .pb-faq summary::-webkit-details-marker { display: none; }
+.tpl-scholar .pb-faq summary:after { content: "+"; position: absolute; right: 4px; top: -4px; font-size: 1.6rem; font-weight: 400; color: var(--pb-color-accent); }
+.tpl-scholar .pb-faq details[open] summary:after { content: "\2212"; }
+.tpl-scholar .pb-faq details p { margin: 10px 0 0; max-width: 62ch; }
+
+/* Closing call to action */
+.tpl-scholar .pb-cta-band { border-radius: 6px; padding: clamp(36px, 7vw, 84px) clamp(20px, 5vw, 64px); }
+.tpl-scholar .pb-cta-band h2 { font-size: clamp(1.9rem, 4vw, 3rem); max-width: 20ch; margin-left: auto; margin-right: auto; }
+.tpl-scholar .pb-cta-band p { max-width: 52ch; margin-left: auto; margin-right: auto; opacity: .9; }
+.tpl-scholar .pb-cta-band .pb-btn { background: #fff; color: var(--pb-color-cta); }
+.tpl-scholar .pb-cta-band .pb-btn-ghost { background: transparent; color: #fff; }
+
+/* Contact */
+.tpl-scholar .pb-contactsec { border-radius: 6px; }
+.tpl-scholar .pb-contact-row { border-bottom: 1px solid var(--pb-color-line); }
+
+@media (max-width: 860px) {
+  .tpl-scholar .pb-hero, .tpl-scholar .pb-about, .tpl-scholar.sk-reverse .pb-about { grid-template-columns: 1fr; }
+  .tpl-scholar.sk-reverse .pb-about-media { order: 0; }
+  .tpl-scholar .pb-hero-media:before { inset: 14px -8px -8px 14px; }
+  .tpl-scholar .pb-hero-media .pb-img { max-height: 460px; }
+}
