@@ -1,5 +1,8 @@
 @extends('layouts.site-auth')
 @section('title', 'Choose a new password')
+@section('flow', 'reset')
+@section('step', '3')
+@section('hello', 'Almost done. Pick something strong.')
 @section('content')
 <form method="POST" action="{{ route('password.update') }}" novalidate>@csrf
     <input type="hidden" name="token" value="{{ $token }}">

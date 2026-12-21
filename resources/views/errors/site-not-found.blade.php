@@ -1,3 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.error')
+@section('code', 'NO WEBSITE HERE YET')
 @section('title', 'This website is not available')
-@section('content')<p class="mb-0">There is no website at <strong>{{ $host }}</strong> yet.</p>@endsection
+@section('message', 'There is no website at '.$host.' yet.')

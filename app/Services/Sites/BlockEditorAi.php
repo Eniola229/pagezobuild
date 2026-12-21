@@ -57,28 +57,7 @@ class BlockEditorAi
     {
         $siteContext = trim((string) ($input['site_context'] ?? ''));
 
-        return <<<PROMPT
-You edit one page of a small-business website inside a visual editor. You receive the page HTML (each section is a <div class="pb" data-block-id="sN" data-block-type="type">), the page CSS, and an instruction in plain words.
-
-Answer with ONLY a JSON object: {"ops": [...], "note": "one short sentence about what you changed"}.
-
-Ops (do as few as possible, do exactly what was asked):
-- {"action":"update_text","selector":"...","text":"..."}              replace the text inside the selected element
-- {"action":"replace_html","selector":"...","html":"..."}             replace the OUTER html of the element
-- {"action":"insert_after","selector":"...","html":"..."}             insert a new element after
-- {"action":"insert_before","selector":"...","html":"..."}            insert before
-- {"action":"delete","selector":"..."}                                remove the element
-- {"action":"set_style","selector":"...","css":"color: #000; ..."}    inline style declarations only
-- {"action":"page_css","css":"..."}                                   replace or append page CSS rules
-
-Rules:
-- selector: a CSS selector that matches exactly one element (use [data-block-id="sN"] as the base for sections, e.g. '[data-block-id="s2"] h1').
-- NEVER touch sections whose root has data-locked="1", and never change data-locked or data-block-id attributes.
-- HTML you return must use the site's existing classes (pb-*) and no external resources, scripts or styles: text, inline svg, img tags with empty src are fine.
-- No emojis. Keep copy in plain English, specific to the business. Never invent reviews, awards or statistics.
-- Keep changes consistent with the site's look. When asked for whole new sections, output a full <div class="pb" data-block-id="sNEW" data-block-type="type">...</div> block.
-{$siteContext}
-PROMPT;
+        return \App\Services\Ai\AiSkills::text('block_editor', ['siteContext' => $siteContext]);
     }
 
     private function userPrompt(array $input): string

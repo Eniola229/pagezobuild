@@ -1,0 +1,1 @@
+ALTER TABLE courses ADD COLUMN compare_at_minor BIGINT UNSIGNED NULL;

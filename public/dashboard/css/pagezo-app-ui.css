@@ -104,3 +104,68 @@
   .wrapper:has(> #sidebar[data-area="app"]) .content h1.h3{font-size:1.55rem}
   .wrapper:has(> #sidebar[data-area="app"]) .sidebar{background:var(--pz-panel)!important;min-width:270px}
 }
+
+/* ===== Friendly layer (v3): next-step strip, quick actions, Pip, gentle motion ===== */
+@keyframes pzu-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pzu-pulse{0%,100%{box-shadow:0 0 0 4px rgba(255,107,91,.22)}50%{box-shadow:0 0 0 9px rgba(255,107,91,.06)}}
+@keyframes pzu-pop{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.wrapper:has(> #sidebar[data-area="app"]) .main{background:linear-gradient(180deg,var(--pz-tint-2) 0,transparent 340px) no-repeat}
+[data-bs-theme=dark] .wrapper:has(> #sidebar[data-area="app"]) .main{background:linear-gradient(180deg,#121C36 0,transparent 340px) no-repeat}
+.wrapper:has(> #sidebar[data-area="app"]) .content > .container-fluid > *{animation:pzu-rise .55s both cubic-bezier(.2,.8,.2,1)}
+.wrapper:has(> #sidebar[data-area="app"]) .content > .container-fluid > *:nth-child(2){animation-delay:.06s}
+.wrapper:has(> #sidebar[data-area="app"]) .content > .container-fluid > *:nth-child(3){animation-delay:.12s}
+.wrapper:has(> #sidebar[data-area="app"]) .content > .container-fluid > *:nth-child(4){animation-delay:.18s}
+.wrapper:has(> #sidebar[data-area="app"]) .content > .container-fluid > *:nth-child(n+5){animation-delay:.24s}
+.wrapper:has(> #sidebar[data-area="app"]) .card{transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .22s,border-color .2s}
+.wrapper:has(> #sidebar[data-area="app"]) .row .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
+.wrapper:has(> #sidebar[data-area="app"]) .btn{transition:transform .16s cubic-bezier(.3,1.6,.5,1),background-color .15s,box-shadow .2s}
+.wrapper:has(> #sidebar[data-area="app"]) .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,107,91,.35)}
+.wrapper:has(> #sidebar[data-area="app"]) .btn:active{transform:scale(.97)}
+.wrapper:has(> #sidebar[data-area="app"]) .sidebar-link{transition:transform .18s,background-color .15s}
+.wrapper:has(> #sidebar[data-area="app"]) .sidebar-link:hover{transform:translateX(4px)}
+
+/* "Your next step" strip shown on every page until the first site is live */
+.wrapper:has(> #sidebar[data-area="app"]) .pz-strip{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;background:linear-gradient(110deg,var(--pz-tint-1),var(--pz-tint-2));border-radius:18px;padding:.7rem 1rem;margin-bottom:1.25rem}
+[data-bs-theme=dark] .wrapper:has(> #sidebar[data-area="app"]) .pz-strip{background:linear-gradient(110deg,#2A1A1C,#16233E)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-strip > div{flex:1;min-width:200px;display:flex;flex-direction:column;line-height:1.3}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-strip span{color:var(--bs-secondary-color);font-size:.9rem}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-strip .btn{border-radius:12px}
+
+/* Dashboard: Pip beside the next step */
+.wrapper:has(> #sidebar[data-area="app"]) .pz-next{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-next-pip{flex:none}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-next > div{flex:1;min-width:220px}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-next > .btn,.wrapper:has(> #sidebar[data-area="app"]) .pz-next > a.btn{animation:pzu-pulse 2.4s infinite}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-stepper li.current .dot{animation:pzu-pulse 2.2s infinite}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-stepper li.done .dot{animation:pzu-pop .5s both}
+
+/* Quick actions */
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0 0 1.5rem}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick a{display:flex;flex-direction:column;gap:.25rem;padding:1.1rem 1.2rem;border-radius:20px;border:1px solid var(--pz-line2);background:var(--pz-panel);color:inherit;text-decoration:none;transition:transform .22s cubic-bezier(.3,1.5,.5,1),border-color .15s,box-shadow .2s;animation:pzu-rise .6s both}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick a:nth-child(2){animation-delay:.07s}.wrapper:has(> #sidebar[data-area="app"]) .pz-quick a:nth-child(3){animation-delay:.14s}.wrapper:has(> #sidebar[data-area="app"]) .pz-quick a:nth-child(4){animation-delay:.21s}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick a:hover{transform:translateY(-5px) rotate(-.6deg);border-color:var(--pz-coral);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick svg{width:26px;height:26px;color:var(--pz-coral);margin-bottom:.2rem;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick a:hover svg{transform:scale(1.2) rotate(-8deg)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick strong{font-family:var(--pz-font-head);font-size:1.02rem}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-quick span{color:var(--bs-secondary-color);font-size:.88rem;line-height:1.35}
+@media (max-width:1100px){.wrapper:has(> #sidebar[data-area="app"]) .pz-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.wrapper:has(> #sidebar[data-area="app"]) .pz-quick{grid-template-columns:1fr}}
+
+/* Three ways to start (My sites): numbered and bouncy */
+.wrapper:has(> #sidebar[data-area="app"]) .pz-create{counter-reset:way}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-create a{position:relative;counter-increment:way;transition:transform .22s cubic-bezier(.3,1.5,.5,1),border-color .15s,box-shadow .2s}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-create a:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(15,23,42,.14)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-create a::after{content:"Way " counter(way);position:absolute;right:14px;top:12px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-create a:hover svg{animation:pzu-pop .4s both}
+
+/* Sidebar: Pip help card */
+.wrapper:has(> #sidebar[data-area="app"]) .pz-side-help{display:flex;align-items:center;gap:.6rem;width:calc(100% - 1.5rem);margin:1rem .75rem;padding:.6rem .8rem;border:0;border-radius:18px;text-align:left;color:inherit;cursor:pointer;background:linear-gradient(120deg,var(--pz-tint-1),var(--pz-tint-2));transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+[data-bs-theme=dark] .wrapper:has(> #sidebar[data-area="app"]) .pz-side-help{background:linear-gradient(120deg,#2A1A1C,#16233E)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-side-help:hover{transform:translateY(-3px)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-side-help span{display:flex;flex-direction:column;line-height:1.25;font-size:.9rem}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-side-help small{color:var(--bs-secondary-color)}
+.wrapper:has(> #sidebar[data-area="app"]) .pz-side-help .pz-mascot{flex:none}
+
+@media (prefers-reduced-motion:reduce){
+  .wrapper:has(> #sidebar[data-area="app"]) *{animation:none!important;transition:none!important}
+}

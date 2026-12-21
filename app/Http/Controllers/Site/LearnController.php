@@ -70,7 +70,8 @@ class LearnController extends Controller
             ? '<a class="pb-btn" href="/learn/'.$course->slug.'/'.$lessons->first()?->id.'">Continue learning</a>'
             : ($course->isFree()
                 ? '<form method="POST" action="/learn/'.$course->slug.'/enroll" style="display:inline"><button class="pb-btn" type="submit">Start free</button></form>'
-                : '<button class="pb-btn" data-buy-course="1" data-course-id="'.$course->id.'">Buy course - '.SiteMoney::format($course->price_minor, \App\Support\SiteMoney::siteCurrency($site)).'</button>');
+                : ($course->compare_at_minor > $course->price_minor ? '<p><s>'.SiteMoney::format($course->compare_at_minor, \App\Support\SiteMoney::siteCurrency($site)).'</s> <strong>'.SiteMoney::format($course->price_minor, \App\Support\SiteMoney::siteCurrency($site)).'</strong></p>' : '')
+                    .'<button class="pb-btn" data-buy-course="1" data-course-id="'.$course->id.'">Buy course - '.SiteMoney::format($course->price_minor, \App\Support\SiteMoney::siteCurrency($site)).'</button>');
 
         $sign = $customer ? '<p class="pz-small">Signed in as '.e($customer->email).' - <a href="/logout">Sign out</a></p>'
             : '<p class="pz-small"><a href="/login">Sign in</a> to keep your progress.</p>';
@@ -222,10 +223,15 @@ class LearnController extends Controller
             return redirect()->to('/login');
         }
 
-        CourseEnrollment::firstOrCreate(
+        $enrolled = CourseEnrollment::firstOrCreate(
             ['site_customer_id' => $customer->id, 'course_id' => $course->id],
             ['site_id' => $site->id, 'source' => 'free']
         );
+
+        if ($enrolled->wasRecentlyCreated) {
+            \App\Jobs\SendSiteEmail::dispatch($site->id, $customer->email, 'You now have '.$course->title,
+                'Your course is ready.', $course->title, $site->publicUrl().'/learn/'.$course->slug, 'Start learning');
+        }
 
         return redirect()->to('/learn/'.$course->slug);
     }
@@ -240,12 +246,24 @@ class LearnController extends Controller
             'course_id' => ['required', 'string'],
             'name' => ['required', 'string', 'max:190'],
             'email' => ['required', 'email', 'max:190'],
+            'code' => ['nullable', 'string', 'max:60'],
         ]);
 
         $course = Course::where('site_id', $site->id)->where('id', $data['course_id'])->where('published', true)->where('price_minor', '>', 0)->firstOrFail();
 
         $orders = app(\App\Services\Sites\StoreOrderService::class);
-        $order = $orders->placeCourseOrder($site, $course, $data);
+        try {
+            $order = $orders->placeCourseOrder($site, $course, $data);
+        } catch (\RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        // A code covering the whole price leaves nothing to charge.
+        if ($order->total_minor === 0) {
+            $orders->markPaid($order, 'discount');
+
+            return response()->json(['number' => $order->reference(), 'redirect' => '/learn/'.$course->slug]);
+        }
 
         $start = app(\App\Services\Sites\CheckoutService::class)->start($site, $order);
         if (($start['ok'] ?? false) && $start['redirect']) {
@@ -268,7 +286,8 @@ document.addEventListener('click', function (e) {
   if (! name) return;
   var email = window.prompt('Your email (we will create your student account):');
   if (! email) return;
-  fetch('/_pz/buy-course', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({course_id: b.dataset.courseId, name: name, email: email})})
+  var code = window.prompt('Discount code (leave empty if you have none):') || '';
+  fetch('/_pz/buy-course', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({course_id: b.dataset.courseId, name: name, email: email, code: code.trim()})})
     .then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
     .then(function (r) { if (! r.ok) { throw new Error(r.j.message || 'Could not start payment'); } window.location.href = r.j.redirect; })
     .catch(function (ex) { window.alert(ex.message); });

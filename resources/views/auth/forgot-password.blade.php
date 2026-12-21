@@ -1,5 +1,8 @@
 @extends('layouts.site-auth')
 @section('title', 'Reset your password')
+@section('flow', 'reset')
+@section('step', '1')
+@section('hello', 'No stress. It happens to everyone.')
 @section('lead', 'Enter your email and we will send you a link.')
 @section('content')
 <form method="POST" action="{{ route('password.email') }}" novalidate>@csrf

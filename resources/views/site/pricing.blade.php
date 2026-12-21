@@ -52,7 +52,7 @@
         foreach ($enabled[$p->id] as $f) $top->push($f->name);
         if ($p->trial_days) $top->push($p->trial_days.'-day free trial');
       @endphp
-      <div class="pz-plan {{ $p->badge ? 'pop' : '' }}">
+      <div class="pz-plan pz-reveal {{ $p->badge ? 'pop' : '' }}">
         <div class="pz-plan-top">
           <h3>{{ $p->name }}</h3>
           @if ($p->badge)<span class="pz-badge">{{ $p->badge }}</span>@endif
@@ -81,7 +81,8 @@
     @endforeach
   </div>
 
-  <p class="pz-note">You are charged in US dollars.@if ($currency !== 'USD') The price in {{ $currency }} is an estimate from the latest exchange rate. Your bank may use its own rate.@endif Rates by <a href="{{ config('billing.exchange_rates.attribution_url') }}" target="_blank" rel="noopener">Exchange Rate API</a>.</p>
+  <p class="pz-lead" style="margin:28px auto 0"><strong>Not sure which plan?</strong> Start on Free. You can upgrade later with one click.</p>
+  <p class="pz-note">You are charged in US dollars.@if ($currency !== 'USD') The price in {{ $currency }} is an estimate from the latest exchange rate. Your bank may use its own rate.@endif.</p>
 </section>
 
 {{-- Comparison table --}}
@@ -144,5 +145,5 @@
   </div>
 </section>
 
-<section class="pz-section pz-wrap"><h2 class="pz-center">Questions</h2><div class="pz-faq" style="margin-top:24px">@foreach (array_slice($c['faq'], 1, 5) as [$q, $a])<details><summary>{{ $q }}</summary><p>{{ $a }}</p></details>@endforeach</div></section>
+<section class="pz-section pz-wrap"><h2 class="pz-center">Questions</h2><div class="pz-faq" style="margin-top:24px">@foreach (array_slice($c['faq'], 2, 5) as [$q, $a])<details><summary>{{ $q }}</summary><p>{{ $a }}</p></details>@endforeach</div></section>
 @endsection

@@ -25,6 +25,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
 <link rel="stylesheet" href="{{ asset('css/marketing.css') }}">
+<link rel="stylesheet" href="{{ asset('css/pz-delight.css') }}?v=2">
 <script>try{var t=localStorage.getItem('pz_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
 @foreach ($ld as $block)<script type="application/ld+json">{!! json_encode(array_filter($block, fn ($v) => $v !== null && $v !== []), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>@endforeach
 </head>
@@ -37,7 +38,9 @@
 <main id="main">@yield('content')</main>
 @include('partials.site-footer')
 @include('partials.cookie-banner')
+@include('partials.pip-helper')
 <script src="{{ asset('js/marketing.js') }}" defer></script>
+<script src="{{ asset('js/pz-delight.js') }}" defer></script>
 @include('partials.tracking')
 </body>
 </html>

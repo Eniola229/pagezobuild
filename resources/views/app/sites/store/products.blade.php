@@ -14,96 +14,87 @@
 
 <div class="card mb-3">
     <div class="card-body">
-        <h2 class="h5">Products ({{ $products->count() }})</h2>
-        <div class="table-responsive">
-            <table class="table table-sm align-middle mb-0">
-                <thead><tr><th></th><th>Product</th><th>Price</th><th>Stock</th><th>Category</th><th>On?</th><th></th></tr></thead>
-                <tbody>
-                @forelse ($products as $p)
-                    <tr data-product-row="{{ $p->id }}">
-                        <td style="width:56px">@if ($p->imageUrl())<img src="{{ $p->imageUrl() }}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px">@endif</td>
-                        <td>
-                            <form method="POST" action="{{ route('app.sites.products.update', [$site, $p]) }}" class="row g-1 align-items-center">
-                                @csrf @method('PUT')
-                                <input type="hidden" name="price" value="{{ $p->price_minor / 100 }}">
-                                <div class="col-md-3"><input class="form-control form-control-sm" name="name" value="{{ $p->name }}" maxlength="190"></div>
-                                <div class="col-md-3"><input class="form-control form-control-sm" name="description" value="{{ $p->description }}" maxlength="2000" placeholder="Short description"></div>
-                                <div class="col-md-1"><input class="form-control form-control-sm" name="sku" value="{{ $p->sku }}" maxlength="60" placeholder="SKU"></div>
-                                <div class="col-md-2"><select class="form-select form-select-sm" name="category_id"><option value="">- none -</option>@foreach ($categories as $c)<option value="{{ $c->id }}" @selected($p->category_id === $c->id)>{{ $c->name }}</option>@endforeach</select></div>
-                                <div class="col-md-2"><input class="form-control form-control-sm" type="number" step="0.01" name="stock" value="{{ $p->stock }}" placeholder="unlimited"></div>
-                                <div class="col-md-1 form-check ps-3 ms-1"><input class="form-check-input" type="checkbox" name="active" value="1" @checked($p->active)><input type="hidden" name="is_digital" value="{{ $p->is_digital ? 1 : 0 }}"><label class="form-check-label small">On</label></div>
-                                <div class="col-md-1"><button class="btn btn-sm btn-outline-primary" type="submit">Save</button></div>
-                            </form>
-                        </td>
-                        <td class="text-nowrap">{{ $symbol }}{{ number_format($p->price_minor / 100, 2) }}</td>
-                        <td>{{ $p->stock === null ? 'unlimited' : $p->stock }}</td>
-                        <td>{{ $p->category?->name }}</td>
-                        <td>{{ $p->active ? 'yes' : 'hidden' }}</td>
-                        <td class="text-nowrap">
-                            <form method="POST" action="{{ route('app.sites.products.destroy', [$site, $p]) }}" onsubmit="return confirm('Delete {{ $p->name }}?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>
-                        </td>
-                    </tr>
-                    <tr><td colspan="7" class="border-top-0" style="padding-top:0">
-                        <button class="btn btn-sm btn-link text-decoration-none px-0" type="button" data-var-toggle="{{ $p->id }}">Pictures, options and variants ({{ $p->variants->count() }})</button>
-                        <div class="p-2 mb-2 d-none" data-var-panel="{{ $p->id }}" style="background:var(--bs-tertiary-bg);border-radius:8px">
-                            <form method="POST" action="{{ route('app.sites.products.update', [$site, $p]) }}" enctype="multipart/form-data">
-                                @csrf @method('PUT')
-                                <input type="hidden" name="name" value="{{ $p->name }}">
-                                <input type="hidden" name="price" value="{{ $p->price_minor / 100 }}">
-                                <input type="hidden" name="active" value="{{ $p->active ? 1 : 0 }}">
-                                <input type="hidden" name="is_digital" value="{{ $p->is_digital ? 1 : 0 }}">
-                                @if ($p->description !== null)<input type="hidden" name="description" value="{{ $p->description }}">@endif
-                                @if ($p->category_id)<input type="hidden" name="category_id" value="{{ $p->category_id }}">@endif
-                                @if ($p->stock !== null)<input type="hidden" name="stock" value="{{ $p->stock }}">@endif
-                                @if ($p->sku)<input type="hidden" name="sku" value="{{ $p->sku }}">@endif
-                                <input type="hidden" name="gallery_sent" value="1">
-                                <div class="mb-3 pb-3 border-bottom">
-                                    <x-asset-field name="gallery" label="Pictures and videos" kinds="image,video" :multiple="true" :max="12" :value="array_merge((array) ($p->images ?? []), (array) ($p->videos ?? []))" button="Choose or upload" hint="The first picture is the main one. You can add up to 8 pictures and 4 videos." />
-                                    @if ($p->is_digital)
-                                        <x-asset-field name="download_media_key" label="File buyers download after paying" kinds="file" :value="$p->download_media_key" button="Choose or upload the file" hint="PDF, ZIP, ebook, audio, video and more." />
-                                    @endif
-                                </div>
-                                <p class="small text-body-secondary mb-2">Each option is its own buyable version with its own price difference and stock (the price difference can be negative for a discount). Buyers pick one at checkout.</p>
-                                <div class="var-rows row g-2 align-items-center">
-                                    @forelse ($p->variants as $i => $v)
-                                        <div class="col-12 row g-1 align-items-center variant-row">
-                                            <input type="hidden" name="variants[{{ $i }}][id]" value="{{ $v->id }}">
-                                            <div class="col-md-4"><input class="form-control form-control-sm" name="variants[{{ $i }}][name]" value="{{ $v->name }}" maxlength="190" placeholder="Large / Blue" required></div>
-                                            <div class="col-md-2"><input class="form-control form-control-sm" name="variants[{{ $i }}][sku]" value="{{ $v->sku }}" maxlength="60" placeholder="SKU"></div>
-                                            <div class="col-md-2"><input class="form-control form-control-sm" type="number" step="0.01" name="variants[{{ $i }}][delta]" value="{{ $v->price_delta_minor / 100 }}" placeholder="+/- price"></div>
-                                            <div class="col-md-2"><input class="form-control form-control-sm" type="number" min="0" name="variants[{{ $i }}][stock]" value="{{ $v->stock }}" placeholder="unlimited"></div>
-                                            <div class="col-md-2 form-check ps-3 ms-1">
-                                                <input type="hidden" name="variants[{{ $i }}][active]" value="0">
-                                                <input class="form-check-input" type="checkbox" name="variants[{{ $i }}][active]" value="1" @checked($v->active)><label class="form-check-label small">On</label>
-                                            </div>
-                                            <div class="col-12"><button class="btn btn-sm btn-outline-danger" type="button" data-var-remove>Remove this option</button></div>
-                                        </div>
-                                    @empty
-                                        <div class="col-12 text-body-secondary small">No options yet.</div>
-                                    @endforelse
-                                    <div class="col-12 row g-1 align-items-center variant-row d-none" data-var-template>
-                                        <input type="hidden" name="variants[__i__][id]">
-                                        <div class="col-md-4"><input class="form-control form-control-sm" name="variants[__i__][name]" maxlength="190" placeholder="Large / Blue" required></div>
-                                        <div class="col-md-2"><input class="form-control form-control-sm" name="variants[__i__][sku]" maxlength="60" placeholder="SKU"></div>
-                                        <div class="col-md-2"><input class="form-control form-control-sm" type="number" step="0.01" name="variants[__i__][delta]" placeholder="+/- price"></div>
-                                        <div class="col-md-2"><input class="form-control form-control-sm" type="number" min="0" name="variants[__i__][stock]" placeholder="unlimited"></div>
-                                        <div class="col-md-2 form-check ps-3 ms-1">
-                                            <input type="hidden" name="variants[__i__][active]" value="0">
-                                            <input class="form-check-input" type="checkbox" name="variants[__i__][active]" value="1" checked><label class="form-check-label small">On</label>
-                                        </div>
-                                        <div class="col-12"><button class="btn btn-sm btn-outline-danger" type="button" data-var-remove>Remove this option</button></div>
-                                    </div>
-                                </div>
-                                <div class="mt-2"><button class="btn btn-sm btn-outline-secondary" type="button" data-var-add>Add an option</button> <button class="btn btn-sm btn-primary" type="submit">Save options</button></div>
-                            </form>
+        <h2 class="h5 mb-3">Products ({{ $products->count() }})</h2>
+
+        @forelse ($products as $p)
+            <div class="border rounded-4 mb-3" data-product-row="{{ $p->id }}">
+                <div class="d-flex flex-wrap align-items-center gap-3 p-3">
+                    @if ($p->imageUrl())
+                        <img src="{{ $p->imageUrl() }}" alt="" class="rounded-3 border" style="width:72px;height:72px;object-fit:cover">
+                    @else
+                        <div class="rounded-3 border bg-body-tertiary" style="width:72px;height:72px"></div>
+                    @endif
+
+                    <div class="flex-grow-1" style="min-width:180px;flex-basis:0">
+                        <div class="fw-semibold text-break">{{ $p->name }}</div>
+                        <div class="small text-body-secondary">
+                            {{ $p->category?->name ?? 'No category' }} &middot;
+                            {{ $p->stock === null ? 'Unlimited stock' : $p->stock.' in stock' }} &middot;
+                            {{ $p->variants->count() }} {{ \Illuminate\Support\Str::plural('option', $p->variants->count()) }}
                         </div>
-                    </td></tr>
-                @empty
-                    <tr><td colspan="7" class="text-body-secondary">No products yet. Add one below or use the AI importer.</td></tr>
-                @endforelse
-                </tbody>
-            </table>
-        </div>
+                    </div>
+
+                    <div class="fw-semibold text-nowrap">{{ $symbol }}{{ number_format($p->price_minor / 100, 2) }}</div>
+                    <span class="badge rounded-pill {{ $p->active ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $p->active ? 'Visible' : 'Hidden' }}</span>
+
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-primary" type="button" data-var-toggle="{{ $p->id }}">Edit</button>
+                        <form method="POST" action="{{ route('app.sites.products.destroy', [$site, $p]) }}" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Delete '.$p->name.'?') }})">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>
+                    </div>
+                </div>
+
+                <div class="d-none border-top p-3" data-var-panel="{{ $p->id }}">
+                    <form method="POST" action="{{ route('app.sites.products.update', [$site, $p]) }}" enctype="multipart/form-data">
+                        @csrf @method('PUT')
+                        <input type="hidden" name="gallery_sent" value="1">
+                        <input type="hidden" name="variants_sent" value="1">
+
+                        <h3 class="h6">Details</h3>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-8"><label class="form-label small">Name</label><input class="form-control" name="name" value="{{ $p->name }}" maxlength="190" required></div>
+                            <div class="col-md-4"><label class="form-label small">SKU</label><input class="form-control" name="sku" value="{{ $p->sku }}" maxlength="60"></div>
+                            <div class="col-md-3"><label class="form-label small">Price ({{ $currency }})</label><input class="form-control" type="number" step="0.01" min="0" name="price" value="{{ $p->price_minor / 100 }}" required></div>
+                            <div class="col-md-3"><label class="form-label small">Was-price</label><input class="form-control" type="number" step="0.01" min="0" name="compare_at" value="{{ $p->compare_at_minor === null ? '' : $p->compare_at_minor / 100 }}"></div>
+                            <div class="col-md-3"><label class="form-label small">Stock</label><input class="form-control" type="number" min="0" name="stock" value="{{ $p->stock }}" placeholder="Unlimited"></div>
+                            <div class="col-md-3"><label class="form-label small">Category</label><select class="form-select" name="category_id"><option value="">- none -</option>@foreach ($categories as $c)<option value="{{ $c->id }}" @selected($p->category_id === $c->id)>{{ $c->name }}</option>@endforeach</select></div>
+                            <div class="col-12"><label class="form-label small">Description</label><textarea class="form-control" name="description" rows="3" maxlength="4000">{{ $p->description }}</textarea></div>
+                            <div class="col-12 d-flex flex-wrap gap-4">
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="active" value="1" id="on-{{ $p->id }}" @checked($p->active)><label class="form-check-label" for="on-{{ $p->id }}">Visible in shop</label></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="is_digital" value="1" id="dig-{{ $p->id }}" @checked($p->is_digital)><label class="form-check-label" for="dig-{{ $p->id }}">Digital product</label></div>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3 mb-4">
+                            <x-asset-field name="gallery" label="Pictures and videos" kinds="image,video" :multiple="true" :max="12" :value="array_merge((array) ($p->images ?? []), (array) ($p->videos ?? []))" button="Choose or upload" hint="The first picture is the main one. Up to 8 pictures and 4 videos." />
+                            @if ($p->is_digital)
+                                <x-asset-field name="download_media_key" label="File buyers download after paying" kinds="file" :value="$p->download_media_key" button="Choose or upload the file" hint="PDF, ZIP, ebook, audio, video and more." />
+                            @endif
+                        </div>
+
+                        <div class="border-top pt-3 mb-3" data-var-box>
+                            <h3 class="h6 mb-1">Options</h3>
+                            <p class="small text-body-secondary">Name, SKU, price difference and stock for each version.</p>
+                            <div class="var-rows row g-2">
+                                @foreach ($p->variants as $i => $v)
+                                    @include('app.sites.store.partials.variant-row', ['i' => $i, 'v' => $v])
+                                @endforeach
+                            </div>
+                            <template data-var-template>
+                                @include('app.sites.store.partials.variant-row', ['i' => '__i__', 'v' => null])
+                            </template>
+                            <button class="btn btn-sm btn-outline-secondary mt-2" type="button" data-var-add>Add an option</button>
+                        </div>
+
+                        <div class="border-top pt-3 d-flex gap-2 justify-content-end">
+                            <button class="btn btn-outline-secondary" type="button" data-var-toggle="{{ $p->id }}">Close</button>
+                            <button class="btn btn-primary" type="submit">Save product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <p class="text-body-secondary mb-0">No products yet. Add one below or use the AI importer.</p>
+        @endforelse
     </div>
 </div>
 
@@ -123,6 +114,15 @@
             <div class="col-12">
                 <input type="hidden" name="gallery_sent" value="1">
                 <x-asset-field name="gallery" label="Pictures and videos" kinds="image,video" :multiple="true" :max="12" button="Choose or upload" hint="Pick from your assets or upload new ones. The first picture is the main one (up to 8 pictures and 4 videos)." />
+            </div>
+            <div class="col-12" data-var-box>
+                <label class="form-label d-block">Options (sizes, colours, etc.)</label>
+                <p class="small text-body-secondary mb-2">Optional. Each option has its own price difference and stock.</p>
+                <div class="var-rows row g-2"></div>
+                <template data-var-template>
+                    @include('app.sites.store.partials.variant-row', ['i' => '__i__', 'v' => null])
+                </template>
+                <button class="btn btn-sm btn-outline-secondary mt-2" type="button" data-var-add>Add an option</button>
             </div>
             <div class="col-12"><label class="form-label d-block">Description</label><textarea class="form-control" name="description" rows="2" maxlength="4000"></textarea></div>
             <div class="col-12 col-md-4">
@@ -179,6 +179,7 @@
 <script>
 (function () {
     // Variants editor: toggle panels, add rows from the template, remove rows.
+    var counter = 0;
     document.addEventListener('click', function (e) {
         var t = e.target.closest('[data-var-toggle]');
         if (t) {
@@ -188,13 +189,11 @@
         }
         var add = e.target.closest('[data-var-add]');
         if (add) {
-            var wrap = add.closest('[data-var-panel]');
-            var tpl = wrap.querySelector('[data-var-template]');
-            var next = wrap.querySelectorAll('.variant-row:not([data-var-template])').length;
-            var row = tpl.cloneNode(true);
-            row.removeAttribute('data-var-template');
-            row.innerHTML = row.innerHTML.replace(/__i__/g, String(next));
-            wrap.querySelector('.var-rows').appendChild(row);
+            var box = add.closest('[data-var-box]');
+            var row = box.querySelector('[data-var-template]').content.firstElementChild.cloneNode(true);
+            var key = 'n' + Date.now() + '_' + (counter++);
+            row.querySelectorAll('[name]').forEach(function (el) { el.name = el.name.replace('__i__', key); });
+            box.querySelector('.var-rows').appendChild(row);
             return;
         }
         var rm = e.target.closest('[data-var-remove]');
@@ -231,24 +230,25 @@
         if (files.length) {
             pending = files.length;
             Array.prototype.forEach.call(files, function (f) {
-                if (f.size > 1.5 * 1024 * 1024) { pending--; done++; if (pending === done) finish(); return; }
+                if (f.size > 1.5 * 1024 * 1024) { pending--; return; }
                 var fr = new FileReader();
                 fr.onload = function () { photos.push(fr.result); done++; if (pending === done) finish(); };
                 fr.readAsDataURL(f);
             });
-            if (! photos.length && pending === 0) finish();
+            if (pending === 0) finish();
         } else { finish(); }
     });
 
     function render() {
         if (! rows.length) { preview.textContent = 'Nothing found.'; confirmBtn.classList.add('d-none'); return; }
         preview.innerHTML = '';
-        rows.forEach(function (row, i) {
+        rows.forEach(function (row) {
             var div = document.createElement('div');
             div.className = 'border rounded p-2 mb-2';
-            div.innerHTML = '<input class="form-control form-control-sm mb-1" data-k="name" value="' + (row.name || '').replace(/"/g, '&quot;') + '">'
-                + '<div class="row g-1"><div class="col-4"><input class="form-control form-control-sm" data-k="price" value="' + (row.price || '') + '" placeholder="price"></div>'
-                + '<div class="col-8"><input class="form-control form-control-sm" data-k="description" value="' + (row.description || '').replace(/"/g, '&quot;') + '" placeholder="description"></div></div>';
+            div.innerHTML = '<input class="form-control form-control-sm mb-1" data-k="name">'
+                + '<div class="row g-1"><div class="col-4"><input class="form-control form-control-sm" data-k="price" placeholder="price"></div>'
+                + '<div class="col-8"><input class="form-control form-control-sm" data-k="description" placeholder="description"></div></div>';
+            ['name', 'price', 'description'].forEach(function (k) { div.querySelector('[data-k="' + k + '"]').value = row[k] || ''; });
             preview.appendChild(div);
         });
         confirmBtn.classList.remove('d-none');
@@ -264,8 +264,9 @@
             method: 'POST',
             headers: {'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json'},
             body: JSON.stringify({items: payload})
-        }).then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); }).then(function (r) {
-            if (! r.ok) throw new Error(r.j.message || 'Import failed.');
+        }).then(function (r) {
+            // The controller answers with a redirect, not JSON.
+            if (! r.ok) throw new Error('Import failed.');
             window.location.reload();
         }).catch(function (ex) {
             err.textContent = ex.message; err.classList.remove('d-none'); confirmBtn.disabled = false;

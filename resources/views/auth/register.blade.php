@@ -1,5 +1,8 @@
 @extends('layouts.site-auth')
 @section('title', 'Create your account')
+@section('flow', 'signup')
+@section('step', '1')
+@section('hello', 'Hi! I am Pip. Let us make your website in about 2 minutes.')
 @if (request('prompt'))@section('lead', 'You asked for: '.\Illuminate\Support\Str::limit(request('prompt'), 120).'. Create your account and we will use it when the AI builder opens.')@endif
 @section('content')
 <form method="POST" action="{{ route('register') }}" novalidate>@csrf
@@ -9,7 +12,7 @@
     <x-sfield name="password_confirmation" label="Repeat the password" type="password" autocomplete="new-password" required />
     <label class="pz-check"><input type="checkbox" name="terms" value="1" @checked(old('terms'))><span>I accept the <a href="{{ route('legal', 'terms-of-service') }}" target="_blank" rel="noopener">Terms of Service</a>, the <a href="{{ route('legal', 'privacy-policy') }}" target="_blank" rel="noopener">Privacy Policy</a> and the <a href="{{ route('legal', 'acceptable-use-policy') }}" target="_blank" rel="noopener">Acceptable Use Policy</a>.</span></label>
     @error('terms')<div class="pz-err" style="margin-top:-10px;margin-bottom:12px">{{ $message }}</div>@enderror
-    <button class="pz-btn pz-btn-primary pz-btn-lg pz-btn-block" type="submit">Create account</button>
+    <button class="pz-btn pz-btn-primary pz-btn-lg pz-btn-block" type="submit">Create my account <x-icon name="arrow-right" /></button>
     @if (config('services.google.client_id'))<div class="pz-or">or</div><a class="pz-btn pz-btn-ghost pz-btn-lg pz-btn-block" href="{{ route('google.redirect') }}">Continue with Google</a>@endif
 </form>
 @endsection

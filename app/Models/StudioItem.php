@@ -14,7 +14,7 @@ class StudioItem extends Model
 
     protected function casts(): array
     {
-        return ['input_keys' => 'array'];
+        return ['input_keys' => 'array', 'segments' => 'array'];
     }
 
     public function site(): BelongsTo
@@ -30,6 +30,19 @@ class StudioItem extends Model
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class, 'course_id');
+    }
+
+    /** The creation this one was edited from, when it is an edited version. */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    /** Screen recordings are the person's own files: they cannot be edited with AI. */
+    public function isEditable(): bool
+    {
+        return $this->status === 'done' && ! in_array($this->role, ['screen_demo', 'demo_edit'], true) && in_array($this->output_kind, ['image', 'text', 'video'], true)
+            && ($this->output_kind === 'text' ? (string) $this->text !== '' : (bool) $this->r2_key);
     }
 
     public function url(): ?string

@@ -13,7 +13,7 @@ return [
         'home.showcase_3' => ['Home page, template card 3 (only used when no templates exist yet)', 'image', '4:5, 800 px wide'],
         'home.showcase_4' => ['Home page, template card 4 (only used when no templates exist yet)', 'image', '4:5, 800 px wide'],
         'home.showcase_5' => ['Home page, template card 5 (only used when no templates exist yet)', 'image', '4:5, 800 px wide'],
-        'home.panel_1' => ['Home page, courses panel', 'both', '16:10, 1400 px wide'],
+        'home.panel_1' => ['Home page, courses / digital products panel', 'both', '16:10, 1400 px wide'],
         'home.panel_2' => ['Home page, bookings panel', 'both', '16:10, 1400 px wide'],
         'home.panel_3' => ['Home page, store panel', 'both', '16:10, 1400 px wide'],
         'home.panel_4' => ['Home page, AI marketing studio panel', 'both', '16:10, 1400 px wide'],
@@ -26,7 +26,7 @@ return [
     'features' => [
         'features.store' => ['Online store page, header', 'both', '16:9, 1600 px wide'],
         'features.bookings' => ['Bookings page, header', 'both', '16:9, 1600 px wide'],
-        'features.courses' => ['Courses page, header', 'both', '16:9, 1600 px wide'],
+        'features.courses' => ['Courses / Digital products page, header', 'both', '16:9, 1600 px wide'],
         'features.ai-builder' => ['AI builder page, header', 'both', '16:9, 1600 px wide'],
         'features.ai-studio' => ['AI marketing studio page, header', 'both', '16:9, 1600 px wide'],
         'features.whatsapp-orders' => ['WhatsApp orders page, header', 'both', '16:9, 1600 px wide'],

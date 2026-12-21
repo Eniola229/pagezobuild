@@ -28,11 +28,10 @@ class StoreProduct extends Model
         return $this->belongsTo(StoreCategory::class, 'category_id');
     }
 
-    public function variants(): HasMany
+    public function variants(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(ProductVariant::class)->orderBy('sort_order');
+        return $this->hasMany(\App\Models\ProductVariant::class, 'product_id')->orderBy('sort_order');
     }
-
     public function downloads(): HasMany
     {
         return $this->hasMany(ProtectedDownload::class, 'product_id');

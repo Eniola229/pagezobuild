@@ -3,252 +3,206 @@
 @section('heading', 'Marketing Studio')
 
 @section('content')
-<div class="row g-3 mb-3"><div class="col-12"><x-alerts /></div></div>
-
+@include('partials.studio-nav')
 @php
+    $asset = fn (string $path) => asset($path).(is_file(public_path($path)) ? '?v='.filemtime(public_path($path)) : '');
+
+    // family = which kind of result it makes; credit = which allowance it uses up.
     $tools = [
-        ['id' => 'video', 'icon' => 'film', 'title' => 'Ads video', 'f' => 'video', 'r' => 'video', 'ph' => 'Describe your ad. Example: A 5 second ad for my handmade soap, bright and friendly, ends with "Order today".', 'hint' => 'A short ad video in any shape. A picture is optional. It takes a few minutes.', 'sizes' => true],
-        ['id' => 'flyer', 'icon' => 'image-plus', 'title' => 'Flyer', 'f' => 'flyer', 'r' => 'flyer', 'ph' => 'Tell me what the flyer says. Example: Weekend sale on handmade soap, 20% off until Sunday.', 'hint' => 'A promo picture in any size. Pictures are optional.', 'sizes' => true, 'ask' => true],
-        ['id' => 'copy', 'icon' => 'pen-line', 'title' => 'Ad copy', 'f' => 'copy', 'r' => 'copy', 'ph' => 'What are you promoting? Example: New batch of shea butter, free delivery in Lagos.', 'hint' => 'Three ready-to-post captions.', 'channel' => true],
-        ['id' => 'remove_bg', 'icon' => 'scissors', 'title' => 'Remove background', 'f' => 'flyer', 'r' => 'image', 'ph' => 'Attach the pictures you want cut out, then press send.', 'hint' => 'One result per picture, on a transparent background.', 'needs' => true],
-        ['id' => 'enhance', 'icon' => 'sparkles', 'title' => 'Enhance picture', 'f' => 'flyer', 'r' => 'image', 'ph' => 'Attach the photos you want improved, then press send.', 'hint' => 'Sharper, cleaner, better light. One result per picture.', 'needs' => true],
+        ['id' => 'video', 'icon' => 'film', 'title' => 'Ads video', 'sub' => 'A short ad in any shape', 'f' => 'video', 'r' => 'video', 'kind' => 'video', 'credit' => 'videos',
+            'ph' => 'Describe your ad. Example: A 5 second ad for my handmade soap, bright and friendly, ends with "Order today".',
+            'hint' => 'Ad videos can be up to '.$adMax.' seconds. Choose the number of seconds. A picture is optional. Longer videos take longer to make.', 'sizes' => true,
+            'ex' => ['A 5 second ad for my handmade soap, bright and friendly', 'Grand opening of my bakery this Saturday, warm and cosy']],
+        ['id' => 'flyer', 'icon' => 'image-plus', 'title' => 'Flyer', 'sub' => 'A promo picture', 'f' => 'flyer', 'r' => 'flyer', 'kind' => 'image', 'credit' => 'flyers',
+            'ph' => 'Tell me what the flyer says. Example: Weekend sale on handmade soap, 20% off until Sunday.',
+            'hint' => 'A promo picture in any size. Pictures are optional.', 'sizes' => true, 'ask' => true,
+            'ex' => ['Weekend sale on handmade soap, 20% off until Sunday', 'New shea butter batch, free delivery in Lagos']],
+        ['id' => 'copy', 'icon' => 'pen-line', 'title' => 'Ad copy', 'sub' => 'Three ready captions', 'f' => 'copy', 'r' => 'copy', 'kind' => 'text', 'credit' => 'ai',
+            'ph' => 'What are you promoting? Example: New batch of shea butter, free delivery in Lagos.',
+            'hint' => 'Three ready-to-post captions.', 'channel' => true,
+            'ex' => ['New batch of shea butter, free delivery in Lagos', 'Online coaching for first-time managers, starts in March']],
+        ['id' => 'remove_bg', 'icon' => 'scissors', 'title' => 'Remove background', 'sub' => 'Cut out a subject', 'f' => 'flyer', 'r' => 'image', 'kind' => 'image', 'credit' => 'flyers',
+            'ph' => 'Attach the pictures you want cut out, then press send.', 'hint' => 'One result per picture, on a transparent background.', 'needs' => true, 'ex' => []],
+        ['id' => 'enhance', 'icon' => 'sparkles', 'title' => 'Enhance picture', 'sub' => 'Sharper, better light', 'f' => 'flyer', 'r' => 'image', 'kind' => 'image', 'credit' => 'flyers',
+            'ph' => 'Attach the photos you want improved, then press send.', 'hint' => 'Sharper, cleaner, better light. One result per picture.', 'needs' => true, 'ex' => []],
     ];
-    $firstOn = collect($tools)->first(fn ($t) => ($features[$t['f']] ?? false) && ($rolesReady[$t['r']] ?? false)) ?? $tools[0];
+    foreach ($tools as &$t) {
+        $t['on'] = (bool) (($features[$t['f']] ?? false) && ($rolesReady[$t['r']] ?? false));
+        $t['off'] = $t['on'] ? '' : (($features[$t['f']] ?? false) ? 'This is not available right now. Please try again later.' : 'Not included in your plan.');
+    }
+    unset($t);
+    $firstOn = collect($tools)->first(fn ($t) => $t['on']) ?? $tools[0];
+    $purposes = ['A sale or discount', 'An event', 'A new product', 'Opening or launch', 'An announcement', 'Hiring', 'Something else'];
+    $channels = ['instagram' => 'Instagram', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp', 'facebook' => 'Facebook'];
 @endphp
 
-<div class="studio-hero">
-    <h2 class="studio-title">What do you want to make today?</h2>
-    <p class="text-body-secondary mb-3">Pick what you want to make, tell me about it in your own words, and press send. You do not need a website, product or picture.</p>
+<link rel="stylesheet" href="{{ $asset('css/pz-studio.css') }}">
 
-    <div class="studio-chips" role="tablist" aria-label="What to make">
-        @foreach ($tools as $t)
-            @php($on = ($features[$t['f']] ?? false) && ($rolesReady[$t['r']] ?? false))
-            <button type="button" class="studio-chip {{ $t['id'] === $firstOn['id'] ? 'active' : '' }}" data-tool="{{ $t['id'] }}" data-on="{{ $on ? 1 : 0 }}"
-                data-ph="{{ $t['ph'] }}" data-hint="{{ $t['hint'] }}" data-sizes="{{ ! empty($t['sizes']) ? 1 : 0 }}" data-ask="{{ ! empty($t['ask']) ? 1 : 0 }}" data-channel="{{ ! empty($t['channel']) ? 1 : 0 }}" data-needs="{{ ! empty($t['needs']) ? 1 : 0 }}"
-                data-off="{{ $on ? '' : (($features[$t['f']] ?? false) ? 'Not switched on yet by the platform.' : 'Not included in your plan.') }}">
-                <x-icon :name="$t['icon']" /> {{ $t['title'] }}
-            </button>
-        @endforeach
-    </div>
+{{-- Icons the script draws into the feed (copied from here so they match the rest of the app). --}}
+<div id="sw-icons" hidden>
+    @foreach (['film', 'image-plus', 'image', 'pen-line', 'scissors', 'sparkles', 'wand-sparkles', 'monitor', 'pencil', 'download', 'copy', 'trash-2', 'x', 'rotate-ccw', 'clock', 'circle-check', 'triangle-alert', 'arrow-up', 'layers', 'check'] as $ic)
+        <span data-i="{{ $ic }}"><x-icon :name="$ic" /></span>
+    @endforeach
+</div>
 
-    <div class="studio-box">
-        <div id="ask-purpose" class="studio-ask d-none">
-            <div class="fw-semibold mb-1">What is this flyer for?</div>
-            <div class="d-flex flex-wrap gap-2">
-                @foreach (['A sale or discount', 'An event', 'A new product', 'Opening or launch', 'An announcement', 'Hiring', 'Something else'] as $o)
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-purpose="{{ $o }}">{{ $o }}</button>
-                @endforeach
-            </div>
+<div class="sw" id="studio">
+    {{-- ===== Left: what to make and how ===== --}}
+    <aside class="sw-panel" id="sw-panel" aria-label="Studio options">
+        <div class="sw-panel-head">
+            <span class="sw-panel-title"><x-icon name="wand-sparkles" /> Studio</span>
+            <button type="button" class="sw-iconbtn" id="sw-reset" title="Start fresh (clears the box and options)" aria-label="Start fresh"><x-icon name="rotate-ccw" /></button>
         </div>
-        <textarea id="f-brief" class="studio-text" rows="4" maxlength="1500" aria-label="Describe what you want"></textarea>
-        <div id="pick-selected" class="d-flex flex-wrap gap-2 px-3"></div>
-        <div class="studio-bar">
-            <div class="studio-bar-left">
-                <x-asset-field name="studio_inputs" kinds="image" :multiple="true" :max="6" button="Add pictures" />
-                <div id="size-wrap" class="d-none">
-                    <select id="f-size" class="form-select form-select-sm" aria-label="Size">
-                        <option value="landscape">Wide (16:9)</option><option value="portrait">Tall (9:16)</option><option value="square">Square (1:1)</option><option value="custom">Custom size...</option>
-                    </select>
-                </div>
-                <div id="custom-wrap" class="d-none d-flex gap-1 align-items-center">
-                    <input id="f-w" class="form-control form-control-sm" style="width:84px" type="number" min="256" max="4096" placeholder="Width"><span>x</span>
-                    <input id="f-h" class="form-control form-control-sm" style="width:84px" type="number" min="256" max="4096" placeholder="Height">
-                </div>
-                <select id="f-channel" class="form-select form-select-sm d-none" aria-label="Where will the copy be posted?">
-                    <option value="instagram">For Instagram</option><option value="tiktok">For TikTok</option><option value="whatsapp">For WhatsApp</option><option value="facebook">For Facebook</option>
-                </select>
-            </div>
-            <button type="button" class="studio-send" id="studio-send" aria-label="Send">Make it <x-icon name="rocket" /></button>
-        </div>
-    </div>
-    <div class="form-text mt-2" id="tool-hint"></div>
-    <div class="small text-danger mt-2 d-none" id="gen-error"></div>
 
-    <details class="mt-3" @if($site) open @endif>
-        <summary class="fw-semibold">Use one of my websites <span class="text-body-secondary fw-normal">(optional, uses its real products and prices)</span></summary>
-        <div class="row g-3 mt-1">
-            <div class="col-12 col-lg-4">
-                <label class="form-label" for="f-site">Website</label>
-                <select id="f-site" class="form-select" onchange="window.location='{{ route('app.studio') }}'+(this.value?'?site='+this.value:'')">
+        <details class="sw-sec" data-sec="tools" open>
+            <summary><span><x-icon name="sparkles" /> What to make</span><x-icon name="chevron-down" class="sw-chev" /></summary>
+            <div class="sw-sec-body">
+                <div class="sw-tools" role="tablist" aria-label="What to make">
+                    @foreach ($tools as $t)
+                        <button type="button" class="sw-tool {{ $t['id'] === $firstOn['id'] ? 'active' : '' }}" data-tool="{{ $t['id'] }}" data-on="{{ $t['on'] ? 1 : 0 }}" role="tab" aria-selected="{{ $t['id'] === $firstOn['id'] ? 'true' : 'false' }}">
+                            <span class="sw-tool-ico"><x-icon :name="$t['icon']" /></span>
+                            <span class="sw-tool-txt"><strong>{{ $t['title'] }}</strong><small>{{ $t['sub'] }}</small></span>
+                        </button>
+                    @endforeach
+                </div>
+                <div class="sw-note d-none" id="sw-edit-note"><x-icon name="pencil" /> You are editing a creation. Cancel the edit to pick a different tool.</div>
+            </div>
+        </details>
+
+        <details class="sw-sec" data-sec="size" id="sec-size" open>
+            <summary><span><x-icon name="layers" /> Size</span><x-icon name="chevron-down" class="sw-chev" /></summary>
+            <div class="sw-sec-body">
+                <div class="sw-sizes" role="group" aria-label="Size">
+                    <button type="button" data-size="landscape" class="active"><i class="sw-shape" style="--w:30px;--h:17px"></i><span>Wide</span><small>16:9</small></button>
+                    <button type="button" data-size="portrait"><i class="sw-shape" style="--w:17px;--h:30px"></i><span>Tall</span><small>9:16</small></button>
+                    <button type="button" data-size="square"><i class="sw-shape" style="--w:24px;--h:24px"></i><span>Square</span><small>1:1</small></button>
+                    <button type="button" data-size="custom"><i class="sw-shape sw-shape-dash" style="--w:26px;--h:20px"></i><span>Custom</span><small>W x H</small></button>
+                </div>
+                <div class="sw-custom d-none" id="custom-wrap">
+                    <input id="f-w" class="form-control form-control-sm" type="number" min="256" max="4096" placeholder="Width" aria-label="Width in pixels"><span>x</span>
+                    <input id="f-h" class="form-control form-control-sm" type="number" min="256" max="4096" placeholder="Height" aria-label="Height in pixels"><small>px</small>
+                </div>
+            </div>
+        </details>
+
+        <details class="sw-sec" data-sec="length" id="sec-length" open>
+            <summary><span><x-icon name="film" /> Length</span><x-icon name="chevron-down" class="sw-chev" /></summary>
+            <div class="sw-sec-body">
+                <label class="form-label small" for="f-seconds">Seconds (5 to {{ $adMax }})</label>
+                <input id="f-seconds" class="form-control form-control-sm" type="number" min="5" max="{{ $adMax }}" placeholder="5">
+                <p class="sw-help">The longest ad video on your plan is {{ $adMax }} seconds.</p>
+            </div>
+        </details>
+
+        <details class="sw-sec" data-sec="purpose" id="sec-purpose" open>
+            <summary><span><x-icon name="image-plus" /> What is the flyer for?</span><x-icon name="chevron-down" class="sw-chev" /></summary>
+            <div class="sw-sec-body"><div class="sw-pills" id="purpose-pills">
+                @foreach ($purposes as $o)<button type="button" data-purpose="{{ $o }}">{{ $o }}</button>@endforeach
+            </div></div>
+        </details>
+
+        <details class="sw-sec" data-sec="channel" id="sec-channel" open>
+            <summary><span><x-icon name="pen-line" /> Where will you post it?</span><x-icon name="chevron-down" class="sw-chev" /></summary>
+            <div class="sw-sec-body"><div class="sw-pills" id="channel-pills">
+                @foreach ($channels as $k => $l)<button type="button" data-channel="{{ $k }}" class="{{ $k === 'instagram' ? 'active' : '' }}">{{ $l }}</button>@endforeach
+            </div></div>
+        </details>
+
+        <details class="sw-sec" data-sec="site" id="sec-site" @if($site) open @endif>
+            <summary><span><x-icon name="globe" /> Use one of my websites</span><x-icon name="chevron-down" class="sw-chev" /></summary>
+            <div class="sw-sec-body">
+                <p class="sw-help">Optional. The AI uses its real products, courses and prices.</p>
+                <label class="form-label small" for="f-site">Website</label>
+                <select id="f-site" class="form-select form-select-sm mb-2">
                     <option value="">None, just use what I typed</option>
                     @foreach ($sites as $s)<option value="{{ $s->id }}" @selected($site && $s->id === $site->id)>{{ $s->name }}</option>@endforeach
                 </select>
-            </div>
-            @if ($site)
-            <div class="col-12 col-lg-4">
-                <label class="form-label" for="f-product">Product <span class="text-body-secondary">(optional)</span></label>
-                <select id="f-product" class="form-select"><option value="">None</option>@foreach ($products as $p)<option value="{{ $p['id'] }}">{{ $p['name'] }}</option>@endforeach</select>
-            </div>
-            <div class="col-12 col-lg-4">
-                <label class="form-label" for="f-course">Course <span class="text-body-secondary">(optional)</span></label>
-                <select id="f-course" class="form-select"><option value="">None</option>@foreach ($courses as $c)<option value="{{ $c['id'] }}">{{ $c['name'] }}</option>@endforeach</select>
-            </div>
-            <div class="col-12"><div id="tray-product" class="d-none"><div class="small text-body-secondary mb-1">Pictures of the chosen product or course (click to use)</div><div class="d-flex flex-wrap gap-2" data-grid></div></div></div>
-            @endif
-        </div>
-    </details>
-</div>
-
-<div class="d-flex flex-wrap gap-4 small text-body-secondary mb-3">
-    <span>AI credits left: <strong>{{ $credits['credits']['remaining'] }}</strong></span>
-    <span>Videos left: <strong>{{ $credits['videos']['remaining'] }}</strong></span>
-    <span>Flyers and picture edits left: <strong>{{ $credits['flyers']['remaining'] }}</strong></span>
-</div>
-
-<div class="card mb-4"><div class="card-body d-flex flex-wrap align-items-center gap-3">
-    <div class="flex-grow-1"><div class="mb-1"><x-icon name="monitor" /> <span class="fw-semibold">Screen demo recorder</span></div>
-    <p class="small text-body-secondary mb-0">Record your screen, a window or a browser tab with a styled background and smooth zoom. No website needed. Only the finished video is uploaded.</p></div>
-    <a class="btn btn-primary btn-sm" href="{{ route('app.studio.recorder', $site ? ['site' => $site->id] : []) }}">Open recorder</a>
-</div></div>
-
-<div class="card">
-    <div class="card-body">
-        <h2 class="h5">Your creations</h2>
-        <div class="row g-3" id="studio-list">
-            @forelse ($items as $item)
-                <div class="col-12 col-md-6 col-xl-4">
-                    <div class="card h-100"><div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-light text-dark">{{ ['remove_bg' => 'background removed', 'enhance' => 'enhanced', 'flyer' => 'flyer', 'copy' => 'ad copy', 'video' => 'ads video'][$item->tool] ?? ($item->role === 'screen_demo' ? 'screen demo' : $item->role) }}</span>
-                            <span class="badge {{ $item->status === 'done' ? 'bg-success' : ($item->status === 'failed' ? 'bg-danger' : 'bg-secondary') }}">{{ $item->status }}</span>
-                        </div>
-                        @if ($item->output_kind === 'image' && $item->url())
-                            <img src="{{ $item->url() }}" alt="" style="max-width:100%;border-radius:10px;{{ $item->tool === 'remove_bg' ? 'background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 50%/16px 16px' : '' }}">
-                            @if ($item->text)<p class="small text-body-secondary mt-2 mb-0">{{ $item->text }}</p>@endif
-                        @elseif ($item->output_kind === 'video' && $item->url())
-                            <video controls style="max-width:100%;border-radius:10px" src="{{ $item->url() }}"></video>
-                        @elseif ($item->output_kind === 'text' && $item->text)
-                            <pre class="small mb-2" style="white-space:pre-wrap;font-family:inherit">{{ $item->text }}</pre>
-                        @elseif ($item->error)
-                            <p class="small text-danger mb-0">{{ $item->error }}</p>
-                        @else
-                            <p class="small text-body-secondary mb-0">Working... refresh in a few minutes.</p>
-                        @endif
-                        <div class="d-flex gap-2 mt-2 flex-wrap">
-                            @if ($item->url())<a class="btn btn-sm btn-outline-secondary" href="{{ $item->url() }}" download target="_blank" rel="noopener">Download</a>@endif
-                            @if ($item->output_kind === 'text' && $item->text)<button class="btn btn-sm btn-outline-secondary" type="button" onclick="navigator.clipboard.writeText(this.closest('.card-body').querySelector('pre').textContent)">Copy</button>@endif
-                            <form method="POST" action="{{ route('app.studio.items.destroy', $item) }}" onsubmit="return confirm('Delete this output?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>
-                        </div>
-                        <div class="small text-body-secondary mt-1">{{ $item->product?->name ?? $item->course?->title ?? \Illuminate\Support\Str::limit((string) $item->brief, 50) }}@if($item->site) · {{ $item->site->name }}@endif · {{ $item->created_at?->format('d M H:i') }}</div>
-                    </div></div>
+                <div id="site-extra" class="d-none">
+                    <label class="form-label small" for="f-product">Product <span class="text-body-secondary">(optional)</span></label>
+                    <select id="f-product" class="form-select form-select-sm mb-2"></select>
+                    <label class="form-label small" for="f-course">Course or digital product <span class="text-body-secondary">(optional)</span></label>
+                    <select id="f-course" class="form-select form-select-sm mb-2"></select>
+                    <div id="tray-product" class="d-none">
+                        <div class="sw-help mb-1">Pictures of your choice. Click to use them.</div>
+                        <div class="d-flex flex-wrap gap-2" data-grid></div>
+                    </div>
                 </div>
-            @empty
-                <div class="col-12 text-body-secondary">Nothing made yet. Type what you want above and press a tool.</div>
-            @endforelse
+            </div>
+        </details>
+
+        <div class="sw-allow" aria-label="What is left on your plan">
+            <div class="sw-allow-title">Left on your plan this month</div>
+            <div class="sw-allow-row"><span><x-icon name="film" /> Ads videos</span><strong data-left="videos">{{ $credits['videos']['left'] }}</strong></div>
+            <div class="sw-allow-row"><span><x-icon name="image-plus" /> Flyers and picture edits</span><strong data-left="flyers">{{ $credits['flyers']['left'] }}</strong></div>
+            <div class="sw-allow-row"><span><x-icon name="sparkles" /> AI credits</span><strong data-left="ai">{{ $credits['ai']['left'] }}</strong></div>
         </div>
-    </div>
+
+        <a class="sw-recorder" href="{{ route('app.studio.recorder', $site ? ['site' => $site->id] : []) }}">
+            <span class="sw-tool-ico"><x-icon name="monitor" /></span>
+            <span class="sw-tool-txt"><strong>Demo video recorder</strong><small>{{ ($features['demo'] ?? false) ? 'Record or upload up to '.$demoMax.' sec, then edit with AI' : 'Not included in your plan' }}</small></span>
+        </a>
+    </aside>
+
+    {{-- ===== Right: results feed, options, prompt box ===== --}}
+    <section class="sw-main" aria-label="Your creations">
+        <div class="sw-canvas">
+            <div class="sw-feed" id="sw-feed" aria-live="polite">
+                <div class="sw-empty" id="sw-empty">
+                    <svg class="sw-empty-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="38" stroke-dasharray="4 5"/><rect x="40" y="42" width="40" height="30" rx="5"/><circle cx="52" cy="53" r="4"/><path d="m42 70 12-11 9 8 7-6 8 9"/><path d="M92 18v14M85 25h14" /><path d="M24 88v10M19 93h10"/></svg>
+                    <h2>Get started...</h2>
+                    <p>Pick what to make on the left, or describe it in the box below. Everything you make stays here, and you can edit any of it.</p>
+                    <div class="sw-ideas" id="sw-ideas"></div>
+                </div>
+            </div>
+            <div class="sw-chips" id="sw-chips" aria-label="Your current options"></div>
+        </div>
+
+        <div class="sw-composer" id="sw-composer">
+            <div class="sw-editbar d-none" id="sw-edit">
+                <span class="sw-editbar-thumb" id="sw-edit-thumb"></span>
+                <span class="sw-editbar-txt"><strong id="sw-edit-title">Editing</strong><small id="sw-edit-sub"></small></span>
+                <button type="button" class="sw-iconbtn" id="sw-edit-cancel" title="Cancel edit" aria-label="Cancel edit"><x-icon name="x" /></button>
+            </div>
+            <textarea id="f-brief" class="sw-text" rows="2" maxlength="1500" aria-label="Describe what you want"></textarea>
+            <div class="sw-bar">
+                <div class="sw-bar-left" id="sw-pics">
+                    <x-asset-field name="studio_inputs" kinds="image" :multiple="true" :max="6" button="Add pictures" />
+                </div>
+                <div class="sw-bar-right">
+                    <span class="sw-credit" id="sw-credit" title="What is left on your plan for this"><x-icon name="layers" /><b id="sw-credit-n">0</b><span id="sw-credit-l">left</span></span>
+                    <button type="button" class="sw-send" id="studio-send" aria-label="Make it"><x-icon name="arrow-up" /></button>
+                </div>
+            </div>
+        </div>
+        <div class="sw-hint" id="tool-hint"></div>
+        <div class="sw-error d-none" id="gen-error" role="alert"></div>
+    </section>
 </div>
 
+<div class="sw-lightbox d-none" id="sw-lightbox" role="dialog" aria-label="Picture preview"><img alt=""></div>
+<div class="sw-toast d-none" id="sw-toast" role="status"></div>
+
+@php
+    $studioConfig = [
+        'csrf' => csrf_token(),
+        'createUrl' => route('app.studio.create', ['kind' => 'KINDTOKEN']),
+        'adMax' => $adMax,
+        'downloadUrl' => route('app.download', ['kind' => 'creation', 'id' => 'IDTOKEN']),
+        'recorderUrl' => route('app.studio.recorder'),
+        'deleteUrl' => route('app.studio.items.destroy', 'ITEMTOKEN'),
+        'hubUrl' => route('app.studio'),
+        'siteId' => $site?->id,
+        'firstTool' => $firstOn['id'],
+        'tools' => $tools,
+        'items' => $items,
+        'catalog' => $catalog,
+        'credits' => $credits,
+    ];
+@endphp
 @push('scripts')
-<style>
-.studio-title{font-size:1.6rem;font-weight:700;margin-bottom:.25rem}
-.studio-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
-.studio-chip{border:1px solid var(--bs-border-color);background:var(--bs-body-bg);color:inherit;border-radius:999px;padding:.4rem .9rem;font-weight:600;font-size:.9rem;cursor:pointer}
-.studio-chip .pz-icon{width:16px;height:16px;vertical-align:-3px}
-.studio-chip.active{background:var(--bs-primary);border-color:var(--bs-primary);color:#fff}
-.studio-chip[data-on="0"]{opacity:.55}
-.studio-box{border:1px solid var(--bs-border-color);border-radius:18px;background:var(--bs-body-bg);box-shadow:0 6px 24px rgba(0,0,0,.06);overflow:hidden}
-.studio-ask{padding:12px 16px 0}
-.studio-text{width:100%;border:0;outline:0;resize:vertical;padding:16px;background:transparent;color:inherit;font-size:1.05rem;min-height:110px}
-.studio-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--bs-border-color);flex-wrap:wrap}
-.studio-bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.studio-bar-left .pzf{margin:0}
-.studio-bar-left .pzf-items{margin:0 .5rem 0 0}
-.studio-bar-left .pzf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.studio-bar-left .pzf-item{width:44px;height:44px}
-.studio-send{border:0;background:var(--bs-primary);color:#fff;font-weight:700;border-radius:12px;padding:.55rem 1.2rem;cursor:pointer}
-.studio-send:disabled{opacity:.6}
-.studio-send .pz-icon{width:16px;height:16px;vertical-align:-3px}
-.pick-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.pick-thumb.on{border-color:var(--bs-primary)}
-</style>
 <script>
-(function () {
-    var csrf = '{{ csrf_token() }}';
-    var products = @json($products), courses = @json($courses);
-    var field = document.querySelector('[data-pz-field][data-name="studio_inputs"]');
-    var extraKeys = {}; // pictures taken from a product or course
-    var err = document.getElementById('gen-error');
-    var tool = '{{ $firstOn['id'] }}', purpose = '';
-    var brief = document.getElementById('f-brief'), hint = document.getElementById('tool-hint');
-    var sizeSel = document.getElementById('f-size');
-
-    function showErr(t) { err.textContent = t; err.classList.remove('d-none'); }
-    function keys() {
-        var k = (field && field._items ? field._items.map(function (i) { return i.key; }) : []).concat(Object.keys(extraKeys));
-        return k.filter(function (v, i) { return v && k.indexOf(v) === i; }).slice(0, 6);
-    }
-
-    function setTool(chip) {
-        document.querySelectorAll('.studio-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
-        tool = chip.dataset.tool; err.classList.add('d-none');
-        brief.placeholder = chip.dataset.ph;
-        hint.textContent = chip.dataset.off || chip.dataset.hint;
-        document.getElementById('size-wrap').classList.toggle('d-none', chip.dataset.sizes !== '1');
-        document.getElementById('ask-purpose').classList.toggle('d-none', chip.dataset.ask !== '1');
-        document.getElementById('f-channel').classList.toggle('d-none', chip.dataset.channel !== '1');
-        if (chip.dataset.sizes !== '1') { document.getElementById('custom-wrap').classList.add('d-none'); } else { sizeSel.dispatchEvent(new Event('change')); }
-        document.getElementById('studio-send').disabled = chip.dataset.on !== '1';
-    }
-    document.querySelectorAll('.studio-chip').forEach(function (c) { c.addEventListener('click', function () { setTool(c); }); });
-    sizeSel.addEventListener('change', function () { document.getElementById('custom-wrap').classList.toggle('d-none', sizeSel.value !== 'custom' || document.getElementById('size-wrap').classList.contains('d-none')); });
-    document.querySelectorAll('[data-purpose]').forEach(function (b) { b.addEventListener('click', function () {
-        purpose = b.dataset.purpose;
-        document.querySelectorAll('[data-purpose]').forEach(function (x) { x.classList.toggle('btn-secondary', x === b); x.classList.toggle('btn-outline-secondary', x !== b); });
-        if (!brief.value) { brief.focus(); }
-    }); });
-
-    // Pictures of the chosen product or course
-    var tray = document.getElementById('tray-product');
-    function showTray() {
-        if (!tray) { return; }
-        var p = document.getElementById('f-product'), c = document.getElementById('f-course');
-        var rows = p && p.value ? products : (c && c.value ? courses : []);
-        var id = p && p.value ? p.value : (c ? c.value : '');
-        var row = rows.filter(function (r) { return r.id === id; })[0];
-        var grid = tray.querySelector('[data-grid]'); grid.innerHTML = ''; extraKeys = {};
-        if (!row || !row.images.length) { tray.classList.add('d-none'); return; }
-        row.images.forEach(function (im) { var i = document.createElement('img'); i.src = im.url; i.alt = ''; i.dataset.key = im.key; i.className = 'pick-thumb'; grid.appendChild(i); });
-        tray.classList.remove('d-none');
-    }
-    document.addEventListener('click', function (e) {
-        var t = e.target.closest('.pick-thumb'); if (!t) { return; }
-        if (extraKeys[t.dataset.key]) { delete extraKeys[t.dataset.key]; } else { extraKeys[t.dataset.key] = 1; }
-        t.classList.toggle('on', !!extraKeys[t.dataset.key]);
-    });
-    ['f-product', 'f-course'].forEach(function (id) { var s = document.getElementById(id); if (s) { s.addEventListener('change', function () {
-        var o = id === 'f-product' ? 'f-course' : 'f-product'; if (s.value && document.getElementById(o)) { document.getElementById(o).value = ''; } showTray(); }); } });
-
-    var send = document.getElementById('studio-send');
-    send.addEventListener('click', function () {
-        err.classList.add('d-none');
-        var chip = document.querySelector('.studio-chip.active');
-        if (chip.dataset.on !== '1') { showErr(chip.dataset.off); return; }
-        var p = document.getElementById('f-product'), c = document.getElementById('f-course');
-        var size = '';
-        if (chip.dataset.sizes === '1') {
-            size = sizeSel.value;
-            if (size === 'custom') {
-                var w = parseInt(document.getElementById('f-w').value, 10), h = parseInt(document.getElementById('f-h').value, 10);
-                if (!(w >= 256 && w <= 4096 && h >= 256 && h <= 4096)) { showErr('Custom size: width and height must each be between 256 and 4096.'); return; }
-                size = w + 'x' + h;
-            }
-        }
-        if (tool === 'flyer' && !purpose && !brief.value.trim() && !(p && p.value) && !(c && c.value)) { showErr('First choose what the flyer is for, then tell me a little about it.'); return; }
-        var body = { site_id: '{{ $site?->id }}', product_id: p ? p.value : '', course_id: c ? c.value : '', brief: brief.value, input_keys: keys() };
-        if (size) { body.size = size; }
-        if (tool === 'flyer' && purpose) { body.purpose = purpose; }
-        if (tool === 'copy') { body.channel = document.getElementById('f-channel').value; }
-        send.disabled = true; var old = send.innerHTML; send.textContent = 'Working...';
-        fetch('{{ route('app.studio.create', ['kind' => 'KINDTOKEN']) }}'.replace('KINDTOKEN', tool), {
-            method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }, body: JSON.stringify(body)
-        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (r) {
-            if (!r.ok) { throw new Error(r.j.message || 'The studio could not finish that.'); }
-            if (r.j.note) { window.alert(r.j.note); }
-            window.location.reload();
-        }).catch(function (ex) { showErr(ex.message); send.disabled = false; send.innerHTML = old; });
-    });
-    setTool(document.querySelector('.studio-chip.active'));
-})();
+window.PZ_STUDIO = {!! json_encode($studioConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!};
 </script>
+<script src="{{ $asset('js/pz-join.js') }}"></script>
+<script src="{{ $asset('js/pz-studio.js') }}"></script>
 @endpush
 @endsection

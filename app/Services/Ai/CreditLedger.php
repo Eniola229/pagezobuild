@@ -18,6 +18,13 @@ use Illuminate\Support\Facades\DB;
  */
 class CreditLedger
 {
+    /**
+     * Plan limits that count uses, not credits: "3 ads videos", "10 flyers", "200 chat messages".
+     * One use is always 1 against these, whatever credit cost the model has.
+     * Only ai_credits_month is measured in credits.
+     */
+    public const COUNTED_LIMITS = ['promo_videos_month', 'flyers_month', 'storefront_chat_messages_month', 'demo_videos_month', 'demo_ai_edits_month'];
+
     /** @throws CreditsUnavailable when the customer is out of credits, over a cap, or AI is paused */
     public static function reserve(User $user, string $role, int $credits, int $estimatedMicroUsd, string $summary, ?string $siteId = null): AiUsage
     {
@@ -32,8 +39,11 @@ class CreditLedger
             throw new CreditsUnavailable('This AI feature is not on your plan. Upgrade to use it.');
         }
 
+        // A video or a flyer is one use of its monthly allowance; only AI credits are spent by cost.
+        $needed = in_array($limitKey, self::COUNTED_LIMITS, true) ? 1 : $credits;
+
         $state = self::state($user, $limitKey);
-        if ($state['remaining'] < $credits) {
+        if ($state['remaining'] < $needed) {
             throw new CreditsUnavailable('You have used all your '.$state['label'].' for this month ('.$state['used'].' of '.$state['limit'].' used).');
         }
 
@@ -43,12 +53,12 @@ class CreditLedger
             }
         }
 
-        return DB::transaction(function () use ($user, $role, $credits, $estimatedMicroUsd, $summary, $siteId) {
-            // Guard against two concurrent requests spending the last credit.
-            $used = self::monthlyUsed($user, 'ai_credits_month');
-            $limit = PlanLimits::get($user, 'ai_credits_month');
-            if ($used + $credits > $limit) {
-                throw new CreditsUnavailable('You have used all your AI credits for this month.');
+        return DB::transaction(function () use ($user, $role, $credits, $needed, $limitKey, $estimatedMicroUsd, $summary, $siteId) {
+            // Guard against two concurrent requests spending the last credit (or the last video or flyer).
+            $used = self::monthlyUsed($user, $limitKey);
+            $limit = PlanLimits::get($user, $limitKey);
+            if ($used + $needed > $limit) {
+                throw new CreditsUnavailable('You have used all your '.self::state($user, $limitKey)['label'].' for this month.');
             }
 
             return AiUsage::create([
@@ -95,6 +105,8 @@ class CreditLedger
             'label' => match ($limitKey) {
                 'promo_videos_month' => 'ads videos',
                 'flyers_month' => 'flyers',
+                'demo_videos_month' => 'demo videos',
+                'demo_ai_edits_month' => 'AI demo edits',
                 'storefront_chat_messages_month' => 'storefront chat messages',
                 default => 'AI credits',
             },
@@ -106,6 +118,8 @@ class CreditLedger
         $roleFor = fn () => match ($limitKey) {
             'promo_videos_month' => 'video_promo',
             'flyers_month' => 'flyer_generator',
+            'demo_videos_month' => 'screen_demo',
+            'demo_ai_edits_month' => 'demo_editor',
             'storefront_chat_messages_month' => 'storefront_assistant',
             default => null,
         };
@@ -115,7 +129,12 @@ class CreditLedger
             $q->where('role', $role);
         } else {
             // ai_credits_month counts everything except the per-feature counters above.
-            $q->whereNotIn('role', ['video_promo', 'flyer_generator', 'storefront_assistant']);
+            $q->whereNotIn('role', ['video_promo', 'flyer_generator', 'storefront_assistant', 'screen_demo', 'demo_editor']);
+        }
+
+        // Videos, flyers and chat messages are counted one per successful use.
+        if (in_array($limitKey, self::COUNTED_LIMITS, true)) {
+            return (int) $q->count();
         }
 
         return (int) $q->sum('credits_spent');
@@ -146,7 +165,7 @@ class CreditLedger
     /** Plans list for Admin > Plans (AI limits the owner can edit). */
     public static function planKeys(): array
     {
-        return ['ai_credits_month', 'promo_videos_month', 'flyers_month', 'storefront_chat_messages_month'];
+        return ['ai_credits_month', 'promo_videos_month', 'flyers_month', 'storefront_chat_messages_month', 'demo_videos_month', 'demo_ai_edits_month'];
     }
 }
 

@@ -3,7 +3,7 @@
 <section class="pz-section pz-wrap pz-center"><span class="pz-chip"><x-icon name="layers" /> Features</span><h1>Everything to sell, get paid and grow</h1><p class="pz-lead">One builder for selling, booking and teaching, plus an AI studio that promotes your products for you.</p></section>
 <section class="pz-wrap">
   @foreach ($c['panels'] as $p)
-    <div class="pz-panel t{{ $p['tint'] }}"><h2>{{ $p['title'] }}</h2><p class="pz-lead">{{ $p['lead'] }}</p><a class="pz-btn pz-btn-dark" href="{{ route('feature', $p['slug']) }}">See how it works</a></div>
+    <div class="pz-panel pz-reveal t{{ $p['tint'] }}"><h2>{{ $p['title'] }}</h2><p class="pz-lead">{{ $p['lead'] }}</p><a class="pz-btn pz-btn-dark" href="{{ route('feature', $p['slug']) }}">See how it works</a></div>
   @endforeach
 </section>
 <section class="pz-section pz-wrap">

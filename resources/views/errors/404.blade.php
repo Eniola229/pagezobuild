@@ -1,3 +1,4 @@
-@extends('layouts.auth')
-@section('title', 'Page not found')
-@section('content')<p class="mb-0">We could not find that page.</p>@endsection
+@extends('layouts.error')
+@section('code', 'ERROR 404')
+@section('title', 'Oops, we got lost')
+@section('message', 'We could not find that page. It may have moved, or the address has a small typing mistake.')

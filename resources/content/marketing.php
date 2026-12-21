@@ -5,12 +5,32 @@
 | Pages and the llms.txt files for AI crawlers are both made from this one file.
 */
 return [
-        'hero' => [
-            'title' => 'Make your own website in minutes. No skills needed.',
-            'sub' => 'Tell us what you do. We build your website, and you can sell things, take bookings or teach online. Then we help you tell the world about it.',
-            'prompt' => 'Example: I bake cakes and want people to order online',
-            'cta' => 'Build my website',
+    'hero' => [
+        'chip' => 'Free to start. No card needed.',
+        'title' => 'Type what you do. Get your website.',
+        'em' => 'Get your website.',
+        'sub' => 'Pagezo builds a website for your business in about 2 minutes. Sell your things, take bookings or teach online. No coding. No stress.',
+        'prompt' => 'Example: I bake cakes and I want people to order online',
+        'cta' => 'Build my website',
+        'pip' => 'Start here!',
+        'promises' => ['No coding', 'Free plan', 'Cancel any time'],
+        'ideas' => [
+            ['I sell things', 'I sell clothes and I want people to order online'],
+            ['I teach a class', 'I teach a class and I want students to pay and learn online'],
+            ['I take bookings', 'I do hair and I want clients to book a time with me'],
+            ['I run a charity or church', 'I run a charity and I want people to give online'],
+            ['I show my work', 'I am a designer and I want to show my work and get clients'],
         ],
+        'examples' => [
+            'Example: I bake cakes and I want people to order online',
+            'Example: I am a tutor and I want to sell my course',
+            'Example: I run a barber shop and I want clients to book',
+        ],
+    ],
+
+    'simple' => 'Pagezo makes a <mark>website for your business</mark>, so people can <mark>find you</mark>, <mark>buy from you</mark> and <mark>book you</mark>. You type. We build.',
+
+    'audience' => ['Shops and sellers', 'Tutors and coaches', 'Salons and barbers', 'Churches and charities', 'Designers and creators', 'Bakers and cooks', 'Clinics and consultants', 'Photographers'],
 
     'showcase' => [
         ['Scholar', 'For course creators'], ['Salon and Spa', 'For beauty and wellness'], ['Boutique', 'For fashion stores'],
@@ -19,7 +39,7 @@ return [
 
     'panels' => [
         [
-            'slug' => 'courses', 'tint' => 1, 'title' => 'Teach and get paid', 'lead' => 'Put your lessons online. People pay, sign in and learn at their own speed.',
+            'slug' => 'courses', 'tint' => 1, 'tab' => 'Teach', 'title' => 'Teach and get paid', 'lead' => 'Put your lessons online. People pay, sign in and learn at their own speed.',
             'cards' => [
                 ['Lessons that fit', 'Videos, text, PDFs and downloads, with free previews.'],
                 ['Students sign in', 'Each student gets a login on your site and picks up where they stopped.'],
@@ -27,7 +47,7 @@ return [
             ],
         ],
         [
-            'slug' => 'bookings', 'tint' => 2, 'title' => 'Let people book you', 'lead' => 'Show your services. Clients pick a day and a time, and can pay you too.',
+            'slug' => 'bookings', 'tint' => 2, 'tab' => 'Book', 'title' => 'Let people book you', 'lead' => 'Show your services. Clients pick a day and a time, and can pay you too.',
             'cards' => [
                 ['No double bookings', 'Your hours, days off and time zones are handled for you.'],
                 ['Reminders', 'Clients get an email a day and an hour before.'],
@@ -35,7 +55,7 @@ return [
             ],
         ],
         [
-            'slug' => 'store', 'tint' => 3, 'title' => 'Sell your things online', 'lead' => 'Add what you sell, set the price, and get paid straight into your own account.',
+            'slug' => 'store', 'tint' => 3, 'tab' => 'Sell', 'title' => 'Sell your things online', 'lead' => 'Add what you sell, set the price, and get paid straight into your own account.',
             'cards' => [
                 ['Products and stock', 'Sizes, colours, stock counts and discount codes.'],
                 ['Your payment account', 'Money goes to your own Bachs, Stripe or PayPal account.'],
@@ -43,7 +63,7 @@ return [
             ],
         ],
         [
-            'slug' => 'ai-studio', 'tint' => 1, 'title' => 'Get the word out with AI', 'lead' => 'Make ads, flyers and posts in a chat. Just say what you want and the AI makes it.',
+            'slug' => 'ai-studio', 'tint' => 1, 'tab' => 'Promote', 'title' => 'Get the word out with AI', 'lead' => 'Make ads, flyers and posts in a chat. Just say what you want and the AI makes it.',
             'cards' => [
                 ['Ads Video', 'A video ad in any size, made from a few words. A picture is optional.'],
                 ['Flyers', 'Any size you like. The AI asks what the flyer is for, then designs it.'],
@@ -53,13 +73,14 @@ return [
     ],
 
     'how' => [
-        ['Tell us what you do', 'Type one or two sentences, or pick a ready-made design.'],
-        ['Pick a look', 'Change words, pictures and colours by clicking. Or ask the AI to do it.'],
-        ['Go live', 'Press publish and your website is on the internet, on a free address.'],
-        ['Promote it', 'Make ads and flyers in a chat with the AI studio, so people come.'],
+        ['Tell us what you do', 'Type one or two sentences. Or pick a ready-made design.'],
+        ['Make it yours', 'Click any word or picture to change it. Or ask the AI to do it for you.'],
+        ['Press Publish', 'Your website goes on the internet with a free web address. Anyone can open it.'],
+        ['Get customers', 'Make ads and flyers by chatting with the AI. Then people come to you.'],
     ],
 
     'faq' => [
+        ['What is Pagezo?', 'Pagezo makes a website for your business. You type what you do, we build it, and you can sell, take bookings or teach on it.'],
         ['Do I need to know how to code?', 'No. You edit by clicking and typing. There is no code to write.'],
         ['Who gets the money when a customer pays?', 'You do. Customers pay straight into your own payment account. Pagezo never holds your sales money.'],
         ['What does it cost?', 'There is a Free plan, and paid plans billed monthly or yearly in US dollars. We show prices in your own currency as an estimate.'],
@@ -87,8 +108,8 @@ return [
             'bullets' => ['Reminders by email', 'Cancel and reschedule links', 'Several services and staff', 'No double bookings'],
         ],
         'courses' => [
-            'chip' => 'Courses', 'title' => 'Teach online and get paid',
-            'intro' => 'Build a course from modules and lessons. Students log in, learn and track their progress.',
+            'chip' => 'Courses / Digital products', 'title' => 'Teach online and get paid',
+            'intro' => 'Build a course from modules and lessons, or sell a digital product like an e-book or a template pack. Students and buyers log in, learn and download from your site.',
             'benefits' => [['Modules and lessons', 'Video, text, PDFs and downloads.'], ['Student accounts', 'Each student has a login on your site.'], ['Progress and certificates', 'Track completion and give a certificate.']],
             'bullets' => ['Free preview lessons', 'Drip release', 'One-time or subscription pricing', 'Discount codes'],
         ],
@@ -125,7 +146,7 @@ return [
     ],
 
     'templates' => [
-        'Courses' => ['Scholar', 'Academy', 'Mentor', 'Cohort', 'Skillset'],
+        'Courses / Digital products' => ['Scholar', 'Academy', 'Mentor', 'Cohort', 'Skillset'],
         'Bookings' => ['Appointment Pro', 'Salon and Spa', 'Consultant', 'Fit and Wellness', 'Studio'],
         'Store' => ['Shopfront', 'Boutique', 'Digital Shelf', 'Fresh Market', 'One Product'],
         'Business' => ['Corporate', 'Startup', 'Agency', 'Local Service', 'Consulting Firm'],
@@ -135,14 +156,14 @@ return [
 
     'menu' => [
         'Build' => [['Website builder', 'features', 'Edit with blocks'], ['AI builder', 'features/ai-builder', 'Describe it, get a draft'], ['Templates', 'templates', 'Start from a design']],
-        'Sell' => [['Online store', 'features/store', 'Products and orders'], ['Bookings', 'features/bookings', 'Services and calendar'], ['Courses', 'features/courses', 'Lessons and students'], ['WhatsApp orders', 'features/whatsapp-orders', 'Online or WhatsApp checkout'], ['Digital delivery', 'features/digital-delivery', 'Safe downloads and courses']],
+        'Sell' => [['Online store', 'features/store', 'Products and orders'], ['Bookings', 'features/bookings', 'Services and calendar'], ['Courses / Digital products', 'features/courses', 'Lessons, downloads and students'], ['WhatsApp orders', 'features/whatsapp-orders', 'Online or WhatsApp checkout'], ['Digital delivery', 'features/digital-delivery', 'Safe downloads and courses']],
         'Promote' => [['AI marketing studio', 'features/ai-studio', 'Ads Video, flyers and ad copy'], ['Link-in-Bio', 'features/link-in-bio', 'A fast page for your bio']],
         'Learn' => [['How it works', 'features', 'See what you can do'], ['Pricing', 'pricing', 'Plans and prices'], ['Help centre', 'help', 'Step-by-step guides'], ['Blog', 'blog', 'News and tips']],
     ],
 
     'footer' => [
         'Product' => [['Website builder', 'features'], ['AI builder', 'features/ai-builder'], ['AI marketing studio', 'features/ai-studio'], ['Pricing', 'pricing'], ['Templates', 'templates']],
-        'Sell' => [['Online store', 'features/store'], ['Bookings', 'features/bookings'], ['Courses', 'features/courses'], ['WhatsApp orders', 'features/whatsapp-orders'], ['Digital delivery', 'features/digital-delivery']],
+        'Sell' => [['Online store', 'features/store'], ['Bookings', 'features/bookings'], ['Courses / Digital products', 'features/courses'], ['WhatsApp orders', 'features/whatsapp-orders'], ['Digital delivery', 'features/digital-delivery']],
         'Resources' => [['Blog', 'blog'], ['Help centre', 'help'], ['Contact', 'contact']],
         'Company' => [['Careers', 'careers'], ['Contact', 'contact']],
         'Legal' => [['Terms of Service', 'legal/terms-of-service'], ['Privacy Policy', 'legal/privacy-policy'], ['Cookie Policy', 'legal/cookie-policy'], ['Refund and Cancellation', 'legal/refund-and-cancellation-policy'], ['Acceptable Use', 'legal/acceptable-use-policy']],

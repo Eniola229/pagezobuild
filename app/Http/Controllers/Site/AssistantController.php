@@ -54,12 +54,7 @@ class AssistantController extends Controller
 
     private function systemPrompt($site): string
     {
-        return <<<'PROMPT'
-You are the sales assistant on a small-business website. Answer buyer questions in 1-3 short sentences.
-Rules: be warm and direct; use only the facts in the context below; never invent prices, stock, dates or policies;
-if something is not in the context, say what you do know and point the buyer to messaging the shop directly.
-No emojis. Plain English.
-PROMPT;
+        return \App\Services\Ai\AiSkills::text('storefront_assistant');
     }
 
     private function context($site, string $message, array $history): string

@@ -93,28 +93,9 @@ nav: brand, links[{label,url}]
 footer: text, links[{label,url}]
 SHAPES;
 
-        return <<<PROMPT
-You build websites for Pagezo, a website builder for people and businesses worldwide. The customer can ask for ANY kind of website (shop, restaurant, church, school, clinic, event, agency, personal page, anything). The customer describes what they need; you return a site plan as JSON.
-
-Rules:
-- Answer with ONLY a JSON object, no markdown fences, no commentary.
-- Site type: {$siteType} ({$kind}).
-- {$backend}
-- Pages: exactly 3 pages: home, about, contact. Every page: {"slug": "...", "title": "...", "blocks": [...]}.
-- Home page: 5-7 blocks starting with nav and ending with footer. About: 3-4 blocks. Contact: 3-4 blocks including contact.
-- Allowed block types and their props:
-{$catalog}
-- Prop shapes:
-{$shapes}
-- Never invent reviews, star ratings, customer quotes, awards or statistics. The testimonials block must be an empty list (the customer adds real ones later) or omitted.
-- Prices, phone numbers, addresses, WhatsApp numbers: only use what the customer wrote; otherwise use obviously-sample values like "4 Sample Street, Austin, TX", "+1 (555) 010-0199" and a price such as "$25".
-- Write real, specific marketing copy for THIS business (no lorem ipsum), 1-2 sentences per card. Plain English, warm and direct. No emojis anywhere.
-- image and url values must be "" (empty). The customer adds pictures later.
-- Suggest design tokens that fit the business: color_bg, color_text, color_heading, color_accent, color_accent_text, color_band (hex), font_heading and font_body (a Google font name in quotes with system fallback), radius, width.
-
-JSON shape:
-{"name":"...", "theme":{...}, "pages":[{"slug":"home","title":"...","blocks":[{"id":"s1","type":"nav","props":{...}}, ...]}]}
-PROMPT;
+        return \App\Services\Ai\AiSkills::text('site_builder', [
+            'siteType' => $siteType, 'kind' => $kind, 'backend' => $backend, 'catalog' => $catalog, 'shapes' => $shapes,
+        ]);
     }
 
     /** Pull the JSON object out of the answer, however the model wrapped it. */

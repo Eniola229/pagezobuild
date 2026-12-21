@@ -26,22 +26,24 @@
         ],
     ];
 @endphp
-<link rel="stylesheet" href="{{ asset('css/support-widget.css') }}">
+<link rel="stylesheet" href="{{ asset('css/support-widget.css') }}?v=2">
 <div id="pz-support" class="pz-sup" data-config="{{ json_encode($pzSupportCfg) }}">
-    <button type="button" class="btn btn-primary pz-sup-fab" id="pz-sup-fab" aria-label="Open support chat" aria-expanded="false" aria-controls="pz-sup-panel">
-        <x-icon name="message-circle" />
+    <div class="pz-sup-tip" id="pz-sup-tip" hidden>Need a hand? Tap me!<button type="button" aria-label="Close">&times;</button></div>
+    <button type="button" class="pz-sup-fab" id="pz-sup-fab" aria-label="Open support chat" aria-expanded="false" aria-controls="pz-sup-panel">
+        <x-mascot :size="72" />
         <span class="pz-sup-badge" hidden aria-live="polite"></span>
     </button>
 
     <section class="pz-sup-panel" id="pz-sup-panel" role="dialog" aria-label="Support" hidden>
         <header class="pz-sup-head">
             <button type="button" class="pz-sup-iconbtn" data-sup-back aria-label="Go back" hidden><x-icon name="arrow-left" /></button>
+            <span class="pz-sup-head-pip" aria-hidden="true"><x-mascot :size="34" /></span>
             <h2 data-sup-title>How can we help?</h2>
             <button type="button" class="pz-sup-iconbtn" data-sup-close aria-label="Close support"><x-icon name="x" /></button>
         </header>
         <div class="pz-sup-body">
             <div class="pz-sup-view is-active" data-view="home">
-                <p class="pz-sup-lead">Search our help articles first. Most answers are quick to find.</p>
+                <p class="pz-sup-lead">Hi, I am Pip! Search our help articles first. Most answers are quick to find.</p>
                 <div class="pz-sup-search">
                     <x-icon name="search" />
                     <input type="search" class="form-control" data-sup-search placeholder="Search help articles" aria-label="Search help articles" autocomplete="off" maxlength="80">

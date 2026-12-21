@@ -90,17 +90,7 @@ class CatalogImporter
 
     private function system(): string
     {
-        return <<<'PROMPT'
-You extract products for an online shop from a seller's photos or caption text.
-
-Answer with ONLY a JSON object: {"items":[{"name":"...","price":"...","description":"..."}]}
-Rules:
-- name: short product name (max 60 chars), no emojis, no ALL CAPS shouting.
-- price: copy the price exactly as written (e.g. "N5,000" or "#6,500" or "50.00"). Empty string when there is none. Never invent a price.
-- description: one honest sentence describing the item from what you can see or read. No invented materials, sizes or claims.
-- One item per product photo or list entry, in order. Skip duplicates.
-- No emojis anywhere.
-PROMPT;
+        return \App\Services\Ai\AiSkills::text('catalog_importer');
     }
 
     private function prompt(string $text, int $imageCount): string

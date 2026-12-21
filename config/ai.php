@@ -83,6 +83,7 @@ return [
         'image_editor' => ['label' => 'Image tools (remove background, enhance)', 'kind' => 'image', 'feature' => 'ai_flyer_generator', 'limit' => 'flyers_month', 'what' => 'Takes a picture in and gives one back: removes the background or enhances a photo, and lets flyers use your own pictures. Leave empty to use the flyer generator model. OpenAI gpt-image-1, or a Replicate background-remover / upscaler model, work well.'],
         'video_promo' => ['label' => 'Promo video creator', 'kind' => 'video', 'feature' => 'ai_video_creator', 'limit' => 'promo_videos_month', 'what' => 'Turns products and courses into short vertical promo videos (later phase).'],
         'storefront_assistant' => ['label' => 'Storefront sales assistant', 'kind' => 'chat', 'feature' => 'storefront_ai_chat', 'limit' => 'storefront_chat_messages_month', 'what' => 'Answers buyer questions on your published site, 24/7 (later phase).'],
+        'demo_editor' => ['label' => 'Demo video editor', 'kind' => 'chat', 'feature' => 'demo_ai_editor', 'limit' => 'demo_ai_edits_month', 'what' => 'Looks at screenshots and hears the audio of a demo video, then plans cuts, zooms and captions. Google Gemini hears the audio; other providers work from screenshots only.'],
         'voiceover' => ['label' => 'Voiceover (optional)', 'kind' => 'audio', 'feature' => 'ai_video_creator', 'limit' => 'ai_credits_month', 'what' => 'Optional narration track for promo videos (later phase).'],
     ],
 
@@ -95,7 +96,7 @@ return [
 
     // HTTP client behaviour.
     'timeout_seconds' => 120,
-    'max_output_tokens' => 8192, // a 3-page site plan is a large JSON; needs headroom
+    'max_output_tokens' => 16000,
 
     // R2 paths for generated media (flyers, videos). Batch B uses these.
     'r2_prefix' => 'sites/ai-generated',

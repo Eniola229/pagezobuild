@@ -1,19 +1,27 @@
-@php $menu = $c['menu'] ?? (require resource_path('content/marketing.php'))['menu']; @endphp
+@php
+  $menu = $c['menu'] ?? (require resource_path('content/marketing.php'))['menu'];
+  // one small icon per menu link, picked by its path
+  $ico = ['features' => 'layers', 'features/ai-builder' => 'wand-sparkles', 'templates' => 'layout-template', 'features/store' => 'store', 'features/bookings' => 'calendar',
+          'features/courses' => 'graduation-cap', 'features/whatsapp-orders' => 'message-circle', 'features/digital-delivery' => 'download', 'features/ai-studio' => 'megaphone',
+          'features/link-in-bio' => 'link', 'pricing' => 'tag', 'help' => 'circle-help', 'blog' => 'file-text'];
+@endphp
 <header class="pz-header" id="header">
   <div class="pz-pill">
     <a class="pz-logo-link" href="{{ route('home') }}" aria-label="{{ \App\Support\Brand::name() }} home"><x-brand /></a>
     <span class="pz-divider" aria-hidden="true"></span>
     <nav class="pz-nav" aria-label="Main">
       <div class="pz-has-mega" data-mega-wrap>
-        <button type="button" class="pz-nav-link" aria-expanded="false" aria-controls="mega" data-mega>Product <x-icon name="chevron-down" /></button>
+        <button type="button" class="pz-nav-link" aria-expanded="false" aria-controls="mega" data-mega>What you can do <x-icon name="chevron-down" /></button>
         <div class="pz-mega" id="mega" role="region" aria-label="Product menu">
           <div class="pz-mega-inner">
           @foreach ($menu as $title => $items)
             <div class="pz-mega-col"><div class="pz-mega-title">{{ $title }}</div>
-              @foreach ($items as [$label, $path, $desc])<a href="{{ \App\Support\Hosts::primaryUrl($path) }}"><strong>{{ $label }}</strong><span>{{ $desc }}</span></a>@endforeach
+              @foreach ($items as [$label, $path, $desc])
+                <a href="{{ \App\Support\Hosts::primaryUrl($path) }}"><span class="pz-mega-ico"><x-icon :name="$ico[$path] ?? 'sparkles'" /></span><span class="pz-mega-txt"><strong>{{ $label }}</strong><span>{{ $desc }}</span></span></a>
+              @endforeach
             </div>
           @endforeach
-          <div class="pz-mega-promo"><div><strong>Not sure where to start?</strong><span>Tell the AI what you do and get a first draft of your website in minutes.</span></div><a class="pz-btn pz-btn-dark" href="{{ route('register') }}">Start free <x-icon name="arrow-right" /></a></div>
+          <aside class="pz-mega-promo"><strong>Not sure where to start?</strong><span>Tell the AI what you do. Get your first website in minutes.</span><a class="pz-btn pz-btn-primary" href="{{ route('register') }}">Start free <x-icon name="arrow-right" /></a><x-mascot :size="84" mood="wave" /></aside>
           </div>
         </div>
       </div>
@@ -26,7 +34,7 @@
     <div class="pz-actions">
       <button type="button" class="pz-icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><x-icon name="sun-moon" /></button>
       @auth('web')
-        <a class="pz-btn pz-btn-primary" href="{{ route('app.dashboard') }}">Dashboard</a>
+        <a class="pz-btn pz-btn-primary" href="{{ route('app.dashboard') }}">Go to my dashboard</a>
       @else
         <a class="pz-btn pz-btn-ghost pz-hide-sm" href="{{ route('login') }}">Log in</a>
         <a class="pz-btn pz-btn-primary" href="{{ route('register') }}">Start free <x-icon name="arrow-right" /></a>
@@ -36,6 +44,6 @@
   </div>
   <div class="pz-mobile" id="mobile-menu" hidden>
     @foreach ($menu as $title => $items)<div class="pz-mobile-group"><div class="pz-mega-title">{{ $title }}</div>@foreach ($items as [$label, $path])<a href="{{ \App\Support\Hosts::primaryUrl($path) }}">{{ $label }}</a>@endforeach</div>@endforeach
-    <div class="pz-mobile-group"><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Contact</a>@guest('web')<a href="{{ route('login') }}">Log in</a>@endguest</div>
+    <div class="pz-mobile-group"><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Contact</a>@guest('web')<a href="{{ route('login') }}">Log in</a><a class="pz-btn pz-btn-primary" href="{{ route('register') }}">Start free</a>@endguest</div>
   </div>
 </header>

@@ -25,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Real visitor IP when the site sits behind Cloudflare.
         $middleware->prepend(CloudflareRealIp::class);
 
+        // Pxxl terminates HTTPS in front of the app: take the visitor's IP and https from its proxy.
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
+
         // Admin and user sessions use different cookie names.
         $middleware->web(prepend: [SetSessionCookie::class]);
         $middleware->web(append: [SecurityHeaders::class]);

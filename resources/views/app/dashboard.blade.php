@@ -4,7 +4,7 @@
 @section('content')
 
 @if ($stats['sites'] === 0)
-<div class="pz-next">
+<div class="pz-next"><x-mascot :size="96" mood="wave" class="pz-next-pip" />
     <div>
         <div class="pz-next-eyebrow">Your next step</div>
         <h2>Create your first website</h2>
@@ -37,7 +37,7 @@
     @endforeach
 </ol>
 @if ($cur !== false)
-<div class="pz-next">
+<div class="pz-next"><x-mascot :size="96" mood="wave" class="pz-next-pip" />
     <div>
         <div class="pz-next-eyebrow">Your next step</div>
         <h2>{{ $steps[$cur][4] }}</h2>
@@ -46,40 +46,47 @@
     <a class="btn btn-primary" href="{{ $steps[$cur][3] }}">{{ $steps[$cur][6] }} <x-icon name="arrow-right" /></a>
 </div>
 @else
-<div class="pz-next">
+<div class="pz-next" data-pz-confetti="allset"><x-mascot :size="96" mood="wave" class="pz-next-pip" />
     <div><div class="pz-next-eyebrow">All set</div><h2>You are doing everything right.</h2><p>Keep your visitors coming back: make a new ad in the studio, or send them a newsletter.</p></div>
     <a class="btn btn-primary" href="{{ route('app.studio') }}">Open Marketing Studio <x-icon name="arrow-right" /></a>
 </div>
 @endif
 
+<div class="pz-quick" aria-label="Things you can do now">
+    <a href="{{ $main ? route('app.sites.show', $main) : '#' }}"><x-icon name="pencil" /><strong>Edit my website</strong><span>Change words, pictures and colours</span></a>
+    <a href="{{ $sellRoute }}"><x-icon name="package" /><strong>Add something to sell</strong><span>A product, a course or a service</span></a>
+    <a href="{{ route('app.studio') }}"><x-icon name="megaphone" /><strong>Make an ad</strong><span>Videos, flyers and captions with AI</span></a>
+    <a href="{{ $main ? route('app.sites.newsletter', $main) : '#' }}"><x-icon name="mail" /><strong>Email my people</strong><span>Send a newsletter</span></a>
+</div>
+
 <div class="row">
     <div class="col-6 col-lg-3"><div class="card"><div class="card-body">
         <div class="text-body-secondary">Websites</div>
-        <div class="h3 mt-1 mb-0">{{ number_format($stats['sites']) }}</div>
+        <div class="h3 mt-1 mb-0" data-countup>{{ number_format($stats['sites']) }}</div>
         <div class="small text-body-secondary">{{ number_format($stats['pages']) }} {{ \Illuminate\Support\Str::plural('page', $stats['pages']) }} in total</div>
     </div></div></div>
     <div class="col-6 col-lg-3"><div class="card"><div class="card-body">
         <div class="text-body-secondary">Published</div>
-        <div class="h3 mt-1 mb-0">{{ number_format($stats['published']) }}</div>
+        <div class="h3 mt-1 mb-0" data-countup>{{ number_format($stats['published']) }}</div>
         <div class="small text-body-secondary">{{ number_format($stats['drafts']) }} still {{ $stats['drafts'] === 1 ? 'a draft' : 'drafts' }}</div>
     </div></div></div>
     <div class="col-6 col-lg-3"><div class="card"><div class="card-body">
         <div class="text-body-secondary">Studio creations</div>
-        <div class="h3 mt-1 mb-0">{{ number_format($studio['total']) }}</div>
+        <div class="h3 mt-1 mb-0" data-countup>{{ number_format($studio['total']) }}</div>
         <div class="small text-body-secondary">{{ $studio['videos'] }} {{ \Illuminate\Support\Str::plural('video', $studio['videos']) }}, {{ $studio['flyers'] }} {{ \Illuminate\Support\Str::plural('flyer', $studio['flyers']) }}, {{ $studio['copy'] }} ad {{ $studio['copy'] === 1 ? 'copy' : 'copies' }}</div>
     </div></div></div>
     <div class="col-6 col-lg-3"><div class="card"><div class="card-body">
         <div class="text-body-secondary">AI credits left</div>
-        <div class="h3 mt-1 mb-0">{{ number_format($credits['credits']['remaining']) }}</div>
+        <div class="h3 mt-1 mb-0" data-countup>{{ number_format($credits['credits']['remaining']) }}</div>
         <div class="small text-body-secondary">of {{ number_format($credits['credits']['limit']) }} this month</div>
     </div></div></div>
 </div>
 
 <div class="row">
-    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Products</div><div class="h4 mt-1 mb-0">{{ number_format($business['products']) }}</div></div></div></div>
-    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Courses</div><div class="h4 mt-1 mb-0">{{ number_format($business['courses']) }}</div></div></div></div>
-    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Booking services</div><div class="h4 mt-1 mb-0">{{ number_format($business['services']) }}</div></div></div></div>
-    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Orders and bookings</div><div class="h4 mt-1 mb-0">{{ number_format($business['orders'] + $business['bookings']) }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Products</div><div class="h4 mt-1 mb-0" data-countup>{{ number_format($business['products']) }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Courses / Digital products</div><div class="h4 mt-1 mb-0" data-countup>{{ number_format($business['courses']) }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Booking services</div><div class="h4 mt-1 mb-0" data-countup>{{ number_format($business['services']) }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-body-secondary">Orders and bookings</div><div class="h4 mt-1 mb-0" data-countup>{{ number_format($business['orders'] + $business['bookings']) }}</div></div></div></div>
 </div>
 
 <div class="card">

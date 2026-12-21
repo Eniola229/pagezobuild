@@ -56,7 +56,7 @@ class SiteMediaController extends Controller
         if ($data['size'] > $maxFileMb * 1048576) {
             return response()->json(['message' => 'That file is bigger than your plan allows ('.$maxFileMb.' MB per file).'], 422);
         }
-        $usedBytes = (int) SiteMedia::where('user_id', $request->user()->id)->sum('size_bytes');
+        $usedBytes = \App\Services\StorageUsage::bytes($request->user()->id);
         $storageMb = \App\Services\PlanLimits::get($request->user(), 'storage_mb');
         if ($usedBytes + $data['size'] > $storageMb * 1048576) {
             return response()->json(['message' => 'Your media storage is full ('.$storageMb.' MB on your plan). Delete some files or upgrade.'], 422);

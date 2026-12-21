@@ -116,6 +116,8 @@ If you set `QUEUE_CONNECTION=database` locally instead of `sync`, run `php artis
 
 ## 4. Put it on production (shared cPanel + Cloudflare)
 
+**Hosting on Pxxl? Skip this section and follow section 20.**
+
 Assumed: your host runs a current PHP and lets you make a wildcard subdomain. Build on your computer first. **The server never needs Node or npm**: the dashboard CSS and JS are already compiled and inside `public/dashboard`.
 
 ### 4.1 Cloudflare and the wildcard subdomain (how free subdomains work)
@@ -289,7 +291,7 @@ Your customers can now build and publish real websites, and every AI feature is 
 - **AI chat inside the editor (live)**: open the AI tab, type a change in plain words, press Ask. The AI answers with small page operations and the canvas updates **immediately** (Ctrl+Z undoes, nothing is saved until you press Save). Locked sections are protected twice: the server drops edits targeting them and the browser refuses them too.
 - **AI site builder**: describe your business in two sentences on the site page; the AI generates home, about and contact with copy and a colour theme. One credit charge per build, refunded if it fails.
 - **Media library**: every customer uploads pictures and videos straight to R2 with presigned URLs (plan limits `storage_mb` and `max_file_mb` apply). SVGs are sanitised like the marketing ones.
-- **Custom domains**: three drivers in `.env` (`PAGEZO_DOMAIN_DRIVER`): `cloudflare_for_saas` (default, needs `CF_API_TOKEN` + `CF_ZONE_ID`), `cpanel_addon`, `manual`. Ownership is proven with a TXT record `_pagezo.domain` or the token URL `/.well-known/pagezo-verify/{token}`. Verified domains are served from the static cache too.
+- **Custom domains**: three drivers in `.env` (`PAGEZO_DOMAIN_DRIVER`): `cloudflare_for_saas` (older option; the default is now `pxxl`, see section 20), `cpanel_addon`, `manual`. Ownership is proven with a TXT record `_pagezo.domain` or the token URL `/.well-known/pagezo-verify/{token}`. Verified domains are served from the static cache too.
 - **Static site cache**: publishing writes every page as plain HTML under `storage/app/static-sites/{host}/`. A tiny middleware serves those files before Laravel boots, so a published page costs almost nothing to serve. Editing refreshes the cache automatically; unpublish/delete clears it.
 - **Admin AI Model Manager**: 8 AI roles (site_builder, block_editor, catalog_importer, marketing_copy, flyer_generator, video_promo, storefront_assistant, voiceover). Add any provider model, assign a primary + fallback per role, set credit costs, press Test. A seeder pre-fills recommended cheap models (`AiModelsSeeder`) so you only paste keys.
 - **Admin AI Settings**: one encrypted key per provider (stored with Laravel Crypt; never shown again), daily and monthly USD spend caps, and the global AI kill switch.
@@ -396,3 +398,50 @@ Not included: the AI donation receipts as PDF, and automatic recurring card char
 **4. Studio**: one chat-style box. Tools: Ads video (was Promo video), Flyer, Ad copy, Remove background, Enhance. Any size (wide, tall, square or custom width by height), pictures optional, flyers ask what they are for, WhatsApp Status option removed. The screen recorder opens without a website (`app.studio.recording.*` routes). Plan and limit keys (such as `promo_videos_month`) were kept so nothing breaks; only the names shown changed. Ads video sizes are sent to the video model as text, so the exact shape depends on the model you assigned.
 - Newsletter page: the queue-worker messages are gone and all sent newsletters are listed (25 per page).
 - Store settings: WhatsApp number is optional.
+
+---
+
+## 20. Hosting on Pxxl (Cloudflare only for your own DNS)
+
+Pxxl runs the app, issues certificates and handles customer domains through its API. Cloudflare only holds the DNS records for pagezo.app. No Worker, no Cloudflare for SaaS.
+
+You need the Pxxl **Plus** plan or higher (API keys, wildcard domain, customer domains). Plus allows 100 customer domains per project, Pro 1,000.
+
+### 20.1 Deploy
+1. Deploy the Git repository as a project.
+2. Add a MySQL database and put its details in the environment variables.
+3. Run `php artisan migrate --force` (first install: add `--seed`) as a Pxxl **Job**.
+4. Add a Pxxl **Cron job** every minute: `php artisan schedule:run`.
+5. Run `php artisan queue:work --tries=3` as a second service (see "Multi-service apps" in the Pxxl docs).
+6. Keep `SESSION_DOMAIN` empty. Files on the container disk are lost on deploy unless you add a volume; media stays on R2.
+
+### 20.2 Your own domain
+1. In the project, **Networking, Domains**: add `pagezo.app`.
+2. Add a wildcard for `*.pagezo.app` (free subdomains and `admin.pagezo.app`). Pxxl shows three records: `A *`, `CNAME _acme-challenge`, `TXT _pxxl-challenge`.
+3. In Cloudflare DNS, delete the old `@`, `*` and `admin` records, then add exactly what Pxxl shows. Set them all to **DNS only** (grey cloud). Keep your MX and email TXT records.
+4. Keep `_acme-challenge` for good: Pxxl needs it at every certificate renewal.
+
+### 20.3 API key and project ID
+1. Pxxl account settings: create an API key with the `domains` scope.
+2. Copy your project ID from the project's settings or address bar.
+
+### 20.4 Environment variables
+```
+PAGEZO_DOMAINS=pagezo.app
+PAGEZO_ADMIN_HOST=admin.pagezo.app
+PAGEZO_SCHEME=https
+PAGEZO_DOMAIN_DRIVER=pxxl
+PXXL_API_KEY=your-key
+PXXL_PROJECT_ID=your-project-id
+```
+Delete any `CF_API_TOKEN`, `CF_ZONE_ID`, `CF_CNAME_TARGET` and `CF_EDGE_SECRET`. Redeploy after changes.
+
+### 20.5 Test
+1. `https://pagezo.app`, `https://admin.pagezo.app` and a published `slug.pagezo.app` load with a padlock, and styles load.
+2. In a site, add a domain you own, add the records shown, press **Check now**.
+3. Remove it and confirm it also disappears under Networking, Custom hostnames.
+
+---
+
+## 21. AI Skills
+Admin, **AI**, **AI Skills** shows what each AI feature is told to do. Edit and save, reset to the original, or add your own skill. Saved in the `ai_skills` table (`database/sql/phase-6-ai-skills.sql` or `php artisan migrate`). The built-in ones are copied in the first time you open the page.

@@ -2,11 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Mail\StorefrontMail;
 use App\Models\Booking;
 use App\Services\Sites\BookingSlots;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Mail;
 
 /** Booking reminders: an email a day before, and one an hour before. Runs hourly on cron. */
 class SendBookingReminders extends Command
@@ -45,7 +43,7 @@ class SendBookingReminders extends Command
                 $lines = $booking->service->name.' at '.$booking->site->name."\n".$when;
 
                 try {
-                    Mail::to($booking->customer_email)->queue(new StorefrontMail($subject, 'A friendly reminder about your booking:', $lines));
+                    \App\Jobs\SendSiteEmail::dispatch($booking->site_id, $booking->customer_email, $subject, 'A friendly reminder about your booking:', $lines);
                     $booking->forceFill([$flag => true])->save();
                 } catch (\Throwable $e) {
                     report($e);

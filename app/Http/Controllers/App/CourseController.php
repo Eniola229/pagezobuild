@@ -25,6 +25,7 @@ class CourseController extends Controller
         return view('app.sites.courses.index', [
             'site' => $site,
             'courses' => $site->courses()->withCount(['lessons', 'enrollments'])->get(),
+            'discounts' => $site->discountCodes()->get(),
             'students' => SiteCustomer::where('site_id', $site->id)->withCount('enrollments')->latest()->limit(100)->get(),
         ]);
     }
@@ -38,6 +39,7 @@ class CourseController extends Controller
             'title' => ['required', 'string', 'max:190'],
             'description' => ['nullable', 'string', 'max:4000'],
             'price' => ['required', 'numeric', 'min:0', 'max:99999999'],
+            'compare_at' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
             'drip_days' => ['nullable', 'integer', 'min:0', 'max:365'],
             'certificate_enabled' => ['boolean'],
             'allow_download' => ['boolean'],
@@ -50,7 +52,21 @@ class CourseController extends Controller
             'images.*' => ['file', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
             'remove_images' => ['nullable', 'array'],
             'remove_images.*' => ['string', 'max:500'],
+            'lessons' => ['nullable', 'array', 'max:50'],
+            'lessons.*.title' => ['required', 'string', 'max:190'],
+            'lessons.*.type' => ['required', 'in:text,video,download'],
+            'lessons.*.body' => ['nullable', 'string', 'max:20000'],
+            'lessons.*.video_url' => ['nullable', 'string', 'max:500'],
+            'lessons.*.media_key' => ['nullable', 'string', 'max:500'],
+            'lessons.*.free_preview' => ['boolean'],
         ]);
+
+        // Check every uploaded file before anything is created.
+        foreach ($data['lessons'] ?? [] as $lesson) {
+            if (! empty($lesson['media_key']) && ! UserAssetController::owns($lesson['media_key'], (string) $request->user()->id)) {
+                return back()->withErrors(['lessons' => 'Please choose or upload the lesson file again.'])->withInput();
+            }
+        }
 
         $slug = Str::slug($data['title']);
         $base = $slug;
@@ -65,19 +81,29 @@ class CourseController extends Controller
             $newImages = $media['images'];
         }
 
-        $site->courses()->create([
+        $course = $site->courses()->create([
             'title' => $data['title'], 'slug' => $slug, 'description' => $data['description'] ?? null,
-            'price_minor' => (int) round($data['price'] * 100), 'drip_days' => $data['drip_days'] ?? 0,
-            'certificate_enabled' => (bool) ($data['certificate_enabled'] ?? true),
+            'price_minor' => (int) round($data['price'] * 100), 'compare_at_minor' => $this->beforePrice($data), 'drip_days' => $data['drip_days'] ?? 0,
+            'certificate_enabled' => (bool) ($data['certificate_enabled'] ?? false),
             'allow_download' => (bool) ($data['allow_download'] ?? false),
-            'published' => (bool) ($data['published'] ?? true),
+            'published' => (bool) ($data['published'] ?? false),
             'cover_key' => $media ? ($media['images'][0] ?? null) : (($data['cover_key'] ?? null) ?: ($newImages[0] ?? null)),
             'images' => $newImages,
             'videos' => $media['videos'] ?? null,
             'sort_order' => $site->courses()->count(),
         ]);
 
-        return back()->with('status', 'Course created. Now add its lessons.');
+        foreach (array_values($data['lessons'] ?? []) as $order => $lesson) {
+            $course->lessons()->create([
+                'title' => $lesson['title'], 'type' => $lesson['type'],
+                'body' => $lesson['body'] ?? null, 'video_url' => $lesson['video_url'] ?? null,
+                'media_key' => ($lesson['media_key'] ?? null) ?: null,
+                'free_preview' => (bool) ($lesson['free_preview'] ?? false),
+                'sort_order' => $order,
+            ]);
+        }
+
+        return back()->with('status', 'Course created.');
     }
 
     public function update(Request $request, Site $site, Course $course)
@@ -90,6 +116,7 @@ class CourseController extends Controller
             'title' => ['required', 'string', 'max:190'],
             'description' => ['nullable', 'string', 'max:4000'],
             'price' => ['required', 'numeric', 'min:0', 'max:99999999'],
+            'compare_at' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
             'drip_days' => ['nullable', 'integer', 'min:0', 'max:365'],
             'certificate_enabled' => ['boolean'],
             'allow_download' => ['boolean'],
@@ -113,10 +140,10 @@ class CourseController extends Controller
 
         $course->forceFill([
             'title' => $data['title'], 'description' => $data['description'] ?? null,
-            'price_minor' => (int) round($data['price'] * 100), 'drip_days' => $data['drip_days'] ?? 0,
-            'certificate_enabled' => (bool) ($data['certificate_enabled'] ?? true),
+            'price_minor' => (int) round($data['price'] * 100), 'compare_at_minor' => $this->beforePrice($data), 'drip_days' => $data['drip_days'] ?? 0,
+            'certificate_enabled' => (bool) ($data['certificate_enabled'] ?? false),
             'allow_download' => (bool) ($data['allow_download'] ?? false),
-            'published' => (bool) ($data['published'] ?? true),
+            'published' => (bool) ($data['published'] ?? false),
             // The edit form has no cover field, so never blank an existing cover.
             'cover_key' => $media ? ($media['images'][0] ?? null) : (in_array($course->cover_key, (array) ($data['remove_images'] ?? []), true) ? ($images[0] ?? null) : (($data['cover_key'] ?? null) ?: ($course->cover_key ?: ($images[0] ?? null)))),
             'images' => $images,
@@ -124,6 +151,12 @@ class CourseController extends Controller
         ])->save();
 
         return back()->with('status', 'Course saved.');
+    }
+
+    /** The "before" price only counts when it is higher than the price buyers pay now. */
+    private function beforePrice(array $data): ?int
+    {
+        return ($data['compare_at'] ?? null) > $data['price'] ? (int) round($data['compare_at'] * 100) : null;
     }
 
     /** Pictures and videos chosen in the asset picker: the whole list arrives each time. Null when the form did not use the picker. */
@@ -229,10 +262,15 @@ class CourseController extends Controller
             ['name' => $data['name'], 'password' => Str::random(12)]
         );
 
-        CourseEnrollment::firstOrCreate(
+        $enrolled = CourseEnrollment::firstOrCreate(
             ['site_customer_id' => $customer->id, 'course_id' => $course->id],
             ['site_id' => $site->id, 'source' => 'admin']
         );
+
+        if ($enrolled->wasRecentlyCreated) {
+            \App\Jobs\SendSiteEmail::dispatch($site->id, $customer->email, 'You now have '.$course->title,
+                'Your course is ready.', $course->title, $site->publicUrl().'/learn/'.$course->slug, 'Start learning');
+        }
 
         return back()->with('status', $customer->email.' now has '.$course->title.'. They sign in on your site with their email.');
     }

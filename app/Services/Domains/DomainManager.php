@@ -4,37 +4,59 @@ namespace App\Services\Domains;
 
 use App\Models\Site;
 use App\Models\SiteDomain;
+use App\Services\Sites\StaticSiteCache;
+use App\Support\Hosts;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Custom domains on cPanel.
- *
- * When a seller connects a domain, the app adds it to cPanel through the cPanel API
- * (as an alias of the main Pagezo domain), so nobody has to add it by hand. The seller
- * only adds DNS records at their registrar. Once the domain verifies, the app triggers
- * AutoSSL, and the certificate is issued once DNS points at this server.
- *
- * Ownership is verified by either:
- *  - a TXT record _pagezo.{host} holding the verify token, or
- *  - the token file at http(s)://{host}/.well-known/pagezo-verify/{token}
+ * Seller custom domains. The driver comes from PAGEZO_DOMAIN_DRIVER:
+ *  - pxxl (default): registered as a custom hostname on our Pxxl project; Pxxl issues the certificate.
+ *  - cpanel: added to the cPanel account; ownership proven by TXT record or token URL.
  */
 class DomainManager
 {
-    public function __construct(private readonly CpanelDomains $cpanel)
+    public function __construct(
+        private readonly CpanelDomains $cpanel,
+        private readonly PxxlDomains $pxxl,
+    ) {
+    }
+
+    public function driver(): string
     {
+        return str_starts_with((string) config('pagezo.domain_driver'), 'cpanel') ? 'cpanel' : 'pxxl';
+    }
+
+    public static function normalize(string $input): string
+    {
+        $host = preg_replace('#^https?://#', '', strtolower(trim($input)));
+
+        return rtrim(explode('/', $host)[0], '.');
+    }
+
+    /** The "Name" the seller types in their DNS editor: www, shop, or @ for a root domain. */
+    public static function recordName(string $host): string
+    {
+        $labels = explode('.', $host);
+        $n = count($labels);
+        // Two-part endings such as .com.ng or .co.uk
+        $root = ($n >= 3 && strlen($labels[$n - 1]) === 2 && in_array($labels[$n - 2], ['com', 'co', 'org', 'net', 'edu', 'gov'], true)) ? 3 : 2;
+        $sub = array_slice($labels, 0, max(0, $n - $root));
+
+        return $sub === [] ? '@' : implode('.', $sub);
     }
 
     /** Attach a domain to a site (pending until verified). */
     public function attach(Site $site, string $host): SiteDomain
     {
-        $host = strtolower(rtrim(trim($host), '.'));
-        if (! filter_var('https://'.$host, FILTER_VALIDATE_URL) || str_contains($host, '/')) {
+        $host = self::normalize($host);
+        if (! preg_match('/^(?=.{4,190}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$|^(?=.{4,190}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+xn--[a-z0-9-]+$/', $host)) {
             throw new DomainException('That does not look like a domain name, like myshop.com.');
         }
 
-        // Platform hosts and the admin host can never be seller domains.
-        if (\App\Support\Hosts::isPlatform($host) || \App\Support\Hosts::isAdmin($host)) {
+        // Platform hosts, their subdomains and the admin host can never be seller domains.
+        if (Hosts::isPlatform($host) || Hosts::isAdmin($host)
+            || collect(config('pagezo.domains'))->contains(fn ($d) => str_ends_with($host, '.'.$d))) {
             throw new DomainException('That domain belongs to the platform.');
         }
 
@@ -43,42 +65,70 @@ class DomainManager
         }
 
         $domain = SiteDomain::create([
-            'site_id' => $site->id, 'host' => $host, 'driver' => 'cpanel', 'status' => 'pending',
+            'site_id' => $site->id, 'host' => $host, 'driver' => $this->driver(), 'status' => 'pending',
             'ssl_state' => 'pending', 'verify_token' => bin2hex(random_bytes(16)),
         ]);
 
         try {
-            $this->cpanel->addDomain($host);
+            if ($domain->driver === 'cpanel') {
+                $this->cpanel->addDomain($host);
+            } else {
+                $this->remember($domain, $this->pxxl->add($host));
+            }
         } catch (\Throwable $e) {
-            Log::warning('cPanel add domain failed', ['host' => $host, 'error' => $e->getMessage()]);
+            Log::warning('Add domain failed', ['host' => $host, 'error' => $e->getMessage()]);
             $domain->forceFill(['last_error' => mb_substr($e->getMessage(), 0, 490)])->save();
         }
 
         return $domain;
     }
 
-    /** Check one domain now: verify ownership, trigger AutoSSL, and refresh the SSL state. */
+    /** Check one domain now and refresh its status and SSL state. */
     public function check(SiteDomain $domain): SiteDomain
     {
-        $verified = $this->verify($domain);
+        $wasActive = $domain->status === 'active';
 
-        if ($verified && $domain->status !== 'active') {
-            $domain->forceFill(['status' => 'active', 'verified_at' => now()])->save();
-            $this->afterVerified($domain);
-
+        if ($this->driver() === 'cpanel') {
+            $verified = $this->verify($domain);
+            $ssl = $verified && $this->sslReady($domain->host);
+            if ($verified && ! $wasActive) {
+                try {
+                    $this->cpanel->runAutoSsl();
+                } catch (\Throwable $e) {
+                    Log::warning('AutoSSL trigger failed', ['host' => $domain->host, 'error' => $e->getMessage()]);
+                }
+            }
+        } else {
             try {
-                $this->cpanel->runAutoSsl();
+                $id = $domain->meta['pxxl']['id'] ?? null;
+                $h = ($id ? $this->pxxl->get($id) : null) ?? $this->pxxl->add($domain->host);
+                $why = null;
+                if (($h['status'] ?? '') !== 'active') {
+                    $why = $this->pxxl->verify($h['id']);
+                    $h = $this->pxxl->get($h['id']) ?? $h;
+                }
+                $this->remember($domain, $h);
+                $verified = ($h['status'] ?? '') === 'active';
+                // Pxxl issues the certificate on the first request, so make one.
+                $ssl = $verified && (($h['tls']['status'] ?? '') === 'active' || $this->sslReady($domain->host));
+                $domain->forceFill(['driver' => 'pxxl', 'last_error' => $why && ! $verified ? mb_substr($why, 0, 490) : null]);
             } catch (\Throwable $e) {
-                Log::warning('AutoSSL trigger failed', ['host' => $domain->host, 'error' => $e->getMessage()]);
+                Log::warning('Pxxl check failed', ['host' => $domain->host, 'error' => $e->getMessage()]);
+                $domain->forceFill(['last_error' => mb_substr($e->getMessage(), 0, 490), 'last_check_at' => now()])->save();
+
+                return $domain;
             }
         }
 
-        // SSL counts as ready once HTTPS answers with a valid certificate.
-        if ($domain->status === 'active' && $domain->ssl_state !== 'active') {
-            $domain->ssl_state = $this->sslReady($domain->host) ? 'active' : 'pending';
+        $domain->ssl_state = $ssl ? 'active' : 'pending';
+        $domain->forceFill(['last_check_at' => now()]);
+
+        if ($verified && ! $wasActive) {
+            $domain->forceFill(['status' => 'active', 'verified_at' => now()])->save();
+            $this->afterVerified($domain);
         }
 
-        $domain->forceFill(['last_check_at' => now()])->save();
+        $domain->save();
 
         return $domain;
     }
@@ -130,39 +180,53 @@ class DomainManager
 
     public function detach(SiteDomain $domain): void
     {
-        if ($domain->driver === 'cpanel') {
-            try {
-                $this->cpanel->removeDomain($domain->host);
-            } catch (\Throwable $e) {
-                Log::warning('cPanel remove domain failed', ['host' => $domain->host, 'error' => $e->getMessage()]);
-            }
-        }
-
-        StaticSiteCacheForget::for($domain->host);
-        $domain->delete();
+        $domain->delete(); // the model releases it at Pxxl / cPanel
     }
 
-    /** DNS records the seller must add. */
+    /** Remove the domain from the provider and drop its cached pages. */
+    public function release(SiteDomain $domain): void
+    {
+        try {
+            if ($domain->driver === 'cpanel') {
+                $this->cpanel->removeDomain($domain->host);
+            } else {
+                $id = $domain->meta['pxxl']['id'] ?? $this->pxxl->find($domain->host)['id'] ?? null;
+                if ($id) {
+                    $this->pxxl->remove($id);
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Remove domain failed', ['host' => $domain->host, 'error' => $e->getMessage()]);
+        }
+
+        StaticSiteCache::clearHost($domain->host);
+    }
+
+    /** Keep Pxxl's id and the DNS records it asked for. */
+    private function remember(SiteDomain $domain, array $h): void
+    {
+        $meta = $domain->meta ?? [];
+        $meta['pxxl'] = [
+            'id' => $h['id'] ?? ($meta['pxxl']['id'] ?? null),
+            'records' => ($h['records'] ?? []) ?: ($meta['pxxl']['records'] ?? []),
+        ];
+        $domain->forceFill(['meta' => $meta, 'last_error' => null])->save();
+    }
+
+    /** DNS records the seller must add: a list of type, name, value. */
     public function instructions(SiteDomain $domain): array
     {
-        return [
-            'txt' => ['name' => '_pagezo.'.$domain->host, 'value' => $domain->verify_token],
-            'root' => ['type' => 'A', 'name' => '@', 'value' => config('pagezo.domain.server_ip')],
-            'www' => ['type' => 'CNAME', 'name' => 'www', 'value' => $domain->host],
-            'ssl_note' => 'The SSL certificate is issued automatically once the domain points at us (usually within a few minutes to a few hours).',
-        ];
+        if ($this->driver() === 'cpanel') {
+            return [
+                ['type' => 'A', 'name' => self::recordName($domain->host), 'value' => config('pagezo.domain.server_ip')],
+                ['type' => 'TXT', 'name' => '_pagezo.'.$domain->host, 'value' => $domain->verify_token],
+            ];
+        }
+
+        return $domain->meta['pxxl']['records'] ?? [];
     }
 }
 
 class DomainException extends \RuntimeException
 {
-}
-
-/** Tiny alias so detach does not need the full namespace. */
-class StaticSiteCacheForget
-{
-    public static function for(string $host): void
-    {
-        \App\Services\Sites\StaticSiteCache::clearHost($host);
-    }
 }

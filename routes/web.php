@@ -151,6 +151,11 @@ Route::domain(config('pagezo.admin_host'))
             Route::get('/ai/settings', [Admin\AiSettingsController::class, 'index'])->name('ai.settings');
             Route::put('/ai/settings', [Admin\AiSettingsController::class, 'update'])->name('ai.settings.update');
             Route::get('/ai/usage', [Admin\AiUsageController::class, 'index'])->name('ai.usage');
+            Route::get('/ai/skills', [Admin\AiSkillController::class, 'index'])->name('ai.skills');
+            Route::post('/ai/skills', [Admin\AiSkillController::class, 'store'])->name('ai.skills.store');
+            Route::put('/ai/skills/{skill}', [Admin\AiSkillController::class, 'update'])->name('ai.skills.update');
+            Route::post('/ai/skills/{skill}/reset', [Admin\AiSkillController::class, 'reset'])->name('ai.skills.reset');
+            Route::delete('/ai/skills/{skill}', [Admin\AiSkillController::class, 'destroy'])->name('ai.skills.destroy');
 
             // Commerce oversight + support + platform content (Batch C)
             Route::get('/commerce/orders', [Admin\AdminCommerceController::class, 'orders'])->name('commerce.orders');
@@ -277,6 +282,7 @@ Route::domain(config('pagezo.primary_domain'))
                     Route::post('/notifications/{id}/read', [App\NotificationController::class, 'read'])->name('notifications.read');
                     Route::get('/notifications/{id}/go', [App\NotificationController::class, 'go'])->name('notifications.go');
                     // Asset picker (pictures, videos and files, not tied to one website)
+                    Route::get('/download/{kind}/{id}', [App\LibraryController::class, 'download'])->name('download');
                     Route::get('/assets', [App\UserAssetController::class, 'index'])->name('assets.index');
                     Route::post('/assets/presign', [App\UserAssetController::class, 'presign'])->middleware('throttle:60,1')->name('assets.presign');
                     Route::post('/assets/complete', [App\UserAssetController::class, 'complete'])->middleware('throttle:60,1')->name('assets.complete');
@@ -343,6 +349,9 @@ Route::domain(config('pagezo.primary_domain'))
 
                     Route::get('/sites/{site}/store-setup', [App\StoreSetupController::class, 'edit'])->name('sites.store-setup.edit');
                     Route::put('/sites/{site}/store-setup', [App\StoreSetupController::class, 'save'])->name('sites.store-setup');
+                    Route::get('/sites/{site}/email', [App\SiteEmailController::class, 'edit'])->name('sites.email.edit');
+                    Route::put('/sites/{site}/email', [App\SiteEmailController::class, 'save'])->name('sites.email.save');
+                    Route::post('/sites/{site}/email/test', [App\SiteEmailController::class, 'test'])->middleware('throttle:5,1')->name('sites.email.test');
                     Route::post('/sites/{site}/zones', [App\StoreSetupController::class, 'storeZone'])->name('sites.zones.store');
                     Route::delete('/sites/{site}/zones/{zone}', [App\StoreSetupController::class, 'destroyZone'])->name('sites.zones.destroy');
                     Route::post('/sites/{site}/discounts', [App\StoreSetupController::class, 'storeDiscount'])->name('sites.discounts.store');
@@ -371,11 +380,12 @@ Route::domain(config('pagezo.primary_domain'))
                     Route::post('/studio/generate/{kind}', [App\StudioController::class, 'create'])->middleware('throttle:30,1')->name('studio.create');
                     Route::post('/studio/upload', [App\StudioController::class, 'upload'])->middleware('throttle:20,1')->name('studio.upload');
                     Route::delete('/studio/items/{item}', [App\StudioController::class, 'destroyItem'])->name('studio.items.destroy');
-                    Route::get('/studio/recorder', [App\StudioController::class, 'recorder'])->name('studio.recorder');
-                    Route::post('/studio/recording/presign', [App\StudioController::class, 'userRecordingPresign'])->middleware('throttle:20,1')->name('studio.recording.presign');
-                    Route::post('/studio/recording/complete', [App\StudioController::class, 'userRecordingComplete'])->middleware('throttle:20,1')->name('studio.recording.complete');
-                    Route::post('/sites/{site}/studio-recording/presign', [App\StudioController::class, 'recordingPresign'])->middleware('throttle:20,1')->name('sites.studio.rec.presign');
-                    Route::post('/sites/{site}/studio-recording/complete', [App\StudioController::class, 'recordingComplete'])->middleware('throttle:20,1')->name('sites.studio.rec.complete');
+                    Route::get('/studio/creations', [App\LibraryController::class, 'creations'])->name('creations');
+                    Route::get('/my-assets', [App\LibraryController::class, 'assets'])->name('assets');
+                    Route::get('/studio/recorder', [App\DemoRecorderController::class, 'show'])->name('studio.recorder');
+                    Route::post('/studio/recording/presign', [App\DemoRecorderController::class, 'presign'])->middleware('throttle:20,1')->name('studio.recording.presign');
+                    Route::post('/studio/recording/complete', [App\DemoRecorderController::class, 'complete'])->middleware('throttle:20,1')->name('studio.recording.complete');
+                    Route::post('/studio/recording/{item}/ai-edit', [App\DemoRecorderController::class, 'aiEdit'])->middleware('throttle:6,1')->name('studio.recording.ai');
                     Route::get('/sites/{site}/studio', [App\StudioController::class, 'index'])->name('sites.studio');
                     Route::post('/sites/{site}/studio/{kind}', [App\StudioController::class, 'generate'])->middleware('throttle:30,1')->name('sites.studio.generate');
                     Route::delete('/sites/{site}/studio-items/{item}', [App\StudioController::class, 'destroy'])->name('sites.studio.destroy');

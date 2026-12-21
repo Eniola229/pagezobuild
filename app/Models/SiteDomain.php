@@ -17,6 +17,11 @@ class SiteDomain extends Model
         return ['meta' => 'array', 'verified_at' => 'datetime', 'last_check_at' => 'datetime'];
     }
 
+    protected static function booted(): void
+    {
+        static::deleting(fn (SiteDomain $d) => app(\App\Services\Domains\DomainManager::class)->release($d));
+    }
+
     public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);

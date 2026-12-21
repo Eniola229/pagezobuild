@@ -105,7 +105,7 @@ class UserAssetController extends Controller
         if ($data['size'] > $maxFileMb * 1048576) {
             return response()->json(['message' => 'That file is bigger than your plan allows ('.$maxFileMb.' MB per file).'], 422);
         }
-        $used = (int) SiteMedia::where('user_id', $user->id)->sum('size_bytes') + (int) SiteFile::where('user_id', $user->id)->sum('size_bytes');
+        $used = \App\Services\StorageUsage::bytes($user->id);
         $storageMb = PlanLimits::get($user, 'storage_mb');
         if ($used + $data['size'] > $storageMb * 1048576) {
             return response()->json(['message' => 'Your storage is full ('.$storageMb.' MB on your plan). Delete some files or upgrade.'], 422);

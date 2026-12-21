@@ -1,5 +1,8 @@
 @extends('layouts.site-auth')
 @section('title', 'Check your email')
+@section('flow', 'signup')
+@section('step', '2')
+@section('hello', 'Go check your inbox. I will wait right here!')
 @section('lead', 'We sent a confirmation link to '.auth('web')->user()->email.'. Open it to start.')
 @section('content')
 <form method="POST" action="{{ route('verification.send') }}">@csrf<button class="pz-btn pz-btn-primary pz-btn-lg pz-btn-block" type="submit">Send the link again</button></form>

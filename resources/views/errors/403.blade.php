@@ -1,4 +1,4 @@
-@extends('layouts.auth')
-@section('title', 'Forbidden')
-@section('content')<p class="mb-0">You do not have access to this page.</p>
-<p>{{ $exception->getMessage() ?: 'No message' }}</p>@endsection
+@extends('layouts.error')
+@section('code', 'ERROR 403')
+@section('title', 'You cannot open this page')
+@section('message', $exception->getMessage() ?: 'You do not have access to this page.')

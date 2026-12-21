@@ -10,7 +10,7 @@ use App\Services\Domains\DomainManager;
 use App\Services\Sites\SitePublisher;
 use Illuminate\Http\Request;
 
-/** Custom domains for a site. Domains are added to cPanel automatically through the cPanel API. */
+/** Custom domains for a site. Domains are registered automatically (Pxxl by default). */
 class SiteDomainsController extends Controller
 {
     public function __construct(private readonly DomainManager $domains)
@@ -40,7 +40,7 @@ class SiteDomainsController extends Controller
 
         AuditLogger::log('site.domain_added', $site, [], ['host' => $domain->host, 'driver' => $domain->driver]);
 
-        return back()->with('status', 'Domain added. Add the DNS records below, then press Check.');
+        return back()->with('status', $domain->host.' added. Follow the steps below, then press Check now.');
     }
 
     public function check(Request $request, Site $site, SiteDomain $domain, SitePublisher $publisher)
@@ -48,16 +48,16 @@ class SiteDomainsController extends Controller
         abort_unless($site->user_id === $request->user()->id, 404);
         abort_unless($domain->site_id === $site->id, 404);
 
-        // Verifies ownership, runs AutoSSL once verified, and updates ssl_state.
+        // Updates status and ssl_state from the provider.
         $domain = $this->domains->check($domain);
 
         if ($domain->status === 'active') {
             $publisher->refresh($site);
 
-            return back()->with('status', $domain->host.' is verified and live'.($domain->ssl_state === 'active' ? ' with SSL' : '. SSL is still being issued; give it a few minutes.').'.');
+            return back()->with('status', $domain->host.' is verified and live'.($domain->ssl_state === 'active' ? ' with SSL' : '. The secure padlock (SSL) is still being issued; give it a few minutes.').'.');
         }
 
-        return back()->with('error', 'Not verified yet. Make sure the DNS records are added and the TXT record or the token URL is reachable, then check again.');
+        return back()->with('error', 'Not connected yet. Check the DNS record below is saved exactly as shown. It can take a few minutes, sometimes a few hours.');
     }
 
     public function destroy(Request $request, Site $site, SiteDomain $domain, SitePublisher $publisher)

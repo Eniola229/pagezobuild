@@ -29,7 +29,7 @@ return [
     'reserved_slugs' => [
         'www', 'admin', 'app', 'api', 'mail', 'ftp', 'cpanel', 'cdn', 'static', 'assets',
         'support', 'help', 'blog', 'status', 'webmail', 'smtp', 'imap', 'pop', 'ns1', 'ns2',
-        'dashboard', 'login', 'register', 'billing', 'docs', 'dev', 'staging', 'test',
+        'connect', 'fallback', 'origin', 'dashboard', 'login', 'register', 'billing', 'docs', 'dev', 'staging', 'test',
     ],
 
     // Admin safety
@@ -60,7 +60,7 @@ return [
     'country_currency' => ['NG' => 'NGN'],
 
     // Custom domains (Phase 2). Three swappable drivers; pick one in .env.
-    'domain_driver' => env('PAGEZO_DOMAIN_DRIVER', 'cloudflare_for_saas'),
+    'domain_driver' => env('PAGEZO_DOMAIN_DRIVER', 'pxxl'),
     'domain' => [
         'cpanel_host'  => env('CPANEL_HOST'),
         'cpanel_user'  => env('CPANEL_USER'),

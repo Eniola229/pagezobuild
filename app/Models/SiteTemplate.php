@@ -11,6 +11,26 @@ class SiteTemplate extends Model
 
     protected $guarded = [];
 
+    /**
+     * The category is stored as a short key ("Courses") so existing templates,
+     * filters and seeders keep working. This is the name people see.
+     */
+    public const CATEGORY_LABELS = [
+        'Courses' => 'Courses / Digital products',
+    ];
+
+    public static function labelFor(?string $category): string
+    {
+        $category = (string) $category;
+
+        return self::CATEGORY_LABELS[$category] ?? $category;
+    }
+
+    public function categoryLabel(): string
+    {
+        return self::labelFor($this->category);
+    }
+
     protected function casts(): array
     {
         return ['theme' => 'array', 'pages' => 'array', 'is_active' => 'boolean'];

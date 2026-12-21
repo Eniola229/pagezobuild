@@ -39,6 +39,17 @@ class R2Storage
         return (string) $this->client()->createPresignedRequest($cmd, '+'.$minutes.' minutes')->getUri();
     }
 
+    /** A short-lived link that makes the browser SAVE the file (no new tab, the page stays). */
+    public function presignDownload(string $key, string $filename, int $minutes = 10): string
+    {
+        $cmd = $this->client()->getCommand('GetObject', [
+            'Bucket' => config('r2.bucket'), 'Key' => $key,
+            'ResponseContentDisposition' => 'attachment; filename="'.$filename.'"',
+        ]);
+
+        return (string) $this->client()->createPresignedRequest($cmd, '+'.$minutes.' minutes')->getUri();
+    }
+
     /** @return array{size: int, type: string}|null null when the object is not there */
     public function head(string $key): ?array
     {

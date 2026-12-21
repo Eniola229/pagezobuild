@@ -1,3 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.error')
+@section('code', 'TOO MANY TRIES')
 @section('title', 'Slow down a little')
-@section('content')<p class="mb-0">Too many tries. Wait a minute and try again.</p>@endsection
+@section('message', 'Too many tries. Wait a minute and try again.')

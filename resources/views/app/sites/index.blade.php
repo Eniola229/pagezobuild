@@ -4,22 +4,33 @@
 
 @section('content')
 <style>
-.tpl-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:8px}
-.tpl-card{position:relative;border:2px solid #dee2e6;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:var(--pz-panel,#fff)}
-.tpl-card:hover{border-color:#adb5bd}
-.tpl-card.sel{border-color:#0d6efd;box-shadow:0 0 0 3px rgba(13,110,253,.15)}
+.tpl-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
+.tpl-card{position:relative;border:2px solid var(--pz-line-soft,#dee2e6);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:var(--pz-panel,#fff);transition:transform .22s cubic-bezier(.3,1.4,.5,1),border-color .15s,box-shadow .2s}
+.tpl-card:hover{border-color:#FF6B5B;transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.tpl-card.sel{border-color:#FF6B5B;box-shadow:0 0 0 4px rgba(255,107,91,.22)}
+.tpl-card.sel::after{content:"\2713";position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#FF6B5B;color:#1b0b08;font-weight:800;display:flex;align-items:center;justify-content:center;animation:pz-pop .35s both cubic-bezier(.3,1.6,.5,1)}
 .tpl-card input{position:absolute;opacity:0;pointer-events:none}
-.tpl-thumb{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid #dee2e6;border-radius:6px;background:#fff}
+.tpl-thumb{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(15,23,42,.08);border-radius:12px;background:#fff}
 .tpl-thumb iframe{position:absolute;top:0;left:0;width:360%;height:360%;border:0;transform:scale(.28);transform-origin:0 0;pointer-events:none}
 .tpl-thumb.blank{display:flex;align-items:center;justify-content:center;border:2px dashed #ced4da;background:#f8f9fa;color:#6c757d;font-size:.9rem;text-align:center;padding:8px}
-.tpl-card strong{font-size:.95rem}
+.tpl-card strong{font-size:.98rem}
 .tpl-card small{color:#6c757d;line-height:1.35}
-.create-bar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--pz-panel,#fff);border-top:1px solid #dee2e6;box-shadow:0 -6px 16px rgba(0,0,0,.06);margin:8px -1rem -1rem;padding:12px 1rem;border-radius:0 0 .375rem .375rem}
-.create-bar .picked{font-size:.9rem;color:#6c757d}
+.create-bar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--pz-panel,#fff);border-top:1px solid #dee2e6;box-shadow:0 -6px 16px rgba(0,0,0,.06);margin:8px -1rem -1rem;padding:14px 1rem;border-radius:0 0 .375rem .375rem}
+.create-bar .picked{font-size:.95rem;color:#6c757d}
+.pz-stepline{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;margin:6px 0 2px}
+.pz-stepline b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#FF6B5B;color:#1b0b08;align-items:center;justify-content:center;font-size:.95rem}
+.pz-cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.pz-cats button{border:1px solid var(--pz-line-soft,#dee2e6);background:var(--pz-panel,#fff);color:inherit;border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s,background .15s}
+.pz-cats button:hover{transform:translateY(-2px)}
+.pz-cats button.on{background:#0F172A;color:#fff;border-color:#0F172A}
+.pz-intro{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+.pz-intro h2{margin:0 0 2px;font-size:1.35rem}.pz-intro p{margin:0;color:#6c757d}
 </style>
 <div class="row g-3 align-items-stretch mb-4">
     <div class="col-12"><x-alerts /></div>
 </div>
+
+<div class="pz-intro"><x-mascot :size="72" mood="wave" /><div><h2>Let us make your website</h2><p>Pick one of the three ways below. You can change everything later.</p></div></div>
 
 <div class="pz-create" id="create-ways">
     <a class="primary" href="#{{ (($aiFeature['enabled'] ?? false) && ($aiReady ?? false)) ? 'ai-start' : 'new-site' }}"><x-icon name="wand-sparkles" /><strong>Describe it</strong><span>Type what you do and the AI builds your website.</span></a>
@@ -67,7 +78,7 @@
     <div class="col-12">
         <div class="card border-0 shadow-sm" style="border-left:4px solid var(--pz-coral,#ff6b5b)!important">
             <div class="card-body">
-                <h2 class="h5"><x-icon name="wand-sparkles" /> Describe your website and the AI builds it</h2>
+                <h2 class="h5"><x-icon name="wand-sparkles" /> Tell the AI what you do. It builds your website.</h2>
                 <p class="text-body-secondary">Write one or two sentences about your business. The AI creates the site and writes the pages; you can edit everything afterwards. Uses your monthly AI credits ({{ $credits['credits']['remaining'] }} left this month). Prefer to start from a design? Pick a template further down.</p>
                 <form method="POST" action="{{ route('app.sites.store') }}" class="row g-3">@csrf
                     <input type="hidden" name="template_key" value="">
@@ -125,9 +136,10 @@
     <div class="col-12">
         <div class="card">
             <div class="card-body">
-                <h2 class="h5">Pick a design or start blank</h2>
+                <h2 class="h5">Make your website in two small steps</h2>
                 <form method="POST" action="{{ route('app.sites.store') }}" class="row g-3">
                     @csrf
+                    <div class="col-12"><div class="pz-stepline"><b>1</b> Name your website</div></div>
                     <div class="col-12 col-md-4"><x-field name="name" label="Site name" :value="old('name')" required placeholder="Adebayo Fabrics" /></div>
                     <div class="col-12 col-md-4">
                         <div class="mb-3">
@@ -155,6 +167,7 @@
                     </div>
 
                     <div class="col-12">
+                        <div class="pz-stepline"><b>2</b> Choose a look</div>
                         <label class="form-label d-block mb-1">Template <span class="text-body-secondary fw-normal">(optional, you can skip this)</span></label>
                         <p class="text-body-secondary small mb-2">You don't have to choose one. Keep "Blank site" to start empty, or pick a ready-made design. Every word, price and picture can be edited afterwards.</p>
 
@@ -174,9 +187,13 @@
                             </div>
                         </div>
 
+                        @if ($templates->groupBy('category')->count() > 1)
+                        <div class="pz-cats" role="group" aria-label="Show designs for"><button type="button" class="on" data-cat="">All designs</button>@foreach ($templates->groupBy('category') as $cat => $group)<button type="button" data-cat="{{ $cat }}">{{ \App\Models\SiteTemplate::labelFor($cat) }}</button>@endforeach</div>
+                        @endif
+
                         @foreach ($templates->groupBy('category') as $cat => $group)
-                            <div class="mb-3">
-                                <span class="badge text-bg-light mb-1">{{ $cat }}</span>
+                            <div class="mb-3" data-tpl-cat="{{ $cat }}">
+                                <span class="badge text-bg-light mb-1">{{ \App\Models\SiteTemplate::labelFor($cat) }}</span>
                                 <div class="tpl-pick">
                                     @foreach ($group as $t)
                                         @php($checked = $pickedKey === $t->key)
@@ -194,7 +211,7 @@
 
                     {{-- Floating create bar: stays at the bottom of the screen while the form is in view --}}
                     <div class="create-bar" id="create-bar">
-                        <span class="picked">Template: <strong id="picked-tpl">{{ $pickedName }}</strong></span>
+                        <span class="picked">Your look: <strong id="picked-tpl">{{ $pickedName }}</strong> &middot; Next, we open the editor for you</span>
                         <button class="btn btn-primary" type="submit"><x-icon name="plus" /> Create site</button>
                     </div>
                 </form>
@@ -204,6 +221,23 @@
 </div>
 
 <script>
+(function () {
+    // Free address fills itself from the site name, until you type your own
+    var f = document.getElementById('f-slug'), nm = document.querySelector('#new-site input[name=name]');
+    if (f && nm) {
+        var touched = !! f.value;
+        f.addEventListener('input', function () { touched = true; });
+        nm.addEventListener('input', function () { if (touched) return; f.value = nm.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60); });
+    }
+    // Design filter chips
+    var chips = document.querySelectorAll('.pz-cats button');
+    chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+            chips.forEach(function (x) { x.classList.toggle('on', x === c); });
+            document.querySelectorAll('[data-tpl-cat]').forEach(function (g) { g.hidden = c.dataset.cat !== '' && g.dataset.tplCat !== c.dataset.cat; });
+        });
+    });
+})();
 (function () {
     var card = document.querySelector('#new-site .card');
     var bar = document.getElementById('create-bar');

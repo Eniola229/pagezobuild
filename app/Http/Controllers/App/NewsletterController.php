@@ -12,7 +12,6 @@ use App\Models\SiteNewsletterCampaign;
 use App\Services\R2Storage;
 use App\Support\EmailHtml;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 /** The seller's newsletter: subscribers from their site forms, rich text campaigns sent through the queue. */
@@ -87,7 +86,7 @@ class NewsletterController extends Controller
 
         $data = $this->validated($request);
         try {
-            Mail::to($request->user()->email)->send(new SiteNewsletterMail($site, '[Test] '.$data['subject'], $data['preheader'], $data['body'], null));
+            (new SiteNewsletterMail($site, '[Test] '.$data['subject'], $data['preheader'], $data['body'], null))->deliver($request->user()->email);
         } catch (\Throwable $e) {
             report($e);
 

@@ -9,7 +9,6 @@ use App\Models\SiteNewsletterDelivery;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\RateLimited;
-use Illuminate\Support\Facades\Mail;
 
 /** Step 2: send one email. Rate limited ("newsletter" limiter), retried, and never sent twice. */
 class SendSiteNewsletterDelivery implements ShouldQueue
@@ -65,10 +64,9 @@ class SendSiteNewsletterDelivery implements ShouldQueue
         $origin = config('pagezo.scheme').'://'.config('pagezo.primary_domain');
 
         try {
-            Mail::to($delivery->email)->send(new SiteNewsletterMail(
-                $campaign->site, $campaign->subject, $campaign->preheader, $campaign->body,
-                $origin.'/s/'.$campaign->site_id.'/unsubscribe/'.$sub->id,
-            ));
+            $unsubscribe = $origin.'/s/'.$campaign->site_id.'/unsubscribe/'.$sub->id;
+            (new SiteNewsletterMail($campaign->site, $campaign->subject, $campaign->preheader, $campaign->body, $unsubscribe))
+                ->deliver($delivery->email);
         } catch (\Throwable $e) {
             $delivery->update(['status' => 'pending', 'error' => mb_substr($e->getMessage(), 0, 500)]);
 

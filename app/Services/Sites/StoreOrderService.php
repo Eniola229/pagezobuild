@@ -183,7 +183,19 @@ class StoreOrderService
     {
         $currency = SiteMoney::siteCurrency($site);
 
-        return DB::transaction(function () use ($site, $course, $currency, $data) {
+        $code = null;
+        $discount = 0;
+        if (($typed = strtoupper(trim((string) ($data['code'] ?? '')))) !== '') {
+            $code = DiscountCode::where('site_id', $site->id)->where('code', $typed)->first();
+            if (! $code || ! $code->usable()) {
+                throw new \RuntimeException('That discount code is not valid.');
+            }
+            $discount = $code->apply($course->price_minor);
+        }
+
+        return DB::transaction(function () use ($site, $course, $currency, $data, $code, $discount) {
+            $code?->increment('uses');
+
             return StoreOrder::create([
                 'site_id' => $site->id,
                 'number' => StoreOrder::nextNumber($site),
@@ -192,9 +204,10 @@ class StoreOrderService
                 'customer_phone' => mb_substr(trim((string) ($data['phone'] ?? '')), 0, 40) ?: null,
                 'items' => [['course_id' => $course->id, 'name' => $course->title, 'price_minor' => $course->price_minor, 'qty' => 1, 'options' => [], 'digital' => true]],
                 'subtotal_minor' => $course->price_minor,
-                'discount_minor' => 0,
+                'discount_minor' => $discount,
+                'discount_code' => $code?->code,
                 'delivery_minor' => 0,
-                'total_minor' => $course->price_minor,
+                'total_minor' => max(0, $course->price_minor - $discount),
                 'currency' => $currency,
                 'status' => 'pending',
                 'payment_method' => 'online',
@@ -342,14 +355,22 @@ class StoreOrderService
         }
         $summary .= $downloadLines;
 
+        // Courses bought in this order.
+        foreach ((array) $order->items as $item) {
+            if (! empty($item['course_id']) && ($course = Course::find($item['course_id']))) {
+                $summary .= "\nStart learning (".$course->title.'): '.$site->publicUrl().'/learn/'.$course->slug;
+            }
+        }
+
         if ($order->customer_email) {
-            Mail::to($order->customer_email)->queue(new \App\Mail\StorefrontMail(
+            \App\Jobs\SendSiteEmail::dispatch(
+                $site->id, $order->customer_email,
                 'Your order '.$order->reference().' at '.$site->name,
                 'Thank you for your order. Here is what you bought:',
                 $summary,
                 $site->setting('whatsapp_number') ? 'https://wa.me/'.$site->whatsappNumber() : null,
                 'Questions? Message the shop'
-            ));
+            );
         }
         if ($sellerEmail = $site->user?->email) {
             Mail::to($sellerEmail)->queue(new \App\Mail\StorefrontMail(
@@ -384,12 +405,13 @@ class StoreOrderService
         $thanks = trim((string) $site->setting('donation_thanks')) ?: 'Thank you. Your gift makes a real difference.';
 
         if ($donation->donor_email) {
-            Mail::to($donation->donor_email)->queue(new \App\Mail\StorefrontMail(
+            \App\Jobs\SendSiteEmail::dispatch(
+                $site->id, $donation->donor_email,
                 'Thank you for your gift to '.$site->name,
                 $thanks,
                 'Gift: '.$amount.($donation->campaign ? "\nFor: ".$donation->campaign->title : '').($donation->frequency === 'monthly' ? "\nWe will send you a friendly reminder each month." : '')."\nReference: ".substr($donation->id, 0, 8),
                 $site->publicUrl(), 'Visit '.$site->name
-            ));
+            );
         }
         if ($sellerEmail = $site->user?->email) {
             Mail::to($sellerEmail)->queue(new \App\Mail\StorefrontMail(

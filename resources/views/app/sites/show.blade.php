@@ -12,9 +12,11 @@
     @endif
     @if ($site->supports('bookings'))
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.bookings', $site) }}">Bookings</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.store-setup.edit', $site) }}">Payment settings</a>
     @endif
     @if ($site->supports('courses'))
-    <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.courses', $site) }}">Courses</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.courses', $site) }}">Courses / Digital products</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.store-setup.edit', $site) }}">Payment settings</a>
     @endif
     @if ($site->hasBackend())
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.studio', ['site' => $site->id]) }}">Marketing Studio</a>
@@ -27,6 +29,7 @@
     @endif
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.support', $site) }}">Support</a>
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.newsletter', $site) }}">Newsletter</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.email.edit', $site) }}">Email provider</a>
 </div>
 
 <div class="row g-3">
@@ -144,7 +147,7 @@
                         <select class="form-select" name="template_key" required>
                             <option value="">Choose a template...</option>
                             @foreach (\App\Models\SiteTemplate::where('is_active', true)->orderBy('sort_order')->get() as $t)
-                                <option value="{{ $t->key }}">{{ $t->category }}: {{ $t->name }}</option>
+                                <option value="{{ $t->key }}">{{ $t->categoryLabel() }}: {{ $t->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -160,6 +163,7 @@
                 <h2 class="h5"><x-icon name="settings" /> Site settings</h2>
                 <form method="POST" action="{{ route('app.sites.update', $site) }}">
                     @csrf
+                    @method('PUT')
                     <x-field name="name" label="Site name" :value="$site->name" required />
                     <x-field name="whatsapp_number" label="WhatsApp number" :value="$site->setting('whatsapp_number')" hint="Digits only, with country code, e.g. 2348012345678. Used by WhatsApp buttons." />
                     <div class="mb-3">
@@ -182,49 +186,7 @@
             </div>
         </div>
 
-        <div class="card mb-3">
-            <div class="card-body">
-                <h2 class="h5"><x-icon name="globe" /> Custom domains</h2>
-                @if ($domainsEnabled)
-                    <p class="small text-body-secondary">{{ $site->domains->count() }} of {{ $domainQuota }} on your plan.</p>
-                    @foreach ($site->domains as $d)
-                        <div class="border rounded p-2 mb-2">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <strong>{{ $d->host }}</strong>
-                                <span class="badge {{ $d->status === 'active' ? 'bg-success' : 'bg-warning text-dark' }}">{{ $d->status }}</span>
-                            </div>
-                            @if ($d->isPending())
-                                @php $dm = app(\App\Services\Domains\DomainManager::class); $ins = $dm->instructions($d); @endphp
-                                <div class="small mt-2"><strong>Connect it in these steps</strong> (server driver: <code>{{ $dm->driver() }}</code>):</div>
-                                <ol class="small mb-2">
-                                    @if ($dm->driver() === 'cpanel_addon')
-                                        <li>In cPanel open <strong>Domains &rarr; Create a new domain</strong>, enter <code>{{ $d->host }}</code> and save (keep the offered document root). This teaches the server to answer for your domain.</li>
-                                        <li>At the registrar where you bought the domain, open its DNS editor (delete any default @ / www records first).</li>
-                                    @elseif ($dm->driver() === 'manual')
-                                        <li>Open the DNS editor at your domain registrar.</li>
-                                    @else
-                                        <li>Nothing needed in your own Cloudflare account: the platform registers <code>{{ $d->host }}</code> as a Cloudflare-for-SaaS custom hostname automatically.</li>
-                                        <li>At your domain registrar, open the DNS editor (if the domain is in Cloudflare, keep the orange-cloud proxy on).</li>
-                                    @endif
-                                    <li>Add this ownership proof record: <code>TXT {{ $ins['txt']['name'] }} = {{ $ins['txt']['value'] }}</code></li>
-                                    <li>Point the domain at the site: <code>{{ $ins['root']['type'] }} {{ $ins['root']['name'] }} = {{ $ins['root']['value'] }}</code>, then <code>{{ $ins['www']['type'] }} {{ $ins['www']['name'] }} = {{ $ins['www']['value'] }}</code></li>
-                                    <li>Return here and press <strong>Check now</strong> (DNS takes minutes to hours). SSL is issued automatically afterwards: {{ $ins['ssl_note'] }}</li>
-                                </ol>
-                                <form method="POST" action="{{ route('app.sites.domains.check', [$site, $d]) }}" class="d-inline">@csrf<button class="btn btn-sm btn-outline-primary" type="submit">Check now</button></form>
-                            @endif
-                            <form method="POST" action="{{ route('app.sites.domains.destroy', [$site, $d]) }}" class="d-inline" onsubmit="return confirm('Remove {{ $d->host }}?')">@csrf<button class="btn btn-sm btn-outline-secondary" type="submit">Remove</button></form>
-                        </div>
-                    @endforeach
-                    <form method="POST" action="{{ route('app.sites.domains.store', $site) }}" class="row g-2 align-items-end">
-                        @csrf
-                        <div class="col-8"><input class="form-control" type="text" name="host" maxlength="190" placeholder="myshop.com" required></div>
-                        <div class="col-4"><button class="btn btn-outline-primary w-100" type="submit">Add domain</button></div>
-                    </form>
-                @else
-                    <p class="small text-body-secondary mb-0">Custom domains are not on your plan. Upgrade to connect your own domain.</p>
-                @endif
-            </div>
-        </div>
+        @include('app.sites._domains')
 
         <div class="card">
             <div class="card-body">

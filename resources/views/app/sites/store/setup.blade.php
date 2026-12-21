@@ -10,13 +10,16 @@
     @if ($site->supports('store'))
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.products', $site) }}">Shop</a>
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.orders', $site) }}">Orders</a>
-    @else
+    @elseif ($site->supports('donations'))
     <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.donations', $site) }}">Donations</a>
+    @elseif ($site->supports('courses'))
+    <a class="btn btn-outline-secondary btn-sm" href="{{ route('app.sites.courses', $site) }}">Courses / Digital products</a>
     @endif
 </div>
 
 <form method="POST" action="{{ route('app.sites.store-setup', $site) }}">
     @csrf
+    @method('PUT')
     <div class="card mb-3">
         <div class="card-body">
             <h2 class="h5">Currency and WhatsApp</h2>
@@ -234,8 +237,10 @@
     @endif
 
 
-    <button class="btn btn-primary mb-3" type="submit">Save store settings</button>
+    <button class="btn btn-primary mb-3" type="submit">{{ $site->supports('store') ? 'Save store settings' : 'Save payment settings' }}</button>
 </form>
+
+@include('app.sites.email._card')
 
 @if ($site->supports('store'))
 <div class="card mb-3">

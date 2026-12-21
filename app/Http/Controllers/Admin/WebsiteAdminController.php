@@ -60,7 +60,7 @@ class WebsiteAdminController extends Controller
         $name = $site->name;
         $publisher->unpublish($site);
         $site->pages()->delete();
-        $site->domains()->delete();
+        $site->domains->each->delete();
         $site->delete();
 
         AuditLogger::log('site.admin_deleted', null, [], ['name' => $name]);

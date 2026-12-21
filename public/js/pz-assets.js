@@ -75,7 +75,7 @@
         var html = f._items.map(function (it, i) {
             return '<div class="pzf-item" title="' + esc(it.name) + '">' + thumb(it) +
                 (c.multiple && i === 0 && f._items.length > 1 ? '<span class="pzf-main">Main</span>' : '') +
-                (c.multiple && i > 0 && it.kind === 'image' ? '<button type="button" class="pzf-star" data-main="' + i + '" title="Make main picture">Main</button>' : '') +
+                (c.multiple && i > 0 && it.kind === 'image' ? '<button type="button" class="pzf-star" data-main="' + i + '" title="Make main picture">Set main</button>' : '') +
                 '<button type="button" class="pzf-x" data-remove="' + i + '" aria-label="Remove">&times;</button>' +
                 (it.kind === 'file' ? '<span class="pzf-name">' + esc(it.name) + '</span>' : '') + '</div>';
         }).join('');

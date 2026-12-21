@@ -155,11 +155,12 @@ class StoreOrderController extends Controller
             return;
         }
         $url = \App\Services\Sites\CarrierShipping::trackingUrl($order->tracking_carrier, $order->tracking_number);
-        \Illuminate\Support\Facades\Mail::to($order->customer_email)->queue(new \App\Mail\StorefrontMail(
+        \App\Jobs\SendSiteEmail::dispatch(
+            $order->site_id, $order->customer_email,
             'Your order '.$order->reference().' is on its way',
             'Good news from '.$site->name.': your order has shipped.',
             'Tracking number: '.$order->tracking_number.($order->tracking_carrier && $order->tracking_carrier !== 'other' ? ' ('.strtoupper($order->tracking_carrier).')' : ''),
             $url, $url ? 'Track your parcel' : null
-        ));
+        );
     }
 }

@@ -86,12 +86,13 @@ class BookingController extends Controller
 
         // Confirmation emails (queued).
         $when = $booking->start_at->timezone(\App\Services\Sites\BookingSlots::rules($site)['tz'])->format('D d M, H:i');
-        \Illuminate\Support\Facades\Mail::to($booking->customer_email)->queue(new \App\Mail\StorefrontMail(
+        \App\Jobs\SendSiteEmail::dispatch(
+            $site->id, $booking->customer_email,
             'Your booking at '.$site->name,
             'You are booked in:',
             $service->name."\n".$when.($booking->deposit_minor > 0 ? "\nDeposit due: ".\App\Support\SiteMoney::format($booking->deposit_minor).' (pay at the appointment)' : ''),
             null, null
-        ));
+        );
         if ($sellerEmail = $site->user?->email) {
             \Illuminate\Support\Facades\Mail::to($sellerEmail)->queue(new \App\Mail\StorefrontMail(
                 'New booking: '.$service->name,

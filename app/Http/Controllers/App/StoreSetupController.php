@@ -26,7 +26,9 @@ class StoreSetupController extends Controller
 
     private function requiresPayments(Site $site): void
     {
-        $this->requires($site, $site->supports('donations') ? 'donations' : 'store');
+        // Every site type that takes money: shops, courses, bookings and donations.
+        abort_unless($site->hasBackend(), 404);
+        $this->requires($site, \App\Models\Site::BACKEND_TYPES[$site->site_type]);
     }
 
     public function save(Request $request, Site $site)
@@ -81,12 +83,12 @@ class StoreSetupController extends Controller
         $settings = $site->settings ?? [];
         $settings['currency'] = $data['currency'];
         $settings['whatsapp_number'] = preg_replace('/\D+/', '', (string) ($data['whatsapp_number'] ?? '')) ?: null;
-        $settings['bank_details'] = $data['bank_details'] ?: null;
+        $settings['bank_details'] = ($data['bank_details'] ?? '') ?: null;
         $settings['assistant_enabled'] = (bool) ($data['assistant_enabled'] ?? false);
-        $settings['pickup_name'] = $data['pickup_name'] ?: null;
-        $settings['pickup_email'] = $data['pickup_email'] ?: null;
+        $settings['pickup_name'] = ($data['pickup_name'] ?? '') ?: null;
+        $settings['pickup_email'] = ($data['pickup_email'] ?? '') ?: null;
         $settings['pickup_phone'] = preg_replace('/\D+/', '', (string) ($data['pickup_phone'] ?? '')) ?: null;
-        $settings['pickup_category_id'] = $data['pickup_category_id'] ?: null;
+        $settings['pickup_category_id'] = ($data['pickup_category_id'] ?? '') ?: null;
         $settings['package_weight_kg'] = $data['package_weight_kg'] ?? null;
         $settings['package_length_cm'] = $data['package_length_cm'] ?? null;
         $settings['package_width_cm'] = $data['package_width_cm'] ?? null;
@@ -219,7 +221,7 @@ class StoreSetupController extends Controller
     public function storeDiscount(Request $request, Site $site)
     {
         $this->own($request, $site);
-        $this->requires($site, 'store');
+        $this->requires($site, $site->supports('courses') ? 'courses' : 'store');
 
         $data = $request->validate([
             'code' => ['required', 'string', 'max:60'],
@@ -250,7 +252,7 @@ class StoreSetupController extends Controller
     public function destroyDiscount(Request $request, Site $site, DiscountCode $discount)
     {
         $this->own($request, $site);
-        $this->requires($site, 'store');
+        $this->requires($site, $site->supports('courses') ? 'courses' : 'store');
         $this->belongs($site, $discount);
         $discount->delete();
 
